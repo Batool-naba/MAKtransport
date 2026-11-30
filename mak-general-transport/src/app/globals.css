@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+/* ───────── M.A.K design tokens ───────── */
+:root {
+  --mak-green-400: #27ba73;
+  --mak-green-500: #087c41;
+  --mak-green-700: #064a2b;
+  --mak-green-950: #101820;
+  --mak-red-400: #e0343f;
+  --mak-red-500: #c71924;
+  --mak-red-700: #a5121b;
+  --mak-white: #ffffff;
+  --mak-snow: #f6f8f6;
+  --mak-tint: #e9f6ef;
+  --mak-body: #34443c;
+  --mak-muted: #52645b;
+  --mak-border: #dce5df;
+  --dark-surface: #15251f;
+  --mak-ink: #101820;
+  --mak-mist: #9db0a6;
+
+  --grad-brand: linear-gradient(135deg, #087c41 0%, #27ba73 100%);
+  --grad-cta: linear-gradient(135deg, #a5121b 0%, #c71924 100%);
+  --grad-night: radial-gradient(120% 120% at 20% 0%, #0f3a28 0%, #101820 60%, #0a1015 100%);
+  --grad-sunset: linear-gradient(180deg, #101820 0%, #2a1a1a 60%, #7a1a22 130%);
+}
+
+@theme inline {
+  --color-green-400: var(--mak-green-400);
+  --color-green-500: var(--mak-green-500);
+  --color-green-700: var(--mak-green-700);
+  --color-green-950: var(--mak-green-950);
+  --color-red-400: var(--mak-red-400);
+  --color-red-500: var(--mak-red-500);
+  --color-red-700: var(--mak-red-700);
+  --color-snow: var(--mak-snow);
+  --color-ink: var(--mak-ink);
+  --color-mist: var(--mak-mist);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-body);
+  --font-arabic: var(--font-arabic);
+}
+
+html {
+  background: var(--mak-green-950);
+  color: var(--mak-ink);
+  scroll-behavior: auto; /* Lenis handles smooth scroll */
+}
+body {
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+html[dir="rtl"] body {
+  font-family: var(--font-arabic), var(--font-body), system-ui, sans-serif;
+  line-height: 1.75;
+}
+h1, h2, h3, h4 {
+  font-family: var(--font-display), var(--font-body), sans-serif;
+  letter-spacing: -0.02em;
+}
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] h4 {
+  font-family: var(--font-arabic), sans-serif;
+  letter-spacing: 0;
+}
+
+::selection { background: var(--mak-green-400); color: #04140d; }
+
+:focus-visible {
+  outline: 2px solid var(--mak-green-400);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+/* ───────── Section modes ───────── */
+.mode-dark  { background: var(--grad-night); color: #fff; }
+.mode-light { background: radial-gradient(ellipse at 15% 0%, #e9f6ef 0%, transparent 55%), var(--mak-snow); color: var(--mak-ink); }
+.mode-sunset{ background: var(--grad-sunset); color: #fff; }
+
+/* ───────── Glass surfaces ───────── */
+.glass-dark {
+  background: linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.03));
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 24px;
+  box-shadow: 0 8px 32px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.18);
+  color: #fff;
+}
+.glass-light {
+  background: linear-gradient(135deg, rgba(255,255,255,.85), rgba(255,255,255,.55));
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 24px;
+  box-shadow: 0 10px 40px rgba(11,138,75,.10), 0 2px 6px rgba(10,20,16,.06), inset 0 1px 0 #fff;
+  color: var(--mak-ink);
+}
+.glass-green {
+  background: linear-gradient(135deg, rgba(23,178,106,.22), rgba(11,138,75,.08));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(23,178,106,.35);
+  border-radius: 24px;
+  box-shadow: 0 0 40px rgba(23,178,106,.18);
+  color: #fff;
+}
+@supports not (backdrop-filter: blur(1px)) {
+  .glass-dark  { background: rgba(10,30,20,.92); }
+  .glass-light { background: rgba(255,255,255,.96); }
+  .glass-green { background: rgba(11,60,36,.92); }
+}
+@media (max-width: 768px) {
+  .glass-dark, .glass-light, .glass-green {
+    backdrop-filter: blur(11px) saturate(140%);
+    -webkit-backdrop-filter: blur(11px) saturate(140%);
+  }
+}
+
+/* shine sweep on hover */
+.glass-shine { position: relative; overflow: hidden; }
+.glass-shine::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.22) 50%, transparent 65%);
+  transform: translateX(-120%); transition: transform .9s ease;
+}
+.glass-shine:hover::after { transform: translateX(120%); }
+
+/* ───────── Buttons ───────── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+  border-radius: 999px; padding: 1rem 2rem; font-weight: 600;
+  transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+  cursor: pointer; will-change: transform;
+}
+.btn-cta {
+  background: var(--grad-cta); color: #fff;
+  box-shadow: 0 10px 30px rgba(215,38,61,.45), inset 0 1px 0 rgba(255,255,255,.35);
+}
+.btn-cta:hover { box-shadow: 0 14px 44px rgba(240,71,92,.6); }
+.btn-glass {
+  background: rgba(255,255,255,.1); color: #fff;
+  border: 1px solid rgba(255,255,255,.25);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+.btn-glass:hover { background: rgba(255,255,255,.18); }
+.btn-green { background: var(--grad-brand); color: #fff; box-shadow: 0 10px 30px rgba(11,138,75,.35); }
+
+/* ───────── Utilities ───────── */
+.text-gradient {
+  background: var(--grad-brand);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.container-mak { width: min(1280px, 100% - 2.5rem); margin-inline: auto; }
+.section-pad { padding-block: clamp(4rem, 9vw, 8rem); }
+.blob-green { background: radial-gradient(circle, rgba(23,178,106,.45), transparent 70%); }
+.blob-red   { background: radial-gradient(circle, rgba(240,71,92,.40), transparent 70%); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

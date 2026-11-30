@@ -1,0 +1,122 @@
+{
+  "home": {
+    "meta": {
+      "title": "Light & Heavy Truck Transport in Abu Dhabi",
+      "description": "M.A.K General Transport is an Abu Dhabi based light and heavy truck transportation company. Built to Move. Driven by Excellence. Request a quote today."
+    },
+    "hero": {
+      "label": "Abu Dhabi, U.A.E",
+      "titleA": "Built to Move.",
+      "titleB": "Driven by Excellence.",
+      "lead": "Light and heavy truck transportation from Abu Dhabi. Tell us what needs to move and speak to our team directly.",
+      "ctaQuote": "Request a Quote",
+      "ctaServices": "Explore Services",
+      "visualLabel": "Illustrative 3D truck view",
+      "scroll": "Scroll"
+    },
+    "trust": {
+      "label": "Why customers contact us",
+      "items": {
+        "light": { "title": "Light transport", "text": "Smaller loads and everyday deliveries" },
+        "heavy": { "title": "Heavy transport", "text": "Larger and heavier cargo" },
+        "base": { "title": "Abu Dhabi base", "text": "Operating from the capital" },
+        "direct": { "title": "Direct inquiries", "text": "Call or write to our team" }
+      }
+    },
+    "about": {
+      "eyebrow": "About M.A.K",
+      "title": "A transport partner based in Abu Dhabi",
+      "p1": "M.A.K General Transport is a light and heavy truck transportation company based in Abu Dhabi, U.A.E.",
+      "p2": "Whether your cargo is small or large, you speak directly with our team, explain what needs to move, and get a clear response on how we can help.",
+      "points": ["Light truck transportation", "Heavy truck transportation", "Direct phone and email contact"],
+      "cta": "Learn more about us",
+      "imageSlot": "Company photo to be added",
+      "badge": "Built to Move"
+    },
+    "services": {
+      "eyebrow": "Services",
+      "title": "Transport services",
+      "lead": "Our two core services cover light and heavy truck transportation. Contact us to discuss your specific cargo.",
+      "learnMore": "Details",
+      "viewAll": "View all services",
+      "candidateNote": "Draft category, not yet approved. Visible in development only.",
+      "items": {
+        "light": { "title": "Light Truck Transportation", "text": "Transport for smaller and lighter loads across the U.A.E., arranged directly with our team." },
+        "heavy": { "title": "Heavy Truck Transportation", "text": "Transport for larger and heavier cargo, with the right vehicle matched to the job." },
+        "reefer": { "title": "Refrigerated Transport", "text": "Temperature-controlled transport for goods that need it." },
+        "flatbed": { "title": "Flatbed and Oversized Cargo", "text": "Open-deck transport for equipment, materials and oversized items." },
+        "container": { "title": "Container Transport", "text": "Container movement by truck to and from points of your choice." },
+        "equipment": { "title": "Equipment Transport", "text": "Moving machinery and equipment between sites." }
+      }
+    },
+    "fleet": {
+      "eyebrow": "Fleet",
+      "title": "Vehicle types for different cargo",
+      "lead": "Explore the kinds of trucks used for transport work. Models are illustrative.",
+      "tablistLabel": "Vehicle type",
+      "controls": { "rotateStart": "Rotate left", "rotateEnd": "Rotate right", "zoomIn": "Zoom in", "zoomOut": "Zoom out", "reset": "Reset view", "label": "View controls" },
+      "specTitle": "Overview",
+      "specNote": "Specifications to be confirmed",
+      "specNoteText": "Exact capacities and dimensions will be confirmed with the company. Ask us which vehicle suits your cargo.",
+      "illustrative": "Illustrative 3D model",
+      "ask": "Ask about this vehicle",
+      "variants": {
+        "reefer": { "tab": "Reefer", "title": "Refrigerated semi-trailer", "text": "An insulated, temperature-controlled trailer used for goods that need to stay cool.", "uses": ["Temperature-sensitive goods", "Enclosed, insulated body"] },
+        "flatbed": { "tab": "Flatbed", "title": "Flatbed semi-trailer", "text": "An open, flat trailer deck suited to bulky, tall or oversized cargo.", "uses": ["Open loading access", "Bulky and oversized items"] },
+        "container": { "tab": "Container", "title": "Container semi-trailer", "text": "A chassis trailer used to carry shipping containers by road.", "uses": ["Shipping container haulage", "Port and yard movements"] },
+        "box": { "tab": "Box truck", "title": "Box truck", "text": "An enclosed cargo body for lighter loads and general deliveries.", "uses": ["Enclosed, weather-protected cargo", "Everyday deliveries"] }
+      }
+    },
+    "industries": {
+      "eyebrow": "Industries",
+      "title": "Cargo we can discuss with you",
+      "lead": "Tell us about your cargo and we will confirm whether and how we can move it.",
+      "items": {
+        "construction": "Construction and building materials",
+        "food": "Food and beverage",
+        "retail": "Retail and distribution",
+        "industrial": "Industrial goods and equipment",
+        "general": "General commercial cargo"
+      }
+    },
+    "coverage": {
+      "eyebrow": "Coverage",
+      "title": "Abu Dhabi based",
+      "lead": "We are based in Abu Dhabi, U.A.E. Service areas are to be confirmed. Contact us with your pickup and delivery points.",
+      "statusLabel": "Service areas",
+      "status": "Abu Dhabi based; service areas to be confirmed",
+      "listLabel": "Coverage summary",
+      "list": ["Base: Abu Dhabi, U.A.E", "Other emirates and routes: confirm with our team", "Share your pickup and drop-off locations in your inquiry"],
+      "graphicLabel": "Illustrative route graphic, not a service map",
+      "illustrative": "Illustrative only",
+      "cta": "Ask about your route"
+    },
+    "safety": {
+      "eyebrow": "How we work",
+      "title": "Clear communication on every job",
+      "lead": "We keep things simple and direct.",
+      "items": {
+        "details": { "title": "Share your cargo details", "text": "Tell us what is moving, where from and where to." },
+        "match": { "title": "Right vehicle for the job", "text": "We discuss which truck type fits your cargo." },
+        "direct": { "title": "Talk to our team", "text": "Reach us by phone or email for questions before and after booking." }
+      }
+    },
+    "why": {
+      "eyebrow": "Why M.A.K",
+      "title": "What you can count on",
+      "items": {
+        "range": { "title": "Light and heavy transport", "text": "Two core services under one company." },
+        "base": { "title": "Abu Dhabi base", "text": "Operating from the U.A.E. capital." },
+        "contact": { "title": "Direct contact", "text": "Speak to our team by phone or email." },
+        "tagline": { "title": "Built to Move", "text": "Driven by Excellence is how we describe our approach." }
+      }
+    },
+    "cta": {
+      "eyebrow": "Ready when you are",
+      "title": "Tell us what needs to move",
+      "lead": "Call us now or send a quote request and our team will get back to you.",
+      "call": "Call {phone}",
+      "quote": "Request a Quote"
+    }
+  }
+}

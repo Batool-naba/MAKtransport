@@ -1,0 +1,249 @@
+{
+  "pagesShared": {
+    "home": "Home",
+    "breadcrumb": "Breadcrumb",
+    "pending": "Pending client approval",
+    "proposed": "Proposed use case",
+    "requestQuote": "Request a quote",
+    "requestQuoteFor": "Request a quote for this service",
+    "callUs": "Call",
+    "viewDetails": "View details",
+    "allServices": "All services",
+    "ctaTitle": "Tell us about your transport needs",
+    "ctaText": "Share your cargo and route details. We review each inquiry and reply using the contact details you provide. Quotes are prepared after review; no price is shown online.",
+    "draftTitle": "Draft pending legal review",
+    "draftText": "This page is a draft and has not yet been reviewed by the owner or legal counsel. It may change before publication.",
+    "contactUs": "Contact us"
+  },
+  "about": {
+    "meta": { "title": "About M.A.K General Transport", "description": "M.A.K General Transport is an Abu Dhabi based company providing light and heavy truck transport in the U.A.E." },
+    "eyebrow": "About us",
+    "h1": "About M.A.K General Transport",
+    "lead": "Light and heavy truck transport, based in Abu Dhabi, U.A.E.",
+    "whoTitle": "Who we are",
+    "whoText": "M A K General Transport is a transport company based in Abu Dhabi, U.A.E., offering light and heavy truck transport. Our motto is: Built to Move. Driven by Excellence.",
+    "whatTitle": "What we do",
+    "whatText": "We move cargo using light and heavy trucks. Every job starts with an inquiry: you tell us what needs to move and where, and we respond with a quote after reviewing the details.",
+    "detailsTitle": "Company details",
+    "detailName": "Company",
+    "detailLocation": "Location",
+    "detailPhone": "Telephone",
+    "detailEmail": "Email",
+    "approachTitle": "How we work with you",
+    "approach": [
+      { "title": "Clear inquiries", "text": "You describe the cargo, pickup and drop-off. We ask for anything missing." },
+      { "title": "Quotes after review", "text": "Prices are never automatic. We prepare a quote once we understand the job." },
+      { "title": "Direct contact", "text": "Reach us by phone or email at any time through the details on this site." }
+    ],
+    "pendingTitle": "Mission, vision and company history",
+    "pendingText": "Mission, vision, history and company photos will be added after client approval.",
+    "ctaTitle": "Work with M.A.K General Transport"
+  },
+  "services": {
+    "meta": { "title": "Transport Services", "description": "Light and heavy truck transport services from M.A.K General Transport in Abu Dhabi, U.A.E. Request a quote for your cargo." },
+    "eyebrow": "Services",
+    "h1": "Truck transport services",
+    "lead": "Light and heavy truck transport from Abu Dhabi. Choose a service to see what we ask for and how an inquiry works.",
+    "coreTitle": "Our services",
+    "coreLead": "Confirmed service categories.",
+    "proposedTitle": "Additional categories",
+    "proposedLead": "Candidate service categories awaiting client approval (development view only).",
+    "learnMore": "Learn more",
+    "items": {
+      "light-truck-transport": {
+        "title": "Light truck transport",
+        "summary": "Transport of smaller loads by light truck within the U.A.E. Tell us your cargo and route for a quote.",
+        "overview": "Light truck transport suits smaller and lighter loads. Share the cargo type, approximate weight and size, and your pickup and drop-off locations, and we will review the job and prepare a quote."
+      },
+      "heavy-truck-transport": {
+        "title": "Heavy truck transport",
+        "summary": "Transport of larger and heavier loads by heavy truck. Tell us your cargo and route for a quote.",
+        "overview": "Heavy truck transport is for larger and heavier loads. Share the cargo type, weight, dimensions and locations, and we will review the job, confirm suitability and prepare a quote."
+      },
+      "flatbed-transport": {
+        "title": "Flatbed transport",
+        "summary": "Open-bed transport for cargo that does not need an enclosed body.",
+        "overview": "Flatbed transport uses an open platform. This category is a proposal awaiting client confirmation."
+      },
+      "low-bed-heavy-equipment": {
+        "title": "Low-bed and heavy equipment",
+        "summary": "Transport of heavy equipment on low-bed trailers.",
+        "overview": "Low-bed transport carries tall or heavy equipment. This category is a proposal awaiting client confirmation."
+      },
+      "container-transport": {
+        "title": "Container transport",
+        "summary": "Haulage of shipping containers by truck.",
+        "overview": "Container transport moves containers between locations. This category is a proposal awaiting client confirmation."
+      },
+      "construction-logistics": {
+        "title": "Construction logistics",
+        "summary": "Transport support for construction materials and equipment.",
+        "overview": "Construction logistics covers moving materials and equipment to and from sites. This category is a proposal awaiting client confirmation."
+      },
+      "fleet-rental": {
+        "title": "Fleet rental",
+        "summary": "Truck rental arrangements.",
+        "overview": "Fleet rental would offer trucks on a rental basis. This category is a proposal awaiting client confirmation."
+      },
+      "corporate-cargo": {
+        "title": "Corporate cargo",
+        "summary": "Regular cargo transport for businesses.",
+        "overview": "Corporate cargo covers recurring business transport needs. This category is a proposal awaiting client confirmation."
+      }
+    },
+    "detail": {
+      "metaSuffix": "Request a quote from M.A.K General Transport, Abu Dhabi.",
+      "overviewTitle": "Overview",
+      "cargoTitle": "Cargo details we will ask about",
+      "cargoLead": "To prepare an accurate quote we need a few details. Typical cargo types are confirmed with you during the quotation.",
+      "cargo": ["Type of cargo and how it is packed", "Approximate weight", "Approximate dimensions", "Pickup and drop-off locations", "Preferred date and any special handling"],
+      "vehiclesTitle": "Vehicle types",
+      "vehiclesLead": "Vehicle choice is confirmed during quotation, based on your cargo.",
+      "limitsTitle": "Operational limits",
+      "limits": [
+        "Suitability depends on cargo weight, dimensions and route, and is confirmed after we review your inquiry.",
+        "A quote request is an inquiry, not a confirmed booking.",
+        "Prices are not shown online and are provided only in a quote."
+      ],
+      "processTitle": "How an inquiry works",
+      "process": [
+        { "title": "Send your inquiry", "text": "Fill in the quote form or call us with your cargo and route details." },
+        { "title": "We review", "text": "We check the details and may contact you for anything missing." },
+        { "title": "Receive a quote", "text": "We prepare a quote based on the confirmed details." },
+        { "title": "Confirm the job", "text": "Once you accept, the job details are agreed with you directly." }
+      ],
+      "faqTitle": "Frequently asked questions",
+      "faq": [
+        { "q": "How do I request a quote?", "a": "Use the quote form or call us. Tell us about your cargo, pickup and drop-off locations." },
+        { "q": "What information should I prepare?", "a": "Cargo type, approximate weight and dimensions, locations, and your preferred date." },
+        { "q": "Are prices shown on the website?", "a": "No. Prices are provided only in a quote prepared after we review your inquiry." },
+        { "q": "Is a quote request a booking?", "a": "No. A quote request is an inquiry. A job is agreed with you directly after you receive a quote." }
+      ],
+      "relatedTitle": "Related services",
+      "vehicleNames": {
+        "light-trucks": "Light trucks",
+        "heavy-trucks": "Heavy trucks",
+        "flatbed": "Flatbed trucks",
+        "container": "Container trucks",
+        "reefer": "Refrigerated trucks"
+      }
+    }
+  },
+  "fleet": {
+    "meta": { "title": "Our Fleet", "description": "Light and heavy truck categories from M.A.K General Transport, Abu Dhabi. Explore the vehicle types used for transport." },
+    "eyebrow": "Fleet",
+    "h1": "Our fleet",
+    "lead": "Explore the vehicle categories used for transport. Specifications are shown only once confirmed.",
+    "tabsLabel": "Vehicle categories",
+    "specsTitle": "Specifications",
+    "noSpecs": "Capacity and dimensions will be published once confirmed by the company. Contact us to discuss your cargo.",
+    "illustrative": "Illustrative 3D model; it does not depict a specific vehicle in our fleet.",
+    "disclaimer": "Showing a vehicle category does not indicate availability. Vehicle choice is confirmed in your quote.",
+    "items": {
+      "light-trucks": { "title": "Light trucks", "summary": "Light truck transport for smaller and lighter loads." },
+      "heavy-trucks": { "title": "Heavy trucks", "summary": "Heavy truck transport for larger and heavier loads." },
+      "flatbed": { "title": "Flatbed", "summary": "Open-platform vehicles. Proposed category." },
+      "container": { "title": "Container", "summary": "Vehicles for container haulage. Proposed category." },
+      "reefer": { "title": "Refrigerated", "summary": "Temperature-controlled vehicles. Proposed category." }
+    },
+    "specLabels": { "payload": "Payload", "dimensions": "Dimensions", "bodyType": "Body type" }
+  },
+  "industries": {
+    "meta": { "title": "Industries", "description": "Industries that can use truck transport from M.A.K General Transport in Abu Dhabi. Proposed use cases." },
+    "eyebrow": "Industries",
+    "h1": "Industries we can support",
+    "lead": "Examples of where light and heavy truck transport is used. These are proposed use cases, confirmed with you during quotation.",
+    "relatedServices": "Relevant services",
+    "items": {
+      "construction": { "title": "Construction", "text": "Moving materials and equipment between suppliers, yards and sites." },
+      "manufacturing": { "title": "Manufacturing", "text": "Transport of raw materials and finished goods between facilities." },
+      "retail": { "title": "Retail and distribution", "text": "Delivering goods from warehouses and suppliers to stores and customers." },
+      "ports": { "title": "Ports and logistics", "text": "Truck transport to and from logistics hubs and ports." },
+      "infrastructure": { "title": "Infrastructure", "text": "Transport support for infrastructure works." },
+      "oilgas": { "title": "Oil and gas", "text": "Transport support for the energy sector." }
+    }
+  },
+  "projects": {
+    "meta": { "title": "Projects", "description": "Projects completed by M.A.K General Transport, Abu Dhabi." },
+    "eyebrow": "Projects",
+    "h1": "Our projects",
+    "lead": "Verified case studies will appear here.",
+    "emptyTitle": "Project case studies are being prepared",
+    "emptyText": "We are preparing approved project stories with verified scope and results. In the meantime, tell us about your own transport needs.",
+    "scope": "Scope",
+    "result": "Result"
+  },
+  "gallery": {
+    "meta": { "title": "Gallery", "description": "Photos and videos from M.A.K General Transport, Abu Dhabi." },
+    "eyebrow": "Gallery",
+    "h1": "Gallery",
+    "lead": "Photos and videos of our work will appear here.",
+    "emptyTitle": "Gallery content is coming soon",
+    "emptyText": "We are preparing real photos and videos for this page. Please check back later or contact us directly.",
+    "photos": "Photos",
+    "videos": "Videos"
+  },
+  "safety": {
+    "meta": { "title": "Safety", "description": "Safety information for transport inquiries with M.A.K General Transport, Abu Dhabi." },
+    "eyebrow": "Safety",
+    "h1": "Safety and cargo information",
+    "lead": "Safe transport starts with accurate cargo information. Here is what helps us plan your job.",
+    "prepareTitle": "Help us plan safely",
+    "prepare": [
+      { "title": "Declare the cargo", "text": "Tell us what the cargo is, including anything fragile, sensitive or hazardous." },
+      { "title": "Give weight and size", "text": "Approximate weight and dimensions help us confirm which vehicle is suitable." },
+      { "title": "Describe the locations", "text": "Share pickup and drop-off details, including any access limits you know of." },
+      { "title": "Mention special handling", "text": "Let us know about loading, securing or timing requirements up front." }
+    ],
+    "pendingTitle": "Company safety procedures",
+    "pendingText": "Approved procedures, maintenance and training descriptions and verified documents will be added after client approval.",
+    "ctaTitle": "Questions about your cargo?"
+  },
+  "privacy": {
+    "meta": { "title": "Privacy Policy", "description": "How M.A.K General Transport handles information you send through this website. Draft pending legal review." },
+    "eyebrow": "Legal",
+    "h1": "Privacy Policy",
+    "lead": "How we handle the information you send us through this website.",
+    "toc": "Contents",
+    "sections": [
+      { "id": "who", "title": "Who we are", "body": ["This website is operated by M A K General Transport, Abu Dhabi, U.A.E. For privacy questions, email the address listed on our contact page."] },
+      { "id": "collect", "title": "Information we receive", "body": ["When you submit the quote or contact form, we receive the details you enter, such as your name, contact details and information about your cargo and route.", "Please do not include sensitive personal information in your message."] },
+      { "id": "use", "title": "How we use it", "body": ["We use your details only to respond to your inquiry and to prepare a quote."] },
+      { "id": "handling", "title": "How it is handled", "body": ["This website has no customer accounts and does not store inquiries in a database. Each submission is sent by email, through an email delivery provider, to the company mailbox.", "A spam-protection check may be used on forms. Once an email is delivered it is kept in the company mailbox according to the company's own practice, which will be confirmed in the reviewed version of this policy."] },
+      { "id": "sharing", "title": "Sharing", "body": ["Your submission passes through the email provider so it can be delivered. We do not sell your information."] },
+      { "id": "rights", "title": "Your choices", "body": ["You can ask us to correct or delete an inquiry by contacting us. Detailed rights and retention periods will be set out after legal review."] },
+      { "id": "changes", "title": "Changes", "body": ["This draft will be updated after legal review. If analytics or other tools are added, this policy will be updated to describe them."] }
+    ]
+  },
+  "terms": {
+    "meta": { "title": "Terms of Use", "description": "Terms for using the M.A.K General Transport website and sending inquiries. Draft pending legal review." },
+    "eyebrow": "Legal",
+    "h1": "Terms of Use",
+    "lead": "Terms for using this website and sending inquiries.",
+    "toc": "Contents",
+    "sections": [
+      { "id": "use", "title": "Use of this website", "body": ["This website provides general information about M A K General Transport and lets you send inquiries. Please use it lawfully."] },
+      { "id": "inquiries", "title": "Inquiries and quotes", "body": ["A quote request is an inquiry, not a confirmed booking. Quotes are prepared after we review your details, and prices are not shown automatically online.", "A job is agreed with you directly once you accept a quote."] },
+      { "id": "information", "title": "Information on this site", "body": ["We aim to keep information accurate, but it may change. Descriptions of services and vehicle categories are general and do not guarantee availability."] },
+      { "id": "your-info", "title": "Information you provide", "body": ["Please provide accurate cargo and contact details. Inaccurate details may change what we can offer."] },
+      { "id": "ip", "title": "Content and ownership", "body": ["The content and branding on this website belong to the company or are used with permission. Please do not copy them without consent."] },
+      { "id": "liability", "title": "Limitation of liability", "body": ["Detailed liability, cargo terms and governing law will be set out after legal review."] },
+      { "id": "changes", "title": "Changes", "body": ["These terms are a draft and will be updated after legal review."] }
+    ]
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The page you are looking for does not exist or may have moved.",
+    "code": "404",
+    "home": "Back to home",
+    "services": "View services",
+    "contact": "Contact us"
+  },
+  "error": {
+    "title": "Something went wrong",
+    "text": "An unexpected error occurred. You can try again, or return to the home page.",
+    "retry": "Try again",
+    "home": "Back to home",
+    "contact": "Contact us"
+  }
+}

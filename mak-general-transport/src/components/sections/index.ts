@@ -1,0 +1,10 @@
+export { Hero } from "./Hero";
+export { TrustStrip } from "./TrustStrip";
+export { About } from "./About";
+export { Services } from "./Services";
+export { Fleet } from "./Fleet";
+export { Industries } from "./Industries";
+export { Coverage } from "./Coverage";
+export { Safety } from "./Safety";
+export { WhyMAK } from "./WhyMAK";
+export { QuoteCTA } from "./QuoteCTA";
