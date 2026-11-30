@@ -173,8 +173,8 @@ export function Navbar() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <LanguageSwitcher light={light} className="hidden sm:inline-flex" />
-            <Button href="/quote" variant="cta" size="sm" className="hidden sm:inline-flex">{t("quote")}</Button>
+            <LanguageSwitcher light={light} className="max-sm:!hidden" />
+            <Button href="/quote" variant="cta" size="sm" className="max-sm:!hidden">{t("quote")}</Button>
             <button
               ref={menuBtn} type="button" onClick={() => setDrawer(true)} aria-label={t("openMenu")}
               aria-expanded={drawer} aria-controls="mobile-drawer"

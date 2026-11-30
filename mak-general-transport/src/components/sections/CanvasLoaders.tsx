@@ -4,11 +4,11 @@ import { HeroCanvasLazy, FleetCanvasLazy, type FleetViewerHandle, type TruckVari
 
 /** Thin client wrappers so server sections can mount the lazy 3D layer. */
 export function HeroCanvasLoader({ className }: { className?: string }) {
-  return <HeroCanvasLazy className={className} />;
+  return <div className={className}><HeroCanvasLazy className="size-full" viewShift={-0.1} /></div>;
 }
 
 export function FleetCanvasLoader({
   variant, className, ariaLabel, handleRef,
 }: { variant: TruckVariant; className?: string; ariaLabel: string; handleRef?: Ref<FleetViewerHandle> }) {
-  return <FleetCanvasLazy ref={handleRef} variant={variant} className={className} ariaLabel={ariaLabel} showControls={false} />;
+  return <div className={className}><FleetCanvasLazy ref={handleRef} variant={variant} className="size-full" ariaLabel={ariaLabel} showControls={false} /></div>;
 }

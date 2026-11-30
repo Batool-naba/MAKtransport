@@ -15,6 +15,7 @@ export class SceneErrorBoundary extends Component<
     return { failed: true };
   }
   componentDidCatch(e: unknown) {
+    console.error('[3D] scene failed, using fallback:', e);
     this.props.onError?.(e);
   }
   render() {

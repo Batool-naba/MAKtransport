@@ -42,7 +42,7 @@ export function preloadTruck(variant: TruckVariant) {
 export function Truck({ variant = 'reefer-semi', modelUrl, onLoaded, ...rest }: TruckProps) {
   return (
     <SceneErrorBoundary fallback={<ProceduralTruck {...rest} onMounted={onLoaded} />}>
-      <Suspense fallback={<ProceduralTruck {...rest} />}>
+      <Suspense fallback={null}>
         <GltfTruck variant={variant} modelUrl={modelUrl} onLoaded={onLoaded} {...rest} />
       </Suspense>
     </SceneErrorBoundary>

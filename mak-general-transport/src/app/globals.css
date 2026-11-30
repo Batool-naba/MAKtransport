@@ -154,6 +154,10 @@ html[dir="rtl"] h4 {
   background: var(--grad-brand);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
+.text-gradient-words > span > span > span {
+  background: linear-gradient(120deg, #27ba73 0%, #40d99a 60%, #b5f5d8 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
 .container-mak { width: min(1280px, 100% - 2.5rem); margin-inline: auto; }
 .section-pad { padding-block: clamp(4rem, 9vw, 8rem); }
 .blob-green { background: radial-gradient(circle, rgba(23,178,106,.45), transparent 70%); }

@@ -2,7 +2,6 @@ import { getTranslations } from "next-intl/server";
 import { ArrowRight, MapPin } from "lucide-react";
 import { Container, Button, TextReveal, Reveal } from "@/components/ui";
 import { HeroCanvasLoader } from "./CanvasLoaders";
-import { TruckPoster } from "./TruckPoster";
 
 export async function Hero() {
   const t = await getTranslations("home.hero");
@@ -21,7 +20,7 @@ export async function Hero() {
           </Reveal>
           <h1 id="hero-title" className="mt-6 text-balance font-display text-[2.6rem] font-bold leading-[1.02] text-white sm:text-6xl lg:text-7xl rtl:leading-[1.25]">
             <TextReveal text={t("titleA")} as="span" className="block" />
-            <TextReveal text={t("titleB")} as="span" className="block text-gradient" delay={250} />
+            <TextReveal text={t("titleB")} as="span" className="block text-gradient-words" delay={250} />
           </h1>
           <Reveal delay={200}>
             <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-white/80">{t("lead")}</p>
@@ -36,8 +35,7 @@ export async function Hero() {
           </Reveal>
         </div>
         <div role="img" aria-label={t("visualLabel")} className="relative z-0 h-[300px] min-w-0 sm:h-[400px] lg:h-[560px]">
-          <TruckPoster />
-          <HeroCanvasLoader className="absolute inset-0" />
+          <HeroCanvasLoader className="absolute inset-0 [mask-image:radial-gradient(ellipse_72%_70%_at_50%_52%,#000_38%,transparent_100%)]" />
         </div>
       </Container>
       <div aria-hidden className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/30 to-transparent" />
