@@ -1,10 +1,12 @@
 "use client";
 import type { Ref } from "react";
+import { useLocale } from "next-intl";
 import { HeroCanvasLazy, FleetCanvasLazy, type FleetViewerHandle, type TruckVariant } from "@/components/three";
 
 /** Thin client wrappers so server sections can mount the lazy 3D layer. */
 export function HeroCanvasLoader({ className }: { className?: string }) {
-  return <div className={className}><HeroCanvasLazy className="size-full" viewShift={-0.1} /></div>;
+  const rtl = useLocale() === "ar";
+  return <div className={className}><HeroCanvasLazy className="size-full" viewShift={rtl ? -0.2 : 0.2} /></div>;
 }
 
 export function FleetCanvasLoader({

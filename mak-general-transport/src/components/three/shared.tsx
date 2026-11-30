@@ -1,5 +1,5 @@
 'use client';
-/* eslint-disable react-hooks/set-state-in-effect, react-hooks/refs, react-hooks/immutability, @typescript-eslint/no-unused-vars -- R3F mutates three objects in frame loops; mount-detection effects are intentional */
+/* eslint-disable react-hooks/refs -- R3F mutates three objects in frame loops; mount-detection effects are intentional */
 
 import { Component, useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';

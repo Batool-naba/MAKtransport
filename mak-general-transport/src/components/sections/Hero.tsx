@@ -10,8 +10,15 @@ export async function Hero() {
       <div aria-hidden className="absolute -top-24 start-[-10%] size-[420px] rounded-full blob-green opacity-50" />
       <div aria-hidden className="absolute bottom-0 end-[-8%] size-[360px] rounded-full blob-red opacity-30" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(rgba(255,255,255,.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.04)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(70%_60%_at_50%_40%,#000,transparent)]" />
-      <Container className="grid min-h-[88svh] items-center gap-6 pb-24 pt-28 sm:pb-28 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:pt-32">
-        <div className="relative z-10 min-w-0">
+      {/* Full-bleed 3D truck as hero background (decorative) */}
+      <div role="img" aria-label={t("visualLabel")} className="absolute inset-x-0 bottom-0 z-0 h-[52%] lg:inset-0 lg:h-full">
+        <HeroCanvasLoader className="absolute inset-0" />
+      </div>
+      {/* Opaque-ish scrims keep the headline readable over the 3D scene */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-[#101820] via-[#101820]/70 to-transparent lg:hidden" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 z-[1] hidden bg-gradient-to-r from-[#101820] via-[#101820]/75 to-transparent rtl:bg-gradient-to-l lg:block lg:[mask-image:linear-gradient(to_right,#000_0%,#000_38%,transparent_68%)] rtl:lg:[mask-image:linear-gradient(to_left,#000_0%,#000_38%,transparent_68%)]" />
+      <Container className="relative z-10 flex min-h-[100svh] items-start pb-24 pt-28 lg:items-center lg:pt-32">
+        <div className="relative z-10 min-w-0 lg:max-w-[46%]">
           <Reveal>
             <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white">
               <MapPin className="size-4 text-[#27ba73]" aria-hidden />
@@ -33,9 +40,6 @@ export async function Hero() {
               {t("ctaServices")}
             </Button>
           </Reveal>
-        </div>
-        <div role="img" aria-label={t("visualLabel")} className="relative z-0 h-[300px] min-w-0 sm:h-[400px] lg:h-[560px]">
-          <HeroCanvasLoader className="absolute inset-0 [mask-image:radial-gradient(ellipse_72%_70%_at_50%_52%,#000_38%,transparent_100%)]" />
         </div>
       </Container>
       <div aria-hidden className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/30 to-transparent" />
