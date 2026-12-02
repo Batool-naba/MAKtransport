@@ -1,5 +1,7 @@
 "use client";
 import { useSyncExternalStore } from "react";
+import { preload } from "react-dom";
+import { TRUCK_VARIANTS } from "@/components/three/variants";
 import { Truck } from "lucide-react";
 import { FleetCanvasLazy } from "@/components/three";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -15,6 +17,7 @@ function hasWebGL() {
 /** 3D viewer (lazy, WebGL only) with a static card fallback for no-WebGL / reduced-motion users. */
 export function FleetViewer({ variant, title, note }: { variant: FleetVariant; title: string; note: string }) {
   const reduced = useReducedMotion();
+  preload(TRUCK_VARIANTS[variant].url, { as: "fetch", crossOrigin: "anonymous" });
   const gl = useSyncExternalStore(() => () => {}, hasWebGL, () => false);
   const show3d = gl && !reduced;
 

@@ -1,0 +1,40 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/[locale]/layout,_N_T_/[locale]/gallery/layout,_N_T_/[locale]/gallery/page,_N_T_/en/gallery"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/$d$locale",
+    "/$d$locale/gallery/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 64,
+    "slots": {
+      "children": {
+        "hints": 32,
+        "slots": {
+          "children": {
+            "hints": 64,
+            "slots": {
+              "children": {
+                "hints": 160,
+                "slots": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/46cf66184b26378f0bdcbc8a7389078eb7cc362938c7ccfc0992bed5a62863a8/$/en/gallery",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/[locale]/gallery/page"
+    },
+    "isFallback": false
+  }
+}

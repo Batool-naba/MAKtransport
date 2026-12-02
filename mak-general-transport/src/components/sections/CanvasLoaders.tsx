@@ -1,11 +1,14 @@
 "use client";
 import type { Ref } from "react";
+import { preload } from "react-dom";
 import { useLocale } from "next-intl";
+import { TRUCK_VARIANTS } from "@/components/three/variants";
 import { HeroCanvasLazy, FleetCanvasLazy, type FleetViewerHandle, type TruckVariant } from "@/components/three";
 
 /** Thin client wrappers so server sections can mount the lazy 3D layer. */
 export function HeroCanvasLoader({ className }: { className?: string }) {
   const rtl = useLocale() === "ar";
+  preload(TRUCK_VARIANTS["reefer-semi"].url, { as: "fetch", crossOrigin: "anonymous" });
   return <div className={className}><HeroCanvasLazy className="size-full" viewShift={rtl ? -0.2 : 0.2} /></div>;
 }
 
