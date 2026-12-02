@@ -13,16 +13,16 @@ export function SectionHeading({
     <header className={cn("max-w-3xl", align === "center" && "mx-auto text-center", className)}>
       {eyebrow && (
         <p className={cn("mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] rtl:text-sm rtl:tracking-normal",
-          dark ? "text-[#27ba73]" : "text-[#087c41]")}>
-          <span aria-hidden className={cn("h-0.5 w-8 rounded-full", dark ? "bg-[#27ba73]" : "bg-[#087c41]")} />
+          dark ? "text-green-400" : "text-green-500")}>
+          <span aria-hidden className={cn("h-0.5 w-8 rounded-full", dark ? "bg-green-400" : "bg-green-500")} />
           {eyebrow}
         </p>
       )}
-      <Tag id={id} className={cn("text-balance text-3xl font-bold leading-[1.1] sm:text-4xl lg:text-5xl", dark ? "text-white" : "text-[#101820]")}>
+      <Tag id={id} className={cn("text-balance text-3xl font-bold leading-[1.1] sm:text-4xl lg:text-5xl", dark ? "text-white" : "text-ink")}>
         {title}
       </Tag>
       {lead && (
-        <p className={cn("mt-4 text-pretty text-base leading-relaxed sm:text-lg", dark ? "text-white/80" : "text-[#34443c]")}>{lead}</p>
+        <p className={cn("mt-4 text-pretty text-base leading-relaxed sm:text-lg", dark ? "text-white/80" : "text-body")}>{lead}</p>
       )}
     </header>
   );

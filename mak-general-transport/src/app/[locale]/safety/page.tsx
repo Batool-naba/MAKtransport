@@ -35,9 +35,9 @@ export default async function SafetyPage({ params }: Props) {
               <li key={it.title}>
                 <Reveal delay={i * 70} className="h-full">
                   <GlassCard variant="light" className="h-full">
-                    <span aria-hidden className="mb-4 grid size-10 place-items-center rounded-full bg-[#087c41] font-bold text-white">{i + 1}</span>
-                    <h3 className="text-xl font-bold text-[#101820]">{it.title}</h3>
-                    <p className="mt-2 leading-relaxed text-[#34443c]">{it.text}</p>
+                    <span aria-hidden className="mb-4 grid size-10 place-items-center rounded-full bg-green-500 font-bold text-white">{i + 1}</span>
+                    <h3 className="text-xl font-bold text-ink">{it.title}</h3>
+                    <p className="mt-2 leading-relaxed text-body">{it.text}</p>
                   </GlassCard>
                 </Reveal>
               </li>

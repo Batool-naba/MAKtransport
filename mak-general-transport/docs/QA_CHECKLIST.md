@@ -9,17 +9,17 @@ Status values: PASS (with evidence), FAIL, PARTIAL, NOT TESTED. Nothing is marke
 | `eslint src` | PASS | 0 errors |
 | `next build` | PASS | all routes generated |
 | `npm audit --omit=dev` | PASS | 0 vulnerabilities |
-| Playwright smoke tests | PASS | 66/66 on `feature/mak-premium-v2` (2026-12-02): 12 routes x 2 locales render with no page errors, `/projects` and `/gallery` 404, RTL/LTR, no hidden links in nav, no horizontal overflow on home, quote validation, robots and sitemap |
+| Playwright suite (smoke + nav + viewport sweep) | PASS | 97 tests, 2026-12-02. First full run: 90 passed, 7 timed out under 7-way parallel load (software WebGL); after limiting to 2 workers and raising timeouts, the 7 re-ran and passed. Covers 12 routes x en/ar, hidden pages 404, RTL/LTR, nav keyboard + drawer focus trap/Escape/focus return, language switch, footer links, quote validation, robots/sitemap, overflow at all 11 widths |
 | EN/AR key parity | PASS | script, all 5 files equal |
 
 ## Per page (en and ar): `/`, `/about`, `/services`, `/services/light-truck-transport`, `/services/heavy-truck-transport`, `/fleet`, `/industries`, `/projects`, `/gallery`, `/safety`, `/contact`, `/quote`, `/privacy`, `/terms`, 404
 | Check | Status |
 |---|---|
 | Renders without page errors | PASS for the 12 live routes in en and ar (desktop and mobile Chrome); console warnings and 2560/320 px widths NOT TESTED |
-| No horizontal overflow at 320 / 360 / 375 / 390 / 414 / 768 / 1024 / 1280 / 1440 / 1920 / 2560 | NOT TESTED |
+| No horizontal overflow at 320 / 360 / 375 / 390 / 414 / 768 / 1024 / 1280 / 1440 / 1920 / 2560 | PASS on `/`, `/about`, `/services`, `/fleet`, `/contact`, `/quote` in en and ar (found and fixed one real overflow: ar `/about` at 320 px). Other pages NOT TESTED |
 | No overlapping or clipped text | NOT TESTED |
 | RTL layout correct (Arabic) | NOT TESTED |
-| Keyboard navigation and visible focus | NOT TESTED |
+| Keyboard navigation and visible focus | PARTIAL: nav, services menu, drawer, skip link tested; visible-focus styling and form pages NOT TESTED |
 | Colour contrast on glass surfaces | NOT TESTED |
 | Reduced-motion respected | NOT TESTED |
 

@@ -13,9 +13,9 @@ function Brand({ light }: { light: boolean }) {
   const t = useTranslations("nav");
   return (
     <Link href="/" aria-label={t("homeAria")} className="group inline-flex min-h-11 items-center gap-2.5 rounded-xl">
-      <span aria-hidden className="h-9 w-1.5 rounded-full bg-[#c71924]" />
-      <span dir="ltr" className={cn("font-display text-lg font-bold leading-none tracking-tight transition-colors", light ? "text-[#101820]" : "text-white")}>
-        M.A.K <span className={cn("block text-[0.62rem] font-semibold uppercase tracking-[0.2em]", light ? "text-[#087c41]" : "text-[#27ba73]")}>General Transport</span>
+      <span aria-hidden className="h-9 w-1.5 rounded-full bg-red-500" />
+      <span dir="ltr" className={cn("font-display text-lg font-bold leading-none tracking-tight transition-colors", light ? "text-ink" : "text-white")}>
+        M.A.K <span className={cn("block text-[0.62rem] font-semibold uppercase tracking-[0.2em]", light ? "text-green-500" : "text-green-400")}>General Transport</span>
       </span>
     </Link>
   );
@@ -35,7 +35,7 @@ function LanguageSwitcher({ light, className }: { light: boolean; className?: st
       aria-label={locale === "ar" ? t("switchTo") : "التبديل إلى العربية (Switch to Arabic)"}
       className={cn(
         "inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-full border px-3 text-sm font-bold transition-colors",
-        light ? "border-[#dce5df] text-[#101820] hover:bg-[#e9f6ef]" : "border-white/30 text-white hover:bg-white/15",
+        light ? "border-line text-ink hover:bg-tint" : "border-white/30 text-white hover:bg-white/15",
         className,
       )}
     >
@@ -100,21 +100,21 @@ export function Navbar() {
   const linkCls = (active: boolean) =>
     cn("relative inline-flex min-h-11 items-center rounded-full px-3.5 text-[0.95rem] font-semibold transition-colors",
       light
-        ? active ? "text-[#087c41]" : "text-[#101820] hover:text-[#087c41]"
+        ? active ? "text-green-500" : "text-ink hover:text-green-500"
         : active ? "text-white" : "text-white/85 hover:text-white");
 
   const underline = (active: boolean) => (
     <span aria-hidden className={cn("absolute inset-x-3.5 bottom-1.5 h-0.5 origin-center rounded-full transition-transform duration-300",
-      light ? "bg-[#087c41]" : "bg-[#27ba73]", active ? "scale-x-100" : "scale-x-0")} />
+      light ? "bg-green-500" : "bg-green-400", active ? "scale-x-100" : "scale-x-0")} />
   );
 
   return (
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-300",
+          "fixed inset-x-0 top-0 z-[var(--z-nav)] transition-[background-color,box-shadow,backdrop-filter] duration-300",
           light
-            ? "border-b border-[#dce5df]/80 bg-white/85 shadow-[0_6px_28px_rgba(16,24,32,.07)] backdrop-blur-[16px] backdrop-saturate-150"
+            ? "border-b border-line/80 bg-white/85 shadow-[0_6px_28px_rgba(16,24,32,.07)] backdrop-blur-[16px] backdrop-saturate-150"
             : "border-b border-transparent bg-transparent",
         )}
       >
@@ -144,7 +144,7 @@ export function Navbar() {
                     <button
                       ref={svcBtn} type="button" aria-expanded={svc} aria-controls="services-menu" aria-label={t("servicesMenu")}
                       onClick={() => setSvc((v) => !v)}
-                      className={cn("grid size-9 place-items-center rounded-full", light ? "text-[#101820]" : "text-white")}
+                      className={cn("grid size-9 place-items-center rounded-full", light ? "text-ink" : "text-white")}
                     >
                       <ChevronDown aria-hidden className={cn("size-4 transition-transform", svc && "rotate-180")} />
                     </button>
@@ -156,7 +156,7 @@ export function Navbar() {
                       <ul className="glass-light !rounded-2xl p-2">
                         {[{ key: "allServices" as const, href: "/services" }, ...SERVICE_LINKS].map((s) => (
                           <li key={s.key}>
-                            <Link href={s.href} className="flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold text-[#101820] hover:bg-[#e9f6ef] hover:text-[#087c41]">
+                            <Link href={s.href} className="flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold text-ink hover:bg-tint hover:text-green-500">
                               {t(s.key)}
                             </Link>
                           </li>
@@ -176,7 +176,7 @@ export function Navbar() {
               ref={menuBtn} type="button" onClick={() => setDrawer(true)} aria-label={t("openMenu")}
               aria-expanded={drawer} aria-controls="mobile-drawer"
               className={cn("grid size-11 place-items-center rounded-full border lg:hidden",
-                light ? "border-[#dce5df] text-[#101820]" : "border-white/30 text-white")}
+                light ? "border-line text-ink" : "border-white/30 text-white")}
             >
               <Menu aria-hidden className="size-5" />
             </button>
@@ -185,15 +185,15 @@ export function Navbar() {
       </header>
 
       {/* Mobile drawer */}
-      <div className={cn("fixed inset-0 z-[60] lg:hidden", !drawer && "pointer-events-none")} inert={!drawer}>
+      <div className={cn("fixed inset-0 z-[var(--z-drawer)] lg:hidden", !drawer && "pointer-events-none")} inert={!drawer}>
         <div
           aria-hidden onClick={() => setDrawer(false)}
-          className={cn("absolute inset-0 bg-[#101820]/60 transition-opacity duration-300 motion-reduce:transition-none", drawer ? "opacity-100" : "opacity-0")}
+          className={cn("absolute inset-0 bg-ink/60 transition-opacity duration-300 motion-reduce:transition-none", drawer ? "opacity-100" : "opacity-0")}
         />
         <div
           ref={drawerRef} id="mobile-drawer" role="dialog" aria-modal="true" aria-label={t("mobileLabel")} tabIndex={-1}
           className={cn(
-            "absolute inset-y-0 end-0 flex w-[min(88vw,380px)] flex-col overflow-y-auto bg-[#101820] text-white shadow-2xl outline-none transition-transform duration-300 ease-out motion-reduce:transition-none",
+            "absolute inset-y-0 end-0 flex w-[min(88vw,380px)] flex-col overflow-y-auto bg-ink text-white shadow-2xl outline-none transition-transform duration-300 ease-out motion-reduce:transition-none",
             drawer ? "translate-x-0" : "translate-x-full rtl:-translate-x-full",
           )}
         >
@@ -213,7 +213,7 @@ export function Navbar() {
                     <Link
                       href={href} aria-current={active ? "page" : undefined}
                       className={cn("flex min-h-12 items-center rounded-xl px-3 text-lg font-semibold",
-                        active ? "bg-white/10 text-[#27ba73]" : "text-white/90 hover:bg-white/5")}
+                        active ? "bg-white/10 text-green-400" : "text-white/90 hover:bg-white/5")}
                     >
                       {t(key)}
                     </Link>

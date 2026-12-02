@@ -47,8 +47,8 @@ export default async function ProjectsPage({ params }: Props) {
                   <GlassCard variant="light" className="h-full">
                     <PendingBadge label={s("pending")} show={!p.published} className="mb-3" />
                     {p.images[0] && <ImageFrame src={p.images[0].src} alt={p.images[0].alt[lang]} width={800} height={600} ratio="4/3" rounded="2xl" className="mb-4" />}
-                    <h2 className="text-xl font-bold text-[#101820]">{p.title[lang]}</h2>
-                    <p className="mt-2 text-[#34443c]">{p.summary[lang]}</p>
+                    <h2 className="text-xl font-bold text-ink">{p.title[lang]}</h2>
+                    <p className="mt-2 text-body">{p.summary[lang]}</p>
                     <p className="mt-3 text-sm"><strong>{t("scope")}:</strong> {p.scope[lang]}</p>
                     {p.result && <p className="mt-1 text-sm"><strong>{t("result")}:</strong> {p.result[lang]}</p>}
                   </GlassCard>

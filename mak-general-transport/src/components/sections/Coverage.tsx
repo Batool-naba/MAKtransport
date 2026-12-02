@@ -12,19 +12,19 @@ export async function Coverage() {
             <SectionHeading id="coverage-title" eyebrow={t("eyebrow")} title={t("title")} lead={t("lead")} />
           </Reveal>
           <Reveal delay={100}>
-            <p className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#e9f6ef] px-4 py-2 text-sm font-semibold text-[#064a2b]">
+            <p className="mt-6 inline-flex items-center gap-2 rounded-full bg-tint px-4 py-2 text-sm font-semibold text-green-700">
               <span className="sr-only">{t("statusLabel")}: </span>
               {t("status")}
             </p>
             <ul aria-label={t("listLabel")} className="mt-6 space-y-3">
               {list.map((l) => (
-                <li key={l} className="flex items-start gap-3 text-[#34443c]">
-                  <span aria-hidden className="mt-2 size-2 shrink-0 rounded-full bg-[#087c41]" />
+                <li key={l} className="flex items-start gap-3 text-body">
+                  <span aria-hidden className="mt-2 size-2 shrink-0 rounded-full bg-green-500" />
                   {l}
                 </li>
               ))}
             </ul>
-            <Button href="/contact" variant="outline" className="mt-8 text-[#087c41]">
+            <Button href="/contact" variant="outline" className="mt-8 text-green-500">
               {t("cta")}
             </Button>
           </Reveal>
@@ -45,7 +45,7 @@ export async function Coverage() {
               <circle cx="360" cy="70" r="7" fill="#087c41" opacity=".6" />
               <text x="56" y="228" fontSize="13" fontWeight="700" fill="#101820">Abu Dhabi</text>
             </svg>
-            <p className="mt-2 text-center text-xs font-semibold uppercase tracking-wider text-[#52645b] rtl:tracking-normal">{t("illustrative")}</p>
+            <p className="mt-2 text-center text-xs font-semibold uppercase tracking-wider text-muted rtl:tracking-normal">{t("illustrative")}</p>
           </GlassCard>
         </Reveal>
       </Container>

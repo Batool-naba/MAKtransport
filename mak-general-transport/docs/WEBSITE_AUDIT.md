@@ -45,6 +45,7 @@ Severity: H = fix before relying on the site, M = should fix, L = polish.
 | F10 | M | Turnstile widget showed "Unable to connect to website": widget had 1 hostname instead of 2. Owner-side fix pending. Quote and contact forms are untested in production. | Cloudflare dashboard |
 | F11 | L (FIXED in Phase 1) | `public/images/about-truck.png` (442 KB) is no longer referenced. | grep |
 | F12 | L | `docs/` blueprint files still describe the old fonts (Manrope, Space Grotesk). | docs |
+| F15 | M | Hero 3D truck is cropped at the right edge on desktop (cab partly outside the frame at 1280 px) and the home page saturates software rendering. Seen in screenshots; belongs to Phase 5. | screenshots en-home-1280 |
 | F13 | L | Home hero and several sections still use gradient and blob effects heavier than the "controlled" direction asks for. Needs visual review. | `globals.css`, `Hero.tsx` |
 | F14 | L | Founder section added without which person in the photo is the founder, and without the second person's name or role. | `about/page.tsx` |
 

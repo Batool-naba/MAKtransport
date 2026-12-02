@@ -20,9 +20,9 @@ export async function Safety() {
             <li key={key} className="min-w-0">
               <Reveal delay={i * 90} className="h-full">
                 <GlassCard variant="light" className="h-full">
-                  <span aria-hidden className="font-display text-4xl font-bold text-[#087c41]/30">0{i + 1}</span>
-                  <h3 className="mt-4 font-display text-lg font-bold text-[#101820]">{t(`items.${key}.title`)}</h3>
-                  <p className="mt-2 text-[#34443c]">{t(`items.${key}.text`)}</p>
+                  <span aria-hidden className="font-display text-4xl font-bold text-green-500/30">0{i + 1}</span>
+                  <h3 className="mt-4 font-display text-lg font-bold text-ink">{t(`items.${key}.title`)}</h3>
+                  <p className="mt-2 text-body">{t(`items.${key}.text`)}</p>
                 </GlassCard>
               </Reveal>
             </li>

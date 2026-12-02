@@ -20,7 +20,7 @@ export function Footer() {
             <Link href="/" className="inline-flex min-h-11 items-center gap-2.5">
               <span dir="ltr" className="font-display text-lg font-bold">M.A.K <span className="text-white/80">General Transport</span></span>
             </Link>
-            <p className="mt-4 font-display text-lg font-semibold text-[#27ba73]">{t("tagline")}</p>
+            <p className="mt-4 font-display text-lg font-semibold text-green-400">{t("tagline")}</p>
             <p className="mt-2 max-w-sm text-[0.95rem] leading-relaxed text-white/75">{t("about")}</p>
           </div>
 

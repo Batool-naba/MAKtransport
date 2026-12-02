@@ -9,7 +9,7 @@ export function LegalPage({
   return (
     <section className="mode-light section-pad">
       <Container narrow>
-        <div role="note" className="mb-10 flex gap-3 rounded-2xl border border-[#e0b44c]/60 bg-[#fff8e6] p-5 text-[#4d3b0c]">
+        <div role="note" className="mb-10 flex gap-3 rounded-2xl border border-warn-line/60 bg-warn-bg p-5 text-warn-ink">
           <div>
             <p className="font-bold">{draftTitle}</p>
             <p className="mt-1 leading-relaxed">{draftText}</p>
@@ -18,12 +18,12 @@ export function LegalPage({
 
         <GlassCard variant="light" className="mb-10">
           <nav aria-label={tocLabel}>
-            <p className="mb-3 text-sm font-bold uppercase tracking-wider text-[#52645b] rtl:tracking-normal">{tocLabel}</p>
+            <p className="mb-3 text-sm font-bold uppercase tracking-wider text-muted rtl:tracking-normal">{tocLabel}</p>
             <ol className="grid gap-x-8 sm:grid-cols-2">
               {sections.map((s, i) => (
                 <li key={s.id}>
-                  <a href={`#${s.id}`} className="inline-flex min-h-11 items-center gap-2 text-[#087c41] underline-offset-4 hover:underline">
-                    <span className="tabular-nums text-[#52645b]">{i + 1}.</span>{s.title}
+                  <a href={`#${s.id}`} className="inline-flex min-h-11 items-center gap-2 text-green-500 underline-offset-4 hover:underline">
+                    <span className="tabular-nums text-muted">{i + 1}.</span>{s.title}
                   </a>
                 </li>
               ))}
@@ -34,8 +34,8 @@ export function LegalPage({
         <div className="space-y-10">
           {sections.map((s, i) => (
             <section key={s.id} id={s.id} className="scroll-mt-28" aria-labelledby={`${s.id}-h`}>
-              <h2 id={`${s.id}-h`} className="mb-3 text-2xl font-bold text-[#101820]">{i + 1}. {s.title}</h2>
-              <div className="space-y-3 leading-relaxed text-[#34443c]">
+              <h2 id={`${s.id}-h`} className="mb-3 text-2xl font-bold text-ink">{i + 1}. {s.title}</h2>
+              <div className="space-y-3 leading-relaxed text-body">
                 {s.body.map((p, j) => <p key={j}>{p}</p>)}
               </div>
             </section>

@@ -12,8 +12,8 @@ export function PageBanner({
       <Container>
         <Breadcrumb items={crumbs} label={crumbLabel} tone="dark" className="mb-5" />
         {eyebrow && (
-          <p className="mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#27ba73] rtl:text-sm rtl:tracking-normal">
-            <span aria-hidden className="h-0.5 w-8 rounded-full bg-[#27ba73]" />
+          <p className="mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-green-400 rtl:text-sm rtl:tracking-normal">
+            <span aria-hidden className="h-0.5 w-8 rounded-full bg-green-400" />
             {eyebrow}
           </p>
         )}

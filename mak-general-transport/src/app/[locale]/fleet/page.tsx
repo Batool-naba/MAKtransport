@@ -43,7 +43,7 @@ export default async function FleetPage({ params }: Props) {
             tabs={tabs} tabsLabel={t("tabsLabel")} specsTitle={t("specsTitle")} noSpecs={t("noSpecs")}
             illustrative={t("illustrative")} quoteLabel={s("requestQuote")} pendingLabel={s("pending")}
           />
-          <p className="mt-8 text-sm text-[#52645b]">{t("disclaimer")}</p>
+          <p className="mt-8 text-sm text-muted">{t("disclaimer")}</p>
         </Container>
       </section>
       <CtaBand title={s("ctaTitle")} text={s("ctaText")} quoteLabel={s("requestQuote")} callLabel={s("callUs")} />

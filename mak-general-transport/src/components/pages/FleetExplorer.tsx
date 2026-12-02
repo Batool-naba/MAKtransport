@@ -42,7 +42,7 @@ export function FleetExplorer({
             tabIndex={i === active ? 0 : -1}
             onClick={() => setActive(i)} onKeyDown={(e) => onKey(e, i)}
             className={cn("min-h-11 rounded-full border px-5 text-sm font-semibold transition-colors",
-              i === active ? "border-[#087c41] bg-[#087c41] text-white" : "border-[#dce5df] bg-white text-[#101820] hover:border-[#087c41]")}
+              i === active ? "border-green-500 bg-green-500 text-white" : "border-line bg-white text-ink hover:border-green-500")}
           >
             {t.title}
           </button>
@@ -52,22 +52,22 @@ export function FleetExplorer({
       <div id={`${uid}-p`} role="tabpanel" aria-labelledby={`${uid}-t${active}`} className="mt-6 grid items-start gap-6 lg:grid-cols-[1.3fr_1fr]">
         <div className="min-w-0">
           <FleetViewer key={cur.id} variant={cur.variant} title={cur.title} note={illustrative} />
-          <p className="mt-3 text-sm text-[#52645b]">{illustrative}</p>
+          <p className="mt-3 text-sm text-muted">{illustrative}</p>
         </div>
         <GlassCard variant="light">
-          <h3 className="text-2xl font-bold text-[#101820]">{cur.title}</h3>
-          {cur.pending && <p className="mt-2 inline-block rounded-full border border-dashed border-[#c71924]/50 bg-[#c71924]/10 px-3 py-1 text-xs font-semibold text-[#a5121b]">{pendingLabel}</p>}
-          <p className="mt-3 leading-relaxed text-[#34443c]">{cur.summary}</p>
-          <h4 className="mt-6 text-sm font-bold uppercase tracking-wider text-[#52645b] rtl:tracking-normal">{specsTitle}</h4>
+          <h3 className="text-2xl font-bold text-ink">{cur.title}</h3>
+          {cur.pending && <p className="mt-2 inline-block rounded-full border border-dashed border-red-500/50 bg-red-500/10 px-3 py-1 text-xs font-semibold text-red-700">{pendingLabel}</p>}
+          <p className="mt-3 leading-relaxed text-body">{cur.summary}</p>
+          <h4 className="mt-6 text-sm font-bold uppercase tracking-wider text-muted rtl:tracking-normal">{specsTitle}</h4>
           {cur.specs.length ? (
-            <dl className="mt-2 divide-y divide-[#dce5df]">
+            <dl className="mt-2 divide-y divide-line">
               {cur.specs.map((s) => (
                 <div key={s.label} className="flex justify-between gap-4 py-2">
-                  <dt className="text-[#52645b]">{s.label}</dt><dd className="font-semibold text-[#101820]">{s.value}</dd>
+                  <dt className="text-muted">{s.label}</dt><dd className="font-semibold text-ink">{s.value}</dd>
                 </div>
               ))}
             </dl>
-          ) : <p className="mt-2 leading-relaxed text-[#52645b]">{noSpecs}</p>}
+          ) : <p className="mt-2 leading-relaxed text-muted">{noSpecs}</p>}
           <Button href={cur.serviceSlug ? `/quote?service=${cur.serviceSlug}` : "/quote"} variant="cta" className="mt-6">{quoteLabel}</Button>
         </GlassCard>
       </div>

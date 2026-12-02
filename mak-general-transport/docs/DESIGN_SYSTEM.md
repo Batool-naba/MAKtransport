@@ -29,7 +29,14 @@ Buttons: `Button` (primary, cta, glass, outline, text). Cards: `GlassCard` (ligh
 5. No raw hex in components; use tokens.
 6. No invented statistics, certifications or testimonials.
 
-## Proposed additions (Phase 2)
+## Tokens added in Phase 2 (`globals.css`, `@theme inline` and `:root`)
+- Colour utilities: `ink`, `body`, `muted`, `line`, `tint`, `snow`, `green-400/500/600/700/950`, `red-400/500/700`, `warn-bg/line/ink`. Components now use these (`text-ink`, `bg-green-500`, `border-line`) instead of raw hex. Only two one-off dark backgrounds (footer `#0b2a1d`, one `#05090c`) remain as raw values.
+- Shadows `--shadow-card/raised/overlay`, radii `--radius-card/media`, z-index map `--z-content/floating/nav/drawer/dialog/skip` (used via `z-[var(--z-*)]`), durations `--dur-fast/base/slow`.
+
+## Still proposed
+(spacing scale and further blob/gradient reduction; do with the Phase 3 homepage work)
+
+## Original proposal (Phase 2)
 Spacing scale, radius scale (sm/md/lg/pill), shadow scale (card, raised, overlay), z-index map (nav 40, floating bar 40, dialog 50), duration tokens (150/250/400 ms), container widths (narrow 768, default 1280). Reduce blob and gradient usage to the hero and CTA band only.
 
 ## Breakpoints

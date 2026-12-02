@@ -24,7 +24,7 @@ export function Accordion({
   };
 
   return (
-    <div data-acc className={cn("divide-y rounded-2xl border", dark ? "divide-white/10 border-white/15" : "divide-[#dce5df] border-[#dce5df] bg-white", className)}>
+    <div data-acc className={cn("divide-y rounded-2xl border", dark ? "divide-white/10 border-white/15" : "divide-line border-line bg-white", className)}>
       {items.map((it, i) => {
         const isOpen = open.includes(i);
         const hid = `${uid}-h${i}`;
@@ -36,16 +36,16 @@ export function Accordion({
                 id={hid} data-acc-h type="button" aria-expanded={isOpen} aria-controls={pid}
                 onClick={() => toggle(i)} onKeyDown={(e) => onKey(e, i)}
                 className={cn("flex min-h-14 w-full items-center justify-between gap-4 px-5 py-4 text-start text-base font-semibold sm:text-lg",
-                  dark ? "text-white" : "text-[#101820]")}
+                  dark ? "text-white" : "text-ink")}
               >
                 <span>{it.question}</span>
-                <Plus aria-hidden className={cn("size-5 shrink-0 transition-transform duration-300", isOpen && "rotate-45", dark ? "text-[#27ba73]" : "text-[#087c41]")} />
+                <Plus aria-hidden className={cn("size-5 shrink-0 transition-transform duration-300", isOpen && "rotate-45", dark ? "text-green-400" : "text-green-500")} />
               </button>
             </h3>
             <div id={pid} role="region" aria-labelledby={hid}
               className={cn("grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none", isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
               <div className="overflow-hidden" inert={!isOpen}>
-                <div className={cn("px-5 pb-5 leading-relaxed", dark ? "text-white/80" : "text-[#34443c]")}>{it.answer}</div>
+                <div className={cn("px-5 pb-5 leading-relaxed", dark ? "text-white/80" : "text-body")}>{it.answer}</div>
               </div>
             </div>
           </div>

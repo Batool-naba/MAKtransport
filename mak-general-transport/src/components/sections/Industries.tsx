@@ -15,8 +15,8 @@ export async function Industries() {
             return (
               <li key={k} className="min-w-0">
                 <Reveal delay={i * 60} className="h-full">
-                  <GlassCard variant="light" padded={false} className="flex h-full min-h-28 flex-col gap-3 border-s-4 border-s-[#087c41] p-5">
-                    <span className="font-semibold text-[#101820]">{t(`items.${k}`)}</span>
+                  <GlassCard variant="light" padded={false} className="flex h-full min-h-28 flex-col gap-3 border-s-4 border-s-green-500 p-5">
+                    <span className="font-semibold text-ink">{t(`items.${k}`)}</span>
                   </GlassCard>
                 </Reveal>
               </li>

@@ -53,7 +53,7 @@ export function FleetShowcase() {
               onClick={() => setVariant(v)}
               onKeyDown={(e) => onKey(e, i)}
               className={`min-h-11 shrink-0 rounded-full border px-5 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
-                on ? "border-[#27ba73] bg-[#087c41] text-white shadow-[0_8px_24px_rgba(8,124,65,.4)]" : "border-white/20 bg-white/5 text-white/80 hover:bg-white/15"
+                on ? "border-green-400 bg-green-500 text-white shadow-[0_8px_24px_rgba(8,124,65,.4)]" : "border-white/20 bg-white/5 text-white/80 hover:bg-white/15"
               }`}
             >
               {t(`variants.${v}.tab`)}
@@ -79,13 +79,13 @@ export function FleetShowcase() {
         </div>
 
         <div className="glass-dark min-w-0 p-6 sm:p-8" aria-live="polite">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#27ba73] rtl:text-sm rtl:tracking-normal">{t("specTitle")}</p>
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-green-400 rtl:text-sm rtl:tracking-normal">{t("specTitle")}</p>
           <h3 className="mt-2 font-display text-2xl font-bold text-white">{t(`variants.${variant}.title`)}</h3>
           <p className="mt-3 leading-relaxed text-white/80">{t(`variants.${variant}.text`)}</p>
           <ul className="mt-5 space-y-2">
             {uses.map((u) => (
               <li key={u} className="flex items-start gap-2 text-white/90">
-                <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-[#27ba73]" />
+                <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-green-400" />
                 {u}
               </li>
             ))}

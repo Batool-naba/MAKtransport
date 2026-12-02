@@ -42,13 +42,13 @@ export default async function AboutPage({ params }: Props) {
           <div className="grid gap-10 lg:grid-cols-2">
             <Reveal>
               <SectionHeading eyebrow={t("whoTitle")} title={t("whoTitle")} lead={t("whoText")} />
-              <h3 className="mt-8 text-2xl font-bold text-[#101820]">{t("whatTitle")}</h3>
-              <p className="mt-3 leading-relaxed text-[#34443c]">{t("whatText")}</p>
+              <h3 className="mt-8 text-2xl font-bold text-ink">{t("whatTitle")}</h3>
+              <p className="mt-3 leading-relaxed text-body">{t("whatText")}</p>
             </Reveal>
             <Reveal delay={100}>
               <GlassCard variant="light">
-                <h2 className="text-2xl font-bold text-[#101820]">{t("detailsTitle")}</h2>
-                <dl className="mt-4 divide-y divide-[#dce5df]">
+                <h2 className="text-2xl font-bold text-ink">{t("detailsTitle")}</h2>
+                <dl className="mt-4 divide-y divide-line">
                   <Row label={t("detailName")} value={`${company.name} ${company.legalDesignation}`} ltr />
                   <Row label={t("detailLocation")} value={company.city} ltr />
                   {company.phones.map((p) => <Row key={p} label={t("detailPhone")} value={p} ltr href={`tel:${p.replace(/\s/g, "")}`} />)}
@@ -64,18 +64,18 @@ export default async function AboutPage({ params }: Props) {
         <Container className="grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
           <Reveal direction="scale" className="min-w-0">
             <figure className="mx-auto max-w-md lg:max-w-none">
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2rem] bg-[#101820] shadow-[0_20px_60px_rgba(16,24,32,.25)]">
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2rem] bg-ink shadow-[0_20px_60px_rgba(16,24,32,.25)]">
                 <Image src="/images/founders.jpg" alt={t("founder.imageAlt")} fill sizes="(min-width:1024px) 520px, 100vw" className="object-cover object-top" />
               </div>
-              <figcaption className="mt-3 text-sm text-[#52645b]">{t("founder.caption")}</figcaption>
+              <figcaption className="mt-3 text-sm text-muted">{t("founder.caption")}</figcaption>
             </figure>
           </Reveal>
           <Reveal delay={100} className="min-w-0">
             <SectionHeading id="founder-title" eyebrow={t("founder.eyebrow")} title={t("founder.title")} />
-            <p className="mt-6 text-lg leading-relaxed text-[#34443c]">{t("founder.text")}</p>
-            <div className="mt-8 border-s-4 border-[#c71924] ps-5">
-              <p className="font-display text-xl font-bold text-[#101820]">{t("founder.name")}</p>
-              <p className="mt-1 text-[#52645b]">{t("founder.role")}</p>
+            <p className="mt-6 text-lg leading-relaxed text-body">{t("founder.text")}</p>
+            <div className="mt-8 border-s-4 border-red-500 ps-5">
+              <p className="font-display text-xl font-bold text-ink">{t("founder.name")}</p>
+              <p className="mt-1 text-muted">{t("founder.role")}</p>
             </div>
           </Reveal>
         </Container>
@@ -89,9 +89,9 @@ export default async function AboutPage({ params }: Props) {
               <li key={a.title}>
                 <Reveal delay={i * 80} className="h-full">
                   <GlassCard variant="light" className="h-full">
-                    <span aria-hidden className="mb-4 grid size-10 place-items-center rounded-full bg-[#087c41] font-bold text-white">{i + 1}</span>
-                    <h3 className="text-xl font-bold text-[#101820]">{a.title}</h3>
-                    <p className="mt-2 leading-relaxed text-[#34443c]">{a.text}</p>
+                    <span aria-hidden className="mb-4 grid size-10 place-items-center rounded-full bg-green-500 font-bold text-white">{i + 1}</span>
+                    <h3 className="text-xl font-bold text-ink">{a.title}</h3>
+                    <p className="mt-2 leading-relaxed text-body">{a.text}</p>
                   </GlassCard>
                 </Reveal>
               </li>
@@ -110,9 +110,9 @@ export default async function AboutPage({ params }: Props) {
 function Row({ label, value, href, ltr }: { label: string; value: string; href?: string; ltr?: boolean }) {
   return (
     <div className="flex flex-wrap justify-between gap-x-4 gap-y-1 py-3">
-      <dt className="text-[#52645b]">{label}</dt>
-      <dd className="font-semibold text-[#101820]" dir={ltr ? "ltr" : undefined}>
-        {href ? <a href={href} className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">{value}</a> : value}
+      <dt className="text-muted">{label}</dt>
+      <dd className="min-w-0 max-w-full font-semibold text-ink [overflow-wrap:anywhere]" dir={ltr ? "ltr" : undefined}>
+        {href ? <a href={href} className="inline-flex min-h-11 max-w-full items-center underline-offset-4 hover:underline">{value}</a> : value}
       </dd>
     </div>
   );

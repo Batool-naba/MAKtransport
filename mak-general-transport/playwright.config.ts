@@ -4,7 +4,9 @@ const PORT = 3100;
 
 export default defineConfig({
   testDir: "./tests",
-  timeout: 30_000,
+  timeout: 60_000,
+  // The home hero renders WebGL in software on CI/dev machines; many parallel workers starve each other.
+  workers: 2,
   retries: 0,
   reporter: [["list"]],
   use: { baseURL: `http://localhost:${PORT}`, trace: "retain-on-failure" },

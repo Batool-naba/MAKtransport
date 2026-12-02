@@ -67,32 +67,32 @@ export default async function ServiceDetailPage({ params }: Props) {
           <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr]">
             <Reveal>
               <SectionHeading title={t("detail.overviewTitle")} lead={t(`items.${sv.id}.overview`)} />
-              <h3 className="mt-10 text-2xl font-bold text-[#101820]">{t("detail.cargoTitle")}</h3>
-              <p className="mt-2 text-[#34443c]">{t("detail.cargoLead")}</p>
+              <h3 className="mt-10 text-2xl font-bold text-ink">{t("detail.cargoTitle")}</h3>
+              <p className="mt-2 text-body">{t("detail.cargoLead")}</p>
               <ul className="mt-4 space-y-2">
                 {cargo.map((c) => (
-                  <li key={c} className="flex gap-3 text-[#101820]">
-                    <span aria-hidden className="mt-2.5 size-2 shrink-0 rounded-full bg-[#087c41]" />{c}
+                  <li key={c} className="flex gap-3 text-ink">
+                    <span aria-hidden className="mt-2.5 size-2 shrink-0 rounded-full bg-green-500" />{c}
                   </li>
                 ))}
               </ul>
             </Reveal>
             <Reveal delay={100} className="space-y-5">
               <GlassCard variant="light">
-                <h3 className="text-xl font-bold text-[#101820]">{t("detail.vehiclesTitle")}</h3>
-                <p className="mt-2 text-sm text-[#52645b]">{t("detail.vehiclesLead")}</p>
+                <h3 className="text-xl font-bold text-ink">{t("detail.vehiclesTitle")}</h3>
+                <p className="mt-2 text-sm text-muted">{t("detail.vehiclesLead")}</p>
                 <ul className="mt-4 space-y-2">
                   {sv.vehicles.map((v) => (
-                    <li key={v} className="flex items-center gap-3 font-semibold text-[#101820]">
-                      <span aria-hidden className="block h-8 w-1 rounded-full bg-[#087c41]" />
+                    <li key={v} className="flex items-center gap-3 font-semibold text-ink">
+                      <span aria-hidden className="block h-8 w-1 rounded-full bg-green-500" />
                       {t(`detail.vehicleNames.${v}`)}
                     </li>
                   ))}
                 </ul>
               </GlassCard>
               <GlassCard variant="light">
-                <h3 className="text-xl font-bold text-[#101820]">{t("detail.limitsTitle")}</h3>
-                <ul className="mt-3 list-disc space-y-2 ps-5 leading-relaxed text-[#34443c]">
+                <h3 className="text-xl font-bold text-ink">{t("detail.limitsTitle")}</h3>
+                <ul className="mt-3 list-disc space-y-2 ps-5 leading-relaxed text-body">
                   {limits.map((l) => <li key={l}>{l}</li>)}
                 </ul>
               </GlassCard>
@@ -109,9 +109,9 @@ export default async function ServiceDetailPage({ params }: Props) {
               <li key={p.title}>
                 <Reveal delay={i * 80} className="h-full">
                   <GlassCard variant="light" className="h-full">
-                    <span aria-hidden className="mb-4 grid size-10 place-items-center rounded-full bg-[#087c41] font-bold text-white">{i + 1}</span>
-                    <h3 className="text-lg font-bold text-[#101820]">{p.title}</h3>
-                    <p className="mt-2 leading-relaxed text-[#34443c]">{p.text}</p>
+                    <span aria-hidden className="mb-4 grid size-10 place-items-center rounded-full bg-green-500 font-bold text-white">{i + 1}</span>
+                    <h3 className="text-lg font-bold text-ink">{p.title}</h3>
+                    <p className="mt-2 leading-relaxed text-body">{p.text}</p>
                   </GlassCard>
                 </Reveal>
               </li>

@@ -26,7 +26,7 @@ export type ButtonProps = Common &
 const base =
   "relative inline-flex items-center justify-center gap-2 select-none whitespace-nowrap font-semibold " +
   "min-h-11 rounded-full transition-[transform,box-shadow,background-color,color,border-color] duration-200 " +
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#27ba73] " +
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-400 " +
   "active:translate-y-px aria-disabled:opacity-55 aria-disabled:pointer-events-none disabled:opacity-55 disabled:pointer-events-none";
 
 const sizes: Record<ButtonSize, string> = {
@@ -37,13 +37,13 @@ const sizes: Record<ButtonSize, string> = {
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    "bg-[#087c41] text-white shadow-[0_8px_24px_rgba(8,124,65,.28)] hover:bg-[#066a37] hover:shadow-[0_12px_30px_rgba(8,124,65,.38)]",
+    "bg-green-500 text-white shadow-[0_8px_24px_rgba(8,124,65,.28)] hover:bg-green-600 hover:shadow-[0_12px_30px_rgba(8,124,65,.38)]",
   cta:
-    "bg-[#c71924] text-white shadow-[0_8px_26px_rgba(199,25,36,.35)] hover:bg-[#a5121b] hover:shadow-[0_12px_32px_rgba(199,25,36,.45)]",
+    "bg-red-500 text-white shadow-[0_8px_26px_rgba(199,25,36,.35)] hover:bg-red-700 hover:shadow-[0_12px_32px_rgba(199,25,36,.45)]",
   glass:
     "bg-white/10 text-white border border-white/25 backdrop-blur-[14px] hover:bg-white/20 focus-visible:outline-white",
   "glass-light":
-    "bg-white/70 text-[#101820] border border-white/90 backdrop-blur-[14px] shadow-[0_6px_20px_rgba(16,24,32,.08)] hover:bg-white",
+    "bg-white/70 text-ink border border-white/90 backdrop-blur-[14px] shadow-[0_6px_20px_rgba(16,24,32,.08)] hover:bg-white",
   outline: "border border-current/30 text-current hover:bg-current/5 hover:border-current/60",
   text: "min-h-11 px-2 rounded-lg text-current underline-offset-4 hover:underline",
 };

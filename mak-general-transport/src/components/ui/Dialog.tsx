@@ -28,18 +28,18 @@ export function Dialog({
   if (!open || typeof document === "undefined") return null;
   const lb = variant === "lightbox";
   return createPortal(
-    <div className="fixed inset-0 z-[100] grid place-items-center p-4" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
-      <div aria-hidden className={cn("absolute inset-0", lb ? "bg-[#05090c]/92" : "bg-[#101820]/70 backdrop-blur-[6px]")} />
+    <div className="fixed inset-0 z-[var(--z-dialog)] grid place-items-center p-4" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+      <div aria-hidden className={cn("absolute inset-0", lb ? "bg-[#05090c]/92" : "bg-ink/70 backdrop-blur-[6px]")} />
       <div
         ref={ref} role="dialog" aria-modal="true" aria-labelledby={tid} tabIndex={-1}
         className={cn("relative max-h-[92dvh] w-full overflow-auto outline-none",
-          lb ? "max-w-6xl text-white" : "max-w-xl rounded-3xl bg-white p-6 text-[#101820] shadow-2xl sm:p-8", className)}
+          lb ? "max-w-6xl text-white" : "max-w-xl rounded-3xl bg-white p-6 text-ink shadow-2xl sm:p-8", className)}
       >
         <h2 id={tid} className={cn(hideTitle || lb ? "sr-only" : "pe-12 text-xl font-bold")}>{title}</h2>
         <button
           type="button" onClick={onClose} aria-label={closeLabel}
           className={cn("absolute end-2 top-2 z-10 grid size-11 place-items-center rounded-full transition-colors",
-            lb ? "bg-white/10 text-white hover:bg-white/20" : "text-[#34443c] hover:bg-[#e9f6ef]")}
+            lb ? "bg-white/10 text-white hover:bg-white/20" : "text-body hover:bg-tint")}
         >
           <X aria-hidden className="size-5" />
         </button>

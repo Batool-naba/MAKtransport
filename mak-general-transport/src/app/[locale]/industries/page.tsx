@@ -43,15 +43,15 @@ export default async function IndustriesPage({ params }: Props) {
                         {!ind.approved && <ProposedBadge label={s("proposed")} />}
                         <PendingBadge label={s("pending")} show={!ind.published} />
                       </div>
-                      <h2 className="text-xl font-bold text-[#101820]">{t(`items.${ind.id}.title`)}</h2>
-                      <p className="mt-2 leading-relaxed text-[#34443c]">{t(`items.${ind.id}.text`)}</p>
+                      <h2 className="text-xl font-bold text-ink">{t(`items.${ind.id}.title`)}</h2>
+                      <p className="mt-2 leading-relaxed text-body">{t(`items.${ind.id}.text`)}</p>
                       {svcs.length > 0 && (
                         <>
-                          <p className="mt-5 text-sm font-bold text-[#52645b]">{t("relatedServices")}</p>
+                          <p className="mt-5 text-sm font-bold text-muted">{t("relatedServices")}</p>
                           <ul className="mt-1">
                             {svcs.map((sv) => sv && (
                               <li key={sv.id}>
-                                <Link href={`/services/${sv.slug}`} className="inline-flex min-h-11 items-center font-semibold text-[#087c41] underline-offset-4 hover:underline">
+                                <Link href={`/services/${sv.slug}`} className="inline-flex min-h-11 items-center font-semibold text-green-500 underline-offset-4 hover:underline">
                                   {ts(`items.${sv.id}.title`)}
                                 </Link>
                               </li>

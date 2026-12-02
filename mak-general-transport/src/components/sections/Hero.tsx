@@ -14,8 +14,8 @@ export async function Hero() {
         <HeroCanvasLoader className="absolute inset-0" />
       </div>
       {/* Opaque-ish scrims keep the headline readable over the 3D scene */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-[#101820] via-[#101820]/70 to-transparent lg:hidden" />
-      <div aria-hidden className="pointer-events-none absolute inset-0 z-[1] hidden bg-gradient-to-r from-[#101820] via-[#101820]/75 to-transparent rtl:bg-gradient-to-l lg:block lg:[mask-image:linear-gradient(to_right,#000_0%,#000_38%,transparent_68%)] rtl:lg:[mask-image:linear-gradient(to_left,#000_0%,#000_38%,transparent_68%)]" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-ink via-ink/70 to-transparent lg:hidden" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 z-[1] hidden bg-gradient-to-r from-ink via-ink/75 to-transparent rtl:bg-gradient-to-l lg:block lg:[mask-image:linear-gradient(to_right,#000_0%,#000_38%,transparent_68%)] rtl:lg:[mask-image:linear-gradient(to_left,#000_0%,#000_38%,transparent_68%)]" />
       <Container className="relative z-10 flex min-h-[100svh] items-start pb-24 pt-28 lg:items-center lg:pt-32">
         <div className="relative z-10 min-w-0 lg:max-w-[46%]">
           <Reveal>

@@ -32,7 +32,7 @@ export function FloatingContactBar() {
     <div
       role="region" aria-label={t("contactBarLabel")} inert={!show}
       className={cn(
-        "fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-[transform,opacity] duration-300 lg:hidden",
+        "fixed inset-x-0 bottom-0 z-[var(--z-floating)] px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-[transform,opacity] duration-300 lg:hidden",
         show ? "translate-y-0 opacity-100" : "translate-y-full opacity-0",
       )}
     >
@@ -41,11 +41,11 @@ export function FloatingContactBar() {
           {t("callNow")}
         </a>
         {wa && (
-          <a href={`https://wa.me/${wa}`} target="_blank" rel="noopener noreferrer" className={cn(item, "bg-[#087c41] text-white")}>
+          <a href={`https://wa.me/${wa}`} target="_blank" rel="noopener noreferrer" className={cn(item, "bg-green-500 text-white")}>
             {t("whatsapp")}
           </a>
         )}
-        <Link href="/quote" className={cn(item, "bg-[#c71924] text-white")}>
+        <Link href="/quote" className={cn(item, "bg-red-500 text-white")}>
           {t("requestQuote")}
         </Link>
       </div>

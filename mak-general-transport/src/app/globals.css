@@ -22,6 +22,18 @@
   --grad-brand: linear-gradient(135deg, #087c41 0%, #27ba73 100%);
   --grad-cta: linear-gradient(135deg, #a5121b 0%, #c71924 100%);
   --grad-night: radial-gradient(120% 120% at 20% 0%, #0f3a28 0%, #101820 60%, #0a1015 100%);
+  /* z-index map */
+  --z-content: 10;
+  --z-floating: 40;
+  --z-nav: 50;
+  --z-drawer: 60;
+  --z-dialog: 100;
+  --z-skip: 200;
+  /* motion */
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --dur-slow: 400ms;
+
   --grad-sunset: linear-gradient(180deg, #101820 0%, #2a1a1a 60%, #7a1a22 130%);
 }
 
@@ -36,6 +48,21 @@
   --color-snow: var(--mak-snow);
   --color-ink: var(--mak-ink);
   --color-mist: var(--mak-mist);
+  --color-green-600: #066a37;
+  --color-body: var(--mak-body);
+  --color-muted: var(--mak-muted);
+  --color-line: var(--mak-border);
+  --color-tint: var(--mak-tint);
+  --color-warn-bg: #fff8e6;
+  --color-warn-line: #e0b44c;
+  --color-warn-ink: #4d3b0c;
+
+  --shadow-card: 0 10px 40px rgba(11,138,75,.10), 0 2px 6px rgba(10,20,16,.06);
+  --shadow-raised: 0 20px 60px rgba(16,24,32,.25);
+  --shadow-overlay: 0 24px 80px rgba(0,0,0,.45);
+
+  --radius-card: 1.5rem;
+  --radius-media: 2rem;
   --font-display: var(--font-display);
   --font-sans: var(--font-body);
   --font-arabic: var(--font-arabic);

@@ -11,7 +11,7 @@ Rules: no new dependencies without justification, no stack change, no removal of
 | www/apex canonical documented (F9), Turnstile hostname checklist (F10) | docs only | Written steps; owner confirms |
 | Update stale docs (F12) | `docs/*` | Fonts and design rules match code |
 
-## Phase 2 — Design system, navbar, footer
+## Phase 2 — Design system, navbar, footer  (DONE, awaiting your review)
 | Item | Files | Acceptance |
 |---|---|---|
 | Consolidate tokens: spacing, radius, shadow, z-index, durations into `globals.css` `@theme`; remove ad-hoc hex values in components | `globals.css`, `components/ui/*` | No raw colour hex in components except brand tokens; one button, card and heading style |
