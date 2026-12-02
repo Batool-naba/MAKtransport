@@ -17,6 +17,7 @@
 /.next/
 /.next-build/
 /.next-prod/
+/.next-verify/
 /out/
 
 # production

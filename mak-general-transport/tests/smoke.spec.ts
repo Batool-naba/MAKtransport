@@ -65,3 +65,15 @@ test("home: hero offers quote + fleet buttons, and unverified Coverage block is 
   await expect(hero.getByRole("link", { name: "Explore Our Fleet" })).toHaveAttribute("href", /\/fleet$/);
   await expect(page.locator("#coverage-title")).toHaveCount(0);
 });
+
+test("industries page has no public 'proposed' labels; services link to the fleet page", async ({ page }) => {
+  await page.goto("/en/industries");
+  await expect(page.getByText(/proposed use case/i)).toHaveCount(0);
+  await page.goto("/en/services/light-truck-transport");
+  await expect(page.getByRole("link", { name: "See our fleet categories" })).toHaveAttribute("href", /\/fleet$/);
+});
+
+test("about page: 'Who we are' is not repeated as its own eyebrow", async ({ page }) => {
+  await page.goto("/en/about");
+  await expect(page.getByText("Who we are", { exact: true })).toHaveCount(1);
+});

@@ -106,6 +106,7 @@
       "cargoTitle": "Cargo details we will ask about",
       "cargoLead": "To prepare an accurate quote we need a few details. Typical cargo types are confirmed with you during the quotation.",
       "cargo": ["Type of cargo and how it is packed", "Approximate weight", "Approximate dimensions", "Pickup and drop-off locations", "Preferred date and any special handling"],
+      "viewFleet": "See our fleet categories",
       "vehiclesTitle": "Vehicle types",
       "vehiclesLead": "Vehicle choice is confirmed during quotation, based on your cargo.",
       "limitsTitle": "Operational limits",
@@ -158,10 +159,10 @@
     "specLabels": { "payload": "Payload", "dimensions": "Dimensions", "bodyType": "Body type" }
   },
   "industries": {
-    "meta": { "title": "Industries", "description": "Industries that can use truck transport from M.A.K General Transport in Abu Dhabi. Proposed use cases." },
+    "meta": { "title": "Industries", "description": "Industries and cargo types that use truck transport, from M.A.K General Transport in Abu Dhabi." },
     "eyebrow": "Industries",
-    "h1": "Industries we can support",
-    "lead": "Examples of where light and heavy truck transport is used. These are proposed use cases, confirmed with you during quotation.",
+    "h1": "Industries and cargo types",
+    "lead": "Examples of where light and heavy truck transport is used. Tell us about your cargo and we will confirm whether and how we can move it.",
     "relatedServices": "Relevant services",
     "items": {
       "construction": { "title": "Construction", "text": "Moving materials and equipment between suppliers, yards and sites." },

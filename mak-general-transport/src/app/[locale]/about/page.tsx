@@ -41,7 +41,7 @@ export default async function AboutPage({ params }: Props) {
         <Container>
           <div className="grid gap-10 lg:grid-cols-2">
             <Reveal>
-              <SectionHeading eyebrow={t("whoTitle")} title={t("whoTitle")} lead={t("whoText")} />
+              <SectionHeading eyebrow={t("eyebrow")} title={t("whoTitle")} lead={t("whoText")} />
               <h3 className="mt-8 text-2xl font-bold text-ink">{t("whatTitle")}</h3>
               <p className="mt-3 leading-relaxed text-body">{t("whatText")}</p>
             </Reveal>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cn } from "@/lib/utils";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Container, Reveal, SectionHeading } from "@/components/ui";
 import { PageBanner } from "@/components/pages/PageBanner";
@@ -26,7 +27,7 @@ export default async function ServicesPage({ params }: Props) {
   const pending = all.filter((x) => !x.published);
 
   const grid = (list: typeof all) => (
-    <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <ul className={cn("mt-10 grid gap-5 sm:grid-cols-2", list.length > 2 ? "lg:grid-cols-3" : "max-w-4xl")}>
       {list.map((sv, i) => (
         <li key={sv.id}>
           <Reveal delay={i * 70} className="h-full">

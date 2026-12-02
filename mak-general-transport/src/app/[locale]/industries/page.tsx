@@ -4,7 +4,7 @@ import { Link } from "@/i18n/routing";
 import { Container, GlassCard, Reveal } from "@/components/ui";
 import { PageBanner } from "@/components/pages/PageBanner";
 import { CtaBand } from "@/components/pages/CtaBand";
-import { PendingBadge, ProposedBadge } from "@/components/pages/PendingBadge";
+import { PendingBadge } from "@/components/pages/PendingBadge";
 import { buildMetadata } from "@/components/seo";
 import { visibleIndustries } from "@/data/industries";
 import { getService } from "@/data/services";
@@ -40,7 +40,7 @@ export default async function IndustriesPage({ params }: Props) {
                   <Reveal delay={i * 70} className="h-full">
                     <GlassCard variant="light" className="h-full">
                       <div className="mb-3 flex flex-wrap gap-2">
-                        {!ind.approved && <ProposedBadge label={s("proposed")} />}
+                        <PendingBadge label={s("proposed")} show={!ind.approved} />
                         <PendingBadge label={s("pending")} show={!ind.published} />
                       </div>
                       <h2 className="text-xl font-bold text-ink">{t(`items.${ind.id}.title`)}</h2>

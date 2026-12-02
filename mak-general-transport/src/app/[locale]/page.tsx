@@ -1,3 +1,4 @@
+import { buildMetadata } from "@/components/seo";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
@@ -10,12 +11,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) return {};
   const t = await getTranslations({ locale, namespace: "home.meta" });
-  return {
-    title: { absolute: `M.A.K General Transport | ${t("title")}` },
-    description: t("description"),
-    alternates: { canonical: `/${locale}`, languages: { en: "/en", ar: "/ar" } },
-    openGraph: { title: `M.A.K General Transport | ${t("title")}`, description: t("description"), locale: locale === "ar" ? "ar_AE" : "en_AE" },
-  };
+  const title = `M.A.K General Transport | ${t("title")}`;
+  return { ...buildMetadata({ locale, title, description: t("description") }), title: { absolute: title } };
 }
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {

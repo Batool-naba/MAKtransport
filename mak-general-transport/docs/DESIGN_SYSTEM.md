@@ -31,7 +31,7 @@ Buttons: `Button` (primary, cta, glass, outline, text). Cards: `GlassCard` (ligh
 
 ## Tokens added in Phase 2 (`globals.css`, `@theme inline` and `:root`)
 - Colour utilities: `ink`, `body`, `muted`, `line`, `tint`, `snow`, `green-400/500/600/700/950`, `red-400/500/700`, `warn-bg/line/ink`. Components now use these (`text-ink`, `bg-green-500`, `border-line`) instead of raw hex. Only two one-off dark backgrounds (footer `#0b2a1d`, one `#05090c`) remain as raw values.
-- Shadows `--shadow-card/raised/overlay`, radii `--radius-card/media`, z-index map `--z-content/floating/nav/drawer/dialog/skip` (used via `z-[var(--z-*)]`), durations `--dur-fast/base/slow`.
+- Shadows `--shadow-card/raised/overlay`, radii `--radius-card/media`, z-index map `--z-content/floating/nav/drawer/dialog/skip` (used as arbitrary z-index values, e.g. z-index var of the nav token), durations `--dur-fast/base/slow`.
 
 ## Still proposed
 (spacing scale and further blob/gradient reduction; do with the Phase 3 homepage work)

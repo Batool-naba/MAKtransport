@@ -18,13 +18,14 @@
 | Verified service coverage | built, hidden by `coveragePublished = false` | confirmed service areas |
 | Safety and operational compliance | home shows only "How we work" (process, no compliance claims) | verified procedures, insurance, certifications |
 | Verified credibility indicators (years, fleet size, projects) | trust strip shows only facts already known (light/heavy, Abu Dhabi base, direct contact) | verified figures |
+| 2026-12-02 | `feature/mak-premium-v2` | SEO: home page metadata now built with `buildMetadata`, so canonical, hreflang and og:url are absolute URLs (were relative `/en`); removed the literal `z-[var(--z-*)]` from `docs/DESIGN_SYSTEM.md` because Tailwind scanned it as a class and crashed CSS parsing (dev server returned 500) | `tsc` pass; rendered `<head>` checked on a dev server for /en and /ar. Not pushed |
 
 ## Deployment / configuration done by the owner (not in code)
 - Vercel project `ma-ktransport` deployed from `main`; domains `makgeneraltransport.com` and `www` attached; DNS records set at Hostinger.
 - Environment variables set in Vercel: `SITE_URL`, `EMAIL_FROM`, `QUOTE_RECIPIENT_EMAIL`, `CONTACT_RECIPIENT_EMAIL`, `RESEND_API_KEY`, `TURNSTILE_SECRET_KEY`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY`; `SITE_NOINDEX` removed (site open to search engines).
 - Resend domain added (DNS records added at Hostinger; verification status not confirmed here).
 - Cloudflare Turnstile widget created; hostname list needs both apex and www (F10).
-- Google Search Console: in progress.
+- Google Search Console: domain verified by DNS TXT; sitemap `https://www.makgeneraltransport.com/sitemap.xml` accepted (24 pages); indexing requested for `/en`. `SITE_URL` set to the www URL in Vercel and redeployed.
 
 ## Open items
 See `WEBSITE_AUDIT.md` findings F1–F14 and the "Decisions needed" list in `IMPLEMENTATION_PLAN.md`.

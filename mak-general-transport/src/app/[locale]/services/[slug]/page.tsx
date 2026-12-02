@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { routing } from "@/i18n/routing";
+import { Link, routing } from "@/i18n/routing";
 import { Accordion, Button, Container, GlassCard, Reveal, SectionHeading } from "@/components/ui";
 import { PageBanner } from "@/components/pages/PageBanner";
 import { PendingBadge } from "@/components/pages/PendingBadge";
@@ -81,6 +81,7 @@ export default async function ServiceDetailPage({ params }: Props) {
               <GlassCard variant="light">
                 <h3 className="text-xl font-bold text-ink">{t("detail.vehiclesTitle")}</h3>
                 <p className="mt-2 text-sm text-muted">{t("detail.vehiclesLead")}</p>
+                <Link href="/fleet" className="mt-2 inline-flex min-h-11 items-center font-semibold text-green-500 underline-offset-4 hover:underline">{t("detail.viewFleet")}</Link>
                 <ul className="mt-4 space-y-2">
                   {sv.vehicles.map((v) => (
                     <li key={v} className="flex items-center gap-3 font-semibold text-ink">
