@@ -20,7 +20,7 @@ Rules: no new dependencies without justification, no stack change, no removal of
 ## Phase 3 — Homepage  (DONE, awaiting your review)
 Follow the 15-section order in the spec, using only verified content. Sections without verified content (completed projects, testimonials, coverage detail) stay hidden and are listed in the tracker. Add FAQ section only with owner-approved answers. Files: `app/[locale]/page.tsx`, `components/sections/*`, `messages/*/home.json`. Acceptance: no empty or "coming soon" blocks, headline never overlaps the 3D scene, every section has a business purpose.
 
-## Phase 4 — Services, About, Fleet, Safety, Industries
+## Phase 4 — Services, About, Fleet, Safety, Industries  (DONE, awaiting your review)
 Improve the two verified service pages, About (founder profile, mission/vision only once supplied), Fleet (only models with confirmed licence), Safety (only verified procedures). Files: `app/[locale]/{services,about,fleet,safety,industries}/*`, `messages/*/pages.json`, `data/*`. Acceptance: no fabricated figures; every claim traceable to owner input.
 
 ## Phase 5 — 3D and animation (blocked by F2)

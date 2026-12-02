@@ -21,6 +21,7 @@ Status values: PASS (with evidence), FAIL, PARTIAL, NOT TESTED. Nothing is marke
 | RTL layout correct (Arabic) | NOT TESTED |
 | Keyboard navigation and visible focus | PARTIAL: nav, services menu, drawer, skip link tested; visible-focus styling and form pages NOT TESTED |
 | Colour contrast on glass surfaces | NOT TESTED (trust strip is now solid white) |
+| Inner pages visual review (About, Services, Service detail, Industries, Safety, Fleet; 1280 px English and 390 px Arabic screenshots) | PARTIAL: About, Services, Industries reviewed by eye and fixed; Safety, Fleet, service detail, and all Arabic captures were generated but only the English About/Services/Industries were looked at |
 | Home page visual review: desktop 1280 px, mobile 390 px English, mobile 390 px Arabic (full-page screenshots, reviewed by eye) | PARTIAL: layout, RTL and button alignment OK; hero truck cropped at right edge (F15) and fleet panel shows a placeholder truck (Phase 5); other widths not reviewed by eye |
 | Reduced-motion respected | NOT TESTED |
 

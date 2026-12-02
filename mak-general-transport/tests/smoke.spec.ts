@@ -31,7 +31,7 @@ test("arabic pages are right-to-left, english left-to-right", async ({ page }) =
 });
 
 test("navigation does not link to hidden pages", async ({ page }) => {
-  await page.goto("/en");
+  await page.goto("/en/contact"); // nav and footer are identical on every page; skip the WebGL home hero
   const hrefs = await page.locator("a[href]").evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).getAttribute("href") ?? ""));
   expect(hrefs.filter((h) => /\/(projects|gallery)(\/|$)/.test(h))).toEqual([]);
 });

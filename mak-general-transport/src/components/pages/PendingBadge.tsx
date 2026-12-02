@@ -10,12 +10,3 @@ export function PendingBadge({ label, show = true, className }: { label: string;
     </span>
   );
 }
-
-/** Public label for proposed (not yet client-confirmed) content. */
-export function ProposedBadge({ label, className }: { label: string; className?: string }) {
-  return (
-    <span className={cn("inline-flex items-center rounded-full bg-tint px-3 py-1 text-xs font-semibold text-green-600", className)}>
-      {label}
-    </span>
-  );
-}
