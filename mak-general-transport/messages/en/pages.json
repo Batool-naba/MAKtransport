@@ -24,6 +24,15 @@
     "whoText": "M A K General Transport is a transport company based in Abu Dhabi, U.A.E., offering light and heavy truck transport. Our motto is: Built to Move. Driven by Excellence.",
     "whatTitle": "What we do",
     "whatText": "We move cargo using light and heavy trucks. Every job starts with an inquiry: you tell us what needs to move and where, and we respond with a quote after reviewing the details.",
+    "founder": {
+      "eyebrow": "Leadership",
+      "title": "Founded and led by Muhammad Alam Khan",
+      "name": "Muhammad Alam Khan",
+      "role": "Founder & Owner",
+      "text": "M.A.K General Transport was founded by Muhammad Alam Khan, who owns and runs the company from Abu Dhabi. The company offers light and heavy truck transport, and customers deal directly with the team that does the work.",
+      "imageAlt": "Two company representatives in suits in front of the M.A.K Transport office entrance",
+      "caption": "At the M.A.K Transport office"
+    },
     "detailsTitle": "Company details",
     "detailName": "Company",
     "detailLocation": "Location",

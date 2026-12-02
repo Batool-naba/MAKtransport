@@ -1,5 +1,4 @@
 import { getTranslations } from "next-intl/server";
-import { Phone, ArrowRight } from "lucide-react";
 import { Container, SectionHeading, Reveal, Button } from "@/components/ui";
 import { phones } from "./data";
 
@@ -14,11 +13,11 @@ export async function QuoteCTA() {
           <SectionHeading id="cta-title" tone="dark" align="center" eyebrow={t("eyebrow")} title={t("title")} lead={t("lead")} />
         </Reveal>
         <Reveal delay={150} className="mt-10 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-          <Button href="/quote" variant="cta" size="lg" iconEnd={<ArrowRight className="size-5 rtl:rotate-180" aria-hidden />}>
+          <Button href="/quote" variant="cta" size="lg">
             {t("quote")}
           </Button>
           {phones.map((p) => (
-            <Button key={p.href} href={p.href} variant="glass" size="lg" iconStart={<Phone className="size-5" aria-hidden />}>
+            <Button key={p.href} href={p.href} variant="glass" size="lg">
               <bdi dir="ltr">{p.label}</bdi>
             </Button>
           ))}

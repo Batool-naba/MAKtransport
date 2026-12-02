@@ -1,5 +1,4 @@
 import { getTranslations } from "next-intl/server";
-import { MapPin, ArrowRight } from "lucide-react";
 import { Container, SectionHeading, Reveal, Button, GlassCard } from "@/components/ui";
 
 export async function Coverage() {
@@ -14,7 +13,6 @@ export async function Coverage() {
           </Reveal>
           <Reveal delay={100}>
             <p className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#e9f6ef] px-4 py-2 text-sm font-semibold text-[#064a2b]">
-              <MapPin className="size-4" aria-hidden />
               <span className="sr-only">{t("statusLabel")}: </span>
               {t("status")}
             </p>
@@ -26,7 +24,7 @@ export async function Coverage() {
                 </li>
               ))}
             </ul>
-            <Button href="/contact" variant="outline" className="mt-8 text-[#087c41]" iconEnd={<ArrowRight className="size-4 rtl:rotate-180" aria-hidden />}>
+            <Button href="/contact" variant="outline" className="mt-8 text-[#087c41]">
               {t("cta")}
             </Button>
           </Reveal>

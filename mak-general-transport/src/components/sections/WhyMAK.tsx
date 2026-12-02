@@ -1,12 +1,11 @@
 import { getTranslations } from "next-intl/server";
-import { Layers, MapPin, PhoneCall, Flag } from "lucide-react";
 import { Container, SectionHeading, Reveal } from "@/components/ui";
 
 const items = [
-  { key: "range", Icon: Layers },
-  { key: "base", Icon: MapPin },
-  { key: "contact", Icon: PhoneCall },
-  { key: "tagline", Icon: Flag },
+  { key: "range" },
+  { key: "base" },
+  { key: "contact" },
+  { key: "tagline" },
 ] as const;
 
 export async function WhyMAK() {
@@ -18,11 +17,10 @@ export async function WhyMAK() {
           <SectionHeading id="why-title" eyebrow={t("eyebrow")} title={t("title")} />
         </Reveal>
         <ul className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
-          {items.map(({ key, Icon }, i) => (
+          {items.map(({ key }, i) => (
             <li key={key} className="min-w-0 border-t-2 border-[#087c41] pt-5">
               <Reveal delay={i * 80}>
-                <Icon className="size-7 text-[#087c41]" aria-hidden />
-                <h3 className="mt-4 font-display text-lg font-bold text-[#101820]">{t(`items.${key}.title`)}</h3>
+                <h3 className="font-display text-lg font-bold text-[#101820]">{t(`items.${key}.title`)}</h3>
                 <p className="mt-2 text-[#34443c]">{t(`items.${key}.text`)}</p>
               </Reveal>
             </li>

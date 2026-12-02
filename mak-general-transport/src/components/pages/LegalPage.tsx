@@ -1,4 +1,3 @@
-import { Info } from "lucide-react";
 import { Container, GlassCard } from "@/components/ui";
 
 export type LegalSection = { id: string; title: string; body: string[] };
@@ -11,7 +10,6 @@ export function LegalPage({
     <section className="mode-light section-pad">
       <Container narrow>
         <div role="note" className="mb-10 flex gap-3 rounded-2xl border border-[#e0b44c]/60 bg-[#fff8e6] p-5 text-[#4d3b0c]">
-          <Info aria-hidden className="mt-0.5 size-5 shrink-0" />
           <div>
             <p className="font-bold">{draftTitle}</p>
             <p className="mt-1 leading-relaxed">{draftText}</p>

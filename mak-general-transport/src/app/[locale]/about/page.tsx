@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Container, GlassCard, Reveal, SectionHeading } from "@/components/ui";
 import { PageBanner } from "@/components/pages/PageBanner";
@@ -56,6 +57,27 @@ export default async function AboutPage({ params }: Props) {
               </GlassCard>
             </Reveal>
           </div>
+        </Container>
+      </section>
+
+      <section aria-labelledby="founder-title" className="bg-white section-pad">
+        <Container className="grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
+          <Reveal direction="scale" className="min-w-0">
+            <figure className="mx-auto max-w-md lg:max-w-none">
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2rem] bg-[#101820] shadow-[0_20px_60px_rgba(16,24,32,.25)]">
+                <Image src="/images/founders.jpg" alt={t("founder.imageAlt")} fill sizes="(min-width:1024px) 520px, 100vw" className="object-cover object-top" />
+              </div>
+              <figcaption className="mt-3 text-sm text-[#52645b]">{t("founder.caption")}</figcaption>
+            </figure>
+          </Reveal>
+          <Reveal delay={100} className="min-w-0">
+            <SectionHeading id="founder-title" eyebrow={t("founder.eyebrow")} title={t("founder.title")} />
+            <p className="mt-6 text-lg leading-relaxed text-[#34443c]">{t("founder.text")}</p>
+            <div className="mt-8 border-s-4 border-[#c71924] ps-5">
+              <p className="font-display text-xl font-bold text-[#101820]">{t("founder.name")}</p>
+              <p className="mt-1 text-[#52645b]">{t("founder.role")}</p>
+            </div>
+          </Reveal>
         </Container>
       </section>
 

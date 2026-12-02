@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Phone, Mail, MapPin } from "lucide-react";
 import { routing, Link } from "@/i18n/routing";
 import { company } from "@/data/company";
 import ContactForm from "@/components/forms/ContactForm";
@@ -36,7 +35,7 @@ export default async function ContactPage({ params }: Props) {
           <div className="grid content-start gap-4">
             {phones.map((p) => (
               <a key={p} href={`tel:${p.replace(/\s/g, "")}`} className={cardCls}>
-                <span className="grid size-12 shrink-0 place-items-center rounded-full bg-[var(--mak-tint)] text-[var(--mak-green-500)]"><Phone aria-hidden="true" /></span>
+                <span aria-hidden className="h-10 w-1 shrink-0 rounded-full bg-[var(--mak-green-500)]" />
                 <span>
                   <span className="block text-sm text-[var(--mak-muted)]">{t("cards.phone")} · {t("cards.phoneHint")}</span>
                   <span className="block text-lg font-bold" dir="ltr">{p}</span>
@@ -45,7 +44,7 @@ export default async function ContactPage({ params }: Props) {
             ))}
             {company.emails.map((e) => (
               <a key={e} href={`mailto:${e}`} className={cardCls}>
-                <span className="grid size-12 shrink-0 place-items-center rounded-full bg-[var(--mak-tint)] text-[var(--mak-green-500)]"><Mail aria-hidden="true" /></span>
+                <span aria-hidden className="h-10 w-1 shrink-0 rounded-full bg-[var(--mak-green-500)]" />
                 <span className="min-w-0">
                   <span className="block text-sm text-[var(--mak-muted)]">{t("cards.email")} · {t("cards.emailHint")}</span>
                   <span className="block break-all text-lg font-bold" dir="ltr">{e}</span>
@@ -53,7 +52,7 @@ export default async function ContactPage({ params }: Props) {
               </a>
             ))}
             <div className="glass-light flex items-center gap-4 p-5">
-              <span className="grid size-12 shrink-0 place-items-center rounded-full bg-[var(--mak-tint)] text-[var(--mak-green-500)]"><MapPin aria-hidden="true" /></span>
+              <span aria-hidden className="h-10 w-1 shrink-0 rounded-full bg-[var(--mak-green-500)]" />
               <span>
                 <span className="block text-sm text-[var(--mak-muted)]">{t("cards.location")}</span>
                 <span className="block text-lg font-bold">{t("cards.locationText")}</span>

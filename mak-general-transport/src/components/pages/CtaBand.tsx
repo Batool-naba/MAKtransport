@@ -1,4 +1,3 @@
-import { Phone } from "lucide-react";
 import { Button, Container, Reveal } from "@/components/ui";
 import { company } from "@/data/company";
 
@@ -16,7 +15,7 @@ export function CtaBand({
           <p className="mx-auto mt-4 max-w-xl text-pretty text-white/80">{text}</p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <Button href={service ? `/quote?service=${service}` : "/quote"} variant="cta" size="lg">{quoteLabel}</Button>
-            <Button href={`tel:${phone.replace(/\s/g, "")}`} variant="glass" size="lg" iconStart={<Phone className="size-4" aria-hidden />}>
+            <Button href={`tel:${phone.replace(/\s/g, "")}`} variant="glass" size="lg">
               <span dir="ltr">{callLabel} {phone}</span>
             </Button>
           </div>

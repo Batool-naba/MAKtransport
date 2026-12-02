@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
-import { FileText, MessageCircle, Phone } from "lucide-react";
 import { Link, usePathname } from "@/i18n/routing";
 import { company } from "@/data/company";
 import { cn } from "@/lib/utils";
@@ -39,15 +38,15 @@ export function FloatingContactBar() {
     >
       <div className="glass-dark mx-auto flex max-w-md items-center gap-2 !rounded-full p-1.5">
         <a href={`tel:${phone}`} className={cn(item, "bg-white/15 text-white")}>
-          <Phone aria-hidden className="size-4" />{t("callNow")}
+          {t("callNow")}
         </a>
         {wa && (
           <a href={`https://wa.me/${wa}`} target="_blank" rel="noopener noreferrer" className={cn(item, "bg-[#087c41] text-white")}>
-            <MessageCircle aria-hidden className="size-4" />{t("whatsapp")}
+            {t("whatsapp")}
           </a>
         )}
         <Link href="/quote" className={cn(item, "bg-[#c71924] text-white")}>
-          <FileText aria-hidden className="size-4" />{t("requestQuote")}
+          {t("requestQuote")}
         </Link>
       </div>
     </div>

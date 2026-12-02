@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { ChevronDown, Languages, Menu, Truck, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { Link, usePathname } from "@/i18n/routing";
 import { Button } from "@/components/ui/Button";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
@@ -13,9 +13,7 @@ function Brand({ light }: { light: boolean }) {
   const t = useTranslations("nav");
   return (
     <Link href="/" aria-label={t("homeAria")} className="group inline-flex min-h-11 items-center gap-2.5 rounded-xl">
-      <span className="grid size-10 place-items-center rounded-xl bg-[#087c41] text-white shadow-[0_6px_18px_rgba(8,124,65,.35)]">
-        <Truck aria-hidden className="size-5" />
-      </span>
+      <span aria-hidden className="h-9 w-1.5 rounded-full bg-[#c71924]" />
       <span dir="ltr" className={cn("font-display text-lg font-bold leading-none tracking-tight transition-colors", light ? "text-[#101820]" : "text-white")}>
         M.A.K <span className={cn("block text-[0.62rem] font-semibold uppercase tracking-[0.2em]", light ? "text-[#087c41]" : "text-[#27ba73]")}>General Transport</span>
       </span>
@@ -41,7 +39,6 @@ function LanguageSwitcher({ light, className }: { light: boolean; className?: st
         className,
       )}
     >
-      <Languages aria-hidden className="size-4" />
       {next === "ar" ? "العربية" : "EN"}
     </Link>
   );

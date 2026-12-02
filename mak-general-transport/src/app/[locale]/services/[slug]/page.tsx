@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { CheckCircle2 } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { Accordion, Button, Container, GlassCard, Reveal, SectionHeading } from "@/components/ui";
 import { PageBanner } from "@/components/pages/PageBanner";
 import { PendingBadge } from "@/components/pages/PendingBadge";
-import { ServiceCard, ServiceGlyph } from "@/components/pages/ServiceCard";
+import { ServiceCard } from "@/components/pages/ServiceCard";
 import { JsonLd, breadcrumbSchema, buildMetadata, localizedUrl, serviceSchema } from "@/components/seo";
 import { getService, getService as find, visibleServices } from "@/data/services";
 
@@ -73,7 +72,7 @@ export default async function ServiceDetailPage({ params }: Props) {
               <ul className="mt-4 space-y-2">
                 {cargo.map((c) => (
                   <li key={c} className="flex gap-3 text-[#101820]">
-                    <CheckCircle2 aria-hidden className="mt-0.5 size-5 shrink-0 text-[#087c41]" />{c}
+                    <span aria-hidden className="mt-2.5 size-2 shrink-0 rounded-full bg-[#087c41]" />{c}
                   </li>
                 ))}
               </ul>
@@ -85,7 +84,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                 <ul className="mt-4 space-y-2">
                   {sv.vehicles.map((v) => (
                     <li key={v} className="flex items-center gap-3 font-semibold text-[#101820]">
-                      <span className="grid size-10 place-items-center rounded-xl bg-[#e9f6ef] text-[#087c41]"><ServiceGlyph icon={sv.icon} /></span>
+                      <span aria-hidden className="block h-8 w-1 rounded-full bg-[#087c41]" />
                       {t(`detail.vehicleNames.${v}`)}
                     </li>
                   ))}

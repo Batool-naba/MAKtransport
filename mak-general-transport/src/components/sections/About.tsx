@@ -1,9 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
-import { Check, ArrowRight } from "lucide-react";
 import { Container, SectionHeading, Reveal, Button } from "@/components/ui";
 
-/** Replace the placeholder block with <ImageFrame src alt .../> once real company photos are approved. */
 export async function About() {
   const t = await getTranslations("home.about");
   const points = t.raw("points") as string[];
@@ -24,27 +22,19 @@ export async function About() {
             <ul className="mt-6 space-y-3">
               {points.map((p) => (
                 <li key={p} className="flex items-start gap-3 font-medium text-[#101820]">
-                  <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-[#087c41] text-white">
-                    <Check className="size-4" aria-hidden />
-                  </span>
+                  <span aria-hidden className="mt-2.5 size-2 shrink-0 rounded-full bg-[#087c41]" />
                   {p}
                 </li>
               ))}
             </ul>
-            <Button href="/about" variant="outline" className="mt-8 text-[#087c41]" iconEnd={<ArrowRight className="size-4 rtl:rotate-180" aria-hidden />}>
+            <Button href="/about" variant="outline" className="mt-8 text-[#087c41]">
               {t("cta")}
             </Button>
           </Reveal>
         </div>
         <Reveal direction="scale" className="relative min-w-0">
-          <div
-            role="img"
-            aria-label={t("imageSlot")}
-            data-image-slot="about"
-            className="relative aspect-[4/5] w-full overflow-hidden rounded-[2rem] bg-[linear-gradient(145deg,#064a2b,#101820_70%)] shadow-[0_20px_60px_rgba(16,24,32,.25)] sm:aspect-[4/3] lg:aspect-[4/5]"
-          >
-            <Image src="/images/about-truck.png" alt="" fill sizes="(min-width:1024px) 600px, 100vw" className="object-cover object-right rtl:-scale-x-100" />
-            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2rem] bg-[#101820] shadow-[0_20px_60px_rgba(16,24,32,.25)]">
+            <Image src="/images/founders.jpg" alt={t("imageAlt")} fill sizes="(min-width:1024px) 600px, 100vw" className="object-cover object-top" />
           </div>
           <div className="glass-light absolute -bottom-5 start-4 px-5 py-3 font-display text-lg font-bold text-[#087c41] sm:start-[-1.5rem]">{t("badge")}</div>
         </Reveal>

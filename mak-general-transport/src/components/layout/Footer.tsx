@@ -1,5 +1,4 @@
 import { useTranslations } from "next-intl";
-import { Mail, MapPin, Phone, Truck } from "lucide-react";
 import { Link } from "@/i18n/routing";
 import { company } from "@/data/company";
 import { PRIMARY_NAV, SECONDARY_NAV, SERVICE_LINKS } from "./nav-config";
@@ -19,7 +18,6 @@ export function Footer() {
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
           <div>
             <Link href="/" className="inline-flex min-h-11 items-center gap-2.5">
-              <span className="grid size-10 place-items-center rounded-xl bg-[#087c41]"><Truck aria-hidden className="size-5" /></span>
               <span dir="ltr" className="font-display text-lg font-bold">M.A.K <span className="text-white/80">General Transport</span></span>
             </Link>
             <p className="mt-4 font-display text-lg font-semibold text-[#27ba73]">{t("tagline")}</p>
@@ -52,7 +50,6 @@ export function Footer() {
               {company.phones.map((p) => (
                 <li key={p}>
                   <a href={telHref(p)} className={linkCls} aria-label={`${t("call")} ${p}`}>
-                    <Phone aria-hidden className="me-2 size-4 text-[#27ba73]" />
                     <span dir="ltr">{p}</span>
                   </a>
                 </li>
@@ -60,13 +57,11 @@ export function Footer() {
               {company.emails.map((e) => (
                 <li key={e}>
                   <a href={`mailto:${e}`} className={`${linkCls} break-all`}>
-                    <Mail aria-hidden className="me-2 size-4 shrink-0 text-[#27ba73]" />
                     <span dir="ltr">{e}</span>
                   </a>
                 </li>
               ))}
               <li className="flex min-h-11 items-center text-[0.95rem] text-white/80">
-                <MapPin aria-hidden className="me-2 size-4 shrink-0 text-[#27ba73]" />
                 <span>{company.address}</span>
               </li>
             </ul>

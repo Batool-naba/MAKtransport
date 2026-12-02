@@ -1,5 +1,4 @@
 import { getTranslations } from "next-intl/server";
-import { ArrowRight, MapPin } from "lucide-react";
 import { Container, Button, TextReveal, Reveal } from "@/components/ui";
 import { HeroCanvasLoader } from "./CanvasLoaders";
 
@@ -21,7 +20,6 @@ export async function Hero() {
         <div className="relative z-10 min-w-0 lg:max-w-[46%]">
           <Reveal>
             <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white">
-              <MapPin className="size-4 text-[#27ba73]" aria-hidden />
               {t("label")}
             </p>
           </Reveal>
@@ -33,7 +31,7 @@ export async function Hero() {
             <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-white/80">{t("lead")}</p>
           </Reveal>
           <Reveal delay={320} className="mt-9 flex flex-wrap gap-3">
-            <Button href="/quote" variant="cta" size="lg" iconEnd={<ArrowRight className="size-5 rtl:rotate-180" aria-hidden />}>
+            <Button href="/quote" variant="cta" size="lg">
               {t("ctaQuote")}
             </Button>
             <Button href="/services" variant="glass" size="lg">

@@ -2,7 +2,7 @@
 import { useCallback, useRef, useState, type KeyboardEvent } from "react";
 import type { FleetViewerHandle, TruckVariant } from "@/components/three";
 import { useTranslations } from "next-intl";
-import { RotateCcw, RotateCw, ZoomIn, ZoomOut, Maximize2, ArrowRight } from "lucide-react";
+import { RotateCcw, RotateCw, ZoomIn, ZoomOut, Maximize2 } from "lucide-react";
 import { Button } from "@/components/ui";
 import { FleetCanvasLoader } from "./CanvasLoaders";
 import { TruckPoster } from "./TruckPoster";
@@ -94,7 +94,7 @@ export function FleetShowcase() {
             <p className="text-sm font-semibold text-white">{t("specNote")}</p>
             <p className="mt-1 text-sm text-white/70">{t("specNoteText")}</p>
           </div>
-          <Button href="/quote" variant="cta" className="mt-6" iconEnd={<ArrowRight className="size-4 rtl:rotate-180" aria-hidden />}>
+          <Button href="/quote" variant="cta" className="mt-6">
             {t("ask")}
           </Button>
         </div>

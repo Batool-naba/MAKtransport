@@ -2,7 +2,6 @@
 import { useSyncExternalStore } from "react";
 import { preload } from "react-dom";
 import { TRUCK_VARIANTS } from "@/components/three/variants";
-import { Truck } from "lucide-react";
 import { FleetCanvasLazy } from "@/components/three";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import type { FleetVariant } from "@/data/fleet";
@@ -30,7 +29,6 @@ export function FleetViewer({ variant, title, note }: { variant: FleetVariant; t
       ) : (
         <div className="grid min-h-[18rem] place-items-center p-8 text-center sm:min-h-[24rem]">
           <div>
-            <Truck aria-hidden className="mx-auto size-20 text-[#27ba73]" />
             <p className="mt-4 text-xl font-bold text-white">{title}</p>
             <p className="mt-1 text-sm text-white/70">{note}</p>
           </div>
