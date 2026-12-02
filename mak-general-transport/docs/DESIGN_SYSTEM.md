@@ -1,0 +1,36 @@
+# DESIGN_SYSTEM — current state and proposal
+
+Source of truth today: `src/app/globals.css`. Brand colours are approximations of the letterhead and must be validated against the official logo file once supplied (not yet available).
+
+## Colour tokens (existing)
+| Token | Value | Use |
+|---|---|---|
+| `--mak-green-500` | #087c41 | primary actions, accents |
+| `--mak-green-700` | #064a2b | deep green, hover |
+| `--mak-green-400` | #27ba73 | highlights on dark only |
+| `--mak-red-500` / `-700` | #c71924 / #a5121b | brand accent, errors, CTA |
+| `--mak-ink` / `--mak-green-950` | #101820 | headings, dark sections |
+| `--mak-body`, `--mak-muted` | #34443c, #52645b | text |
+| `--mak-snow`, `--mak-tint`, `--mak-border` | #f6f8f6, #e9f6ef, #dce5df | surfaces, lines |
+
+Rule: red is used sparingly (logo accent, primary quote CTA, errors). Green is the main action colour.
+
+## Typography
+Headings Montserrat 600–800, body Roboto 400/500/700, Arabic IBM Plex Sans Arabic. Heading letter-spacing −0.01em (0 in Arabic). Use `font-display` for headings only.
+
+## Components
+Buttons: `Button` (primary, cta, glass, outline, text). Cards: `GlassCard` (light/dark). Layout: `Container`, `SectionHeading`, `Reveal`. Surfaces: `.mode-light`, `.mode-dark`, `.mode-sunset`, `.glass-*`.
+
+## Rules (adopted)
+1. No decorative icons. Icons only where they carry function (menu, close, dropdown chevron, language, 3D viewer controls). Accents use a green bar or dot.
+2. Real photography over illustration. No cartoon or primitive-geometry imagery.
+3. Glass effects only where text stays readable (≥ 4.5:1 contrast, 3:1 large text).
+4. Motion is subtle, never blocks interaction, honours `prefers-reduced-motion`.
+5. No raw hex in components; use tokens.
+6. No invented statistics, certifications or testimonials.
+
+## Proposed additions (Phase 2)
+Spacing scale, radius scale (sm/md/lg/pill), shadow scale (card, raised, overlay), z-index map (nav 40, floating bar 40, dialog 50), duration tokens (150/250/400 ms), container widths (narrow 768, default 1280). Reduce blob and gradient usage to the hero and CTA band only.
+
+## Breakpoints
+Tailwind defaults (sm 640, md 768, lg 1024, xl 1280, 2xl 1536) plus content-driven overrides; verify at 320, 360, 375, 390, 414, 768, 1024, 1280, 1440, 1920, 2560.
