@@ -41,7 +41,7 @@ Severity: H = fix before relying on the site, M = should fix, L = polish.
 | F6 | M | No Content-Security-Policy. Existing headers: nosniff, X-Frame-Options, Referrer-Policy, Permissions-Policy. HSTS to be verified on the custom domain. | `next.config.ts` |
 | F7 | M | No Open Graph image, `twitter:card` is `summary`. Service and Organization JSON-LD exist (`seo/schema.ts`) but have not been validated. | `seo/metadata.ts` |
 | F8 | M | Public contact emails are personal Gmail addresses. A business-domain mailbox would be more credible. Business decision. | `data/company.ts` |
-| F9 | M | Apex vs `www` canonical: both domains serve the site. `SITE_URL` is set to the apex, so canonical URLs use the apex. A single redirect rule in Vercel is needed to avoid duplicate content. | Vercel config |
+| F9 | M (PARTLY FIXED by owner: `SITE_URL` is now the www address, so canonicals use www; a redirect from the apex to www in Vercel is still worth confirming) | Apex vs `www` canonical: both domains serve the site. `SITE_URL` is set to the apex, so canonical URLs use the apex. A single redirect rule in Vercel is needed to avoid duplicate content. | Vercel config |
 | F10 | M | Turnstile widget showed "Unable to connect to website": widget had 1 hostname instead of 2. Owner-side fix pending. Quote and contact forms are untested in production. | Cloudflare dashboard |
 | F11 | L (FIXED in Phase 1) | `public/images/about-truck.png` (442 KB) is no longer referenced. | grep |
 | F12 | L | `docs/` blueprint files still describe the old fonts (Manrope, Space Grotesk). | docs |
