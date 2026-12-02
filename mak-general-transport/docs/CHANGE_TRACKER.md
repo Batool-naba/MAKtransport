@@ -5,6 +5,7 @@
 | 2026-11-30 | earlier commits | Initial site, hero 3D, mobile nav, lint fixes | build only |
 | 2026-12-02 | `5188b48` (main) | Founder photo (`public/images/founders.jpg`) in home About section; new Leadership section on About page (en/ar); fonts changed to Montserrat + Roboto; decorative icons removed from home sections, cards, nav, footer, contact, service pages | `tsc`, `eslint`, `next build` pass. No browser or screenshot check |
 | 2026-12-02 | `feature/mak-premium-v2` | Phase 0: branch created, audit and planning docs added. No site code changed | n/a |
+| 2026-12-02 | `feature/mak-premium-v2` | **Phase 1:** `/projects` and `/gallery` removed from nav/footer/drawer and return 404 in production until content is approved (they reappear automatically when `projects`/`galleryItems` get published entries; still viewable in development); original 4 GLBs moved from `public/` to `source-assets/trucks-original/` (site loads `public/models/trucks/optimized/`); unused `originalUrl` field and unused `about-truck.png` removed; Playwright config + 66-test smoke suite added (`npm test`) | `tsc`, `eslint`, `next build` pass; Playwright 66/66 pass (desktop + mobile Chrome, en + ar) |
 
 ## Deployment / configuration done by the owner (not in code)
 - Vercel project `ma-ktransport` deployed from `main`; domains `makgeneraltransport.com` and `www` attached; DNS records set at Hostinger.

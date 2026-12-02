@@ -1,6 +1,8 @@
 # 3D models
 
 ## trucks/ (client-supplied GLBs)
+Original untouched files now live in `/source-assets/trucks-original/` (outside `public/`, not served). Only `trucks/optimized/` is served.
+
 | Variant | Original | Optimized (loaded by the site) |
 |---|---|---|
 | reefer-semi | trucks/reefer-semi.glb (8.06 MB) | trucks/optimized/reefer-semi.glb (1.95 MB) |

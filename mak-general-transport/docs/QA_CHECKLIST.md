@@ -9,13 +9,13 @@ Status values: PASS (with evidence), FAIL, PARTIAL, NOT TESTED. Nothing is marke
 | `eslint src` | PASS | 0 errors |
 | `next build` | PASS | all routes generated |
 | `npm audit --omit=dev` | PASS | 0 vulnerabilities |
-| Playwright smoke tests | NOT TESTED | none exist (F5) |
+| Playwright smoke tests | PASS | 66/66 on `feature/mak-premium-v2` (2026-12-02): 12 routes x 2 locales render with no page errors, `/projects` and `/gallery` 404, RTL/LTR, no hidden links in nav, no horizontal overflow on home, quote validation, robots and sitemap |
 | EN/AR key parity | PASS | script, all 5 files equal |
 
 ## Per page (en and ar): `/`, `/about`, `/services`, `/services/light-truck-transport`, `/services/heavy-truck-transport`, `/fleet`, `/industries`, `/projects`, `/gallery`, `/safety`, `/contact`, `/quote`, `/privacy`, `/terms`, 404
 | Check | Status |
 |---|---|
-| Renders without console errors | NOT TESTED |
+| Renders without page errors | PASS for the 12 live routes in en and ar (desktop and mobile Chrome); console warnings and 2560/320 px widths NOT TESTED |
 | No horizontal overflow at 320 / 360 / 375 / 390 / 414 / 768 / 1024 / 1280 / 1440 / 1920 / 2560 | NOT TESTED |
 | No overlapping or clipped text | NOT TESTED |
 | RTL layout correct (Arabic) | NOT TESTED |

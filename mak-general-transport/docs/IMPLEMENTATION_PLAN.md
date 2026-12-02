@@ -2,7 +2,7 @@
 
 Rules: no new dependencies without justification, no stack change, no removal of working features, no invented content, no production deploy without approval. One phase at a time; stop for approval after each. Work happens on `feature/mak-premium-v2`; nothing is pushed or merged without approval.
 
-## Phase 1 — Critical fixes and missing-content handling
+## Phase 1 — Critical fixes and missing-content handling  (DONE, awaiting your review)
 | Item | Files | Acceptance |
 |---|---|---|
 | Hide unpublished sections from public nav, footer and drawer (F1); show them again automatically when content is approved | `layout/nav-config.ts`, `Navbar.tsx`, `Footer.tsx`, `data/projects.ts` | No production link leads to an empty-state page; `/projects` and `/gallery` return the proper 404 or redirect until published; sitemap and nav agree |

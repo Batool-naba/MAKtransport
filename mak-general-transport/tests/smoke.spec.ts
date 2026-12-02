@@ -1,0 +1,58 @@
+import { expect, test } from "@playwright/test";
+
+const locales = ["en", "ar"] as const;
+const livePaths = ["", "/about", "/services", "/services/light-truck-transport", "/services/heavy-truck-transport", "/fleet", "/industries", "/safety", "/contact", "/quote", "/privacy", "/terms"];
+const hiddenPaths = ["/projects", "/gallery"]; // no approved content yet
+
+for (const locale of locales) {
+  for (const path of livePaths) {
+    test(`${locale}${path || "/"} renders without page errors`, async ({ page }) => {
+      const errors: string[] = [];
+      page.on("pageerror", (e) => errors.push(e.message));
+      const res = await page.goto(`/${locale}${path}`);
+      expect(res?.status()).toBe(200);
+      await expect(page.locator("h1").first()).toBeVisible();
+      expect(errors).toEqual([]);
+    });
+  }
+  for (const path of hiddenPaths) {
+    test(`${locale}${path} is not public while it has no approved content`, async ({ page }) => {
+      const res = await page.goto(`/${locale}${path}`);
+      expect(res?.status()).toBe(404);
+    });
+  }
+}
+
+test("arabic pages are right-to-left, english left-to-right", async ({ page }) => {
+  await page.goto("/ar");
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await page.goto("/en");
+  await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
+});
+
+test("navigation does not link to hidden pages", async ({ page }) => {
+  await page.goto("/en");
+  const hrefs = await page.locator("a[href]").evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).getAttribute("href") ?? ""));
+  expect(hrefs.filter((h) => /\/(projects|gallery)(\/|$)/.test(h))).toEqual([]);
+});
+
+test("no horizontal overflow on the home page", async ({ page }) => {
+  await page.goto("/en");
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
+});
+
+test("quote form shows validation errors when submitted empty", async ({ page }) => {
+  await page.goto("/en/quote");
+  await page.getByRole("button", { name: /next|continue/i }).first().click();
+  await expect(page.locator('[role="alert"], [aria-invalid="true"]').first()).toBeVisible();
+});
+
+test("robots.txt and sitemap.xml respond", async ({ request }) => {
+  expect((await request.get("/robots.txt")).status()).toBe(200);
+  const sm = await request.get("/sitemap.xml");
+  expect(sm.status()).toBe(200);
+  const body = await sm.text();
+  expect(body).not.toContain("/projects");
+  expect(body).not.toContain("/gallery");
+});

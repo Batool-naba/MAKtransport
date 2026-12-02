@@ -1,3 +1,5 @@
+import { hasPublishedGallery, hasPublishedProjects } from "@/data/projects";
+
 export type NavKey = "home" | "about" | "services" | "fleet" | "industries" | "projects" | "gallery" | "safety" | "contact";
 
 /** Primary header links (all routes exist in the sitemap plan). */
@@ -6,14 +8,15 @@ export const PRIMARY_NAV: { key: NavKey; href: string }[] = [
   { key: "about", href: "/about" },
   { key: "services", href: "/services" },
   { key: "fleet", href: "/fleet" },
-  { key: "projects", href: "/projects" },
+  // Shown only once the client has approved at least one project (matches the sitemap).
+  ...(hasPublishedProjects() ? [{ key: "projects" as const, href: "/projects" }] : []),
   { key: "contact", href: "/contact" },
 ];
 
 /** Extra links shown in mobile drawer + footer. */
 export const SECONDARY_NAV: { key: NavKey; href: string }[] = [
   { key: "industries", href: "/industries" },
-  { key: "gallery", href: "/gallery" },
+  ...(hasPublishedGallery() ? [{ key: "gallery" as const, href: "/gallery" }] : []),
   { key: "safety", href: "/safety" },
 ];
 

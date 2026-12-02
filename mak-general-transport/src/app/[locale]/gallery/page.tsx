@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Button, Container, ImageFrame } from "@/components/ui";
 import { PageBanner } from "@/components/pages/PageBanner";
 import { EmptyState } from "@/components/pages/EmptyState";
 import { PendingBadge } from "@/components/pages/PendingBadge";
 import { buildMetadata } from "@/components/seo";
-import { visibleGallery } from "@/data/projects";
+import { visibleGallery, hasPublishedGallery } from "@/data/projects";
+import { isDev } from "@/data/gate";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -18,6 +20,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function GalleryPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
+  // No approved content yet: the page does not exist in production (hidden from nav and sitemap too).
+  if (!hasPublishedGallery() && !isDev) notFound();
   const t = await getTranslations("gallery");
   const s = await getTranslations("pagesShared");
   const lang = locale === "ar" ? "ar" : "en";
