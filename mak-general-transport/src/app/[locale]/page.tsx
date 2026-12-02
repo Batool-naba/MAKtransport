@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
-import { Hero, TrustStrip, About, Services, Fleet, Industries, Coverage, Safety, WhyMAK, QuoteCTA } from "@/components/sections";
+import { Hero, TrustStrip, About, Services, Fleet, Industries, Coverage, Safety, QuoteCTA } from "@/components/sections";
+import { coveragePublished } from "@/components/sections/data";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -29,9 +30,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <Services />
       <Fleet />
       <Industries />
-      <Coverage />
+      {coveragePublished && <Coverage />}
       <Safety />
-      <WhyMAK />
       <QuoteCTA />
     </>
   );

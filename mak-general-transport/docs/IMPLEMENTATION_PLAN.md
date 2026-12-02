@@ -17,7 +17,7 @@ Rules: no new dependencies without justification, no stack change, no removal of
 | Consolidate tokens: spacing, radius, shadow, z-index, durations into `globals.css` `@theme`; remove ad-hoc hex values in components | `globals.css`, `components/ui/*` | No raw colour hex in components except brand tokens; one button, card and heading style |
 | Navbar and footer polish, logo treatment (use official logo once supplied; otherwise keep the current wordmark) | `Navbar.tsx`, `Footer.tsx` | Passes keyboard test, RTL correct, no overlap at 320 px |
 
-## Phase 3 — Homepage
+## Phase 3 — Homepage  (DONE, awaiting your review)
 Follow the 15-section order in the spec, using only verified content. Sections without verified content (completed projects, testimonials, coverage detail) stay hidden and are listed in the tracker. Add FAQ section only with owner-approved answers. Files: `app/[locale]/page.tsx`, `components/sections/*`, `messages/*/home.json`. Acceptance: no empty or "coming soon" blocks, headline never overlaps the 3D scene, every section has a business purpose.
 
 ## Phase 4 — Services, About, Fleet, Safety, Industries

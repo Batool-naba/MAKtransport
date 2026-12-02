@@ -14,7 +14,7 @@ export async function TrustStrip() {
     <section aria-label={t("label")} className="relative z-10 -mt-14 sm:-mt-16">
       <Container>
         <Reveal>
-          <GlassCard variant="light" padded={false} className="p-3 sm:p-4">
+          <GlassCard variant="light" padded={false} className="!bg-white !bg-none p-3 shadow-raised sm:p-4">
             <ul className="grid grid-cols-1 gap-1 min-[480px]:grid-cols-2 lg:grid-cols-4">
               {items.map(({ key }) => (
                 <li key={key} className="flex min-h-11 items-center gap-3 rounded-2xl p-3">

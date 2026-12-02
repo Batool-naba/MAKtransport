@@ -20,7 +20,8 @@ Status values: PASS (with evidence), FAIL, PARTIAL, NOT TESTED. Nothing is marke
 | No overlapping or clipped text | NOT TESTED |
 | RTL layout correct (Arabic) | NOT TESTED |
 | Keyboard navigation and visible focus | PARTIAL: nav, services menu, drawer, skip link tested; visible-focus styling and form pages NOT TESTED |
-| Colour contrast on glass surfaces | NOT TESTED |
+| Colour contrast on glass surfaces | NOT TESTED (trust strip is now solid white) |
+| Home page visual review: desktop 1280 px, mobile 390 px English, mobile 390 px Arabic (full-page screenshots, reviewed by eye) | PARTIAL: layout, RTL and button alignment OK; hero truck cropped at right edge (F15) and fleet panel shows a placeholder truck (Phase 5); other widths not reviewed by eye |
 | Reduced-motion respected | NOT TESTED |
 
 ## Forms

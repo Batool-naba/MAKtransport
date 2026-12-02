@@ -4,7 +4,6 @@ import { Container, SectionHeading, Reveal, Button } from "@/components/ui";
 
 export async function About() {
   const t = await getTranslations("home.about");
-  const points = t.raw("points") as string[];
   return (
     <section aria-labelledby="about-title" className="mode-light section-pad">
       <Container className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
@@ -19,15 +18,7 @@ export async function About() {
             <p className="mt-4 leading-relaxed text-body">{t("p2")}</p>
           </Reveal>
           <Reveal delay={220}>
-            <ul className="mt-6 space-y-3">
-              {points.map((p) => (
-                <li key={p} className="flex items-start gap-3 font-medium text-ink">
-                  <span aria-hidden className="mt-2.5 size-2 shrink-0 rounded-full bg-green-500" />
-                  {p}
-                </li>
-              ))}
-            </ul>
-            <Button href="/about" variant="outline" className="mt-8 text-green-500">
+            <Button href="/about" variant="outline" className="mt-6 text-green-500">
               {t("cta")}
             </Button>
           </Reveal>

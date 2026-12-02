@@ -30,12 +30,12 @@ export async function Hero() {
           <Reveal delay={200}>
             <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-white/80">{t("lead")}</p>
           </Reveal>
-          <Reveal delay={320} className="mt-9 flex flex-wrap gap-3">
-            <Button href="/quote" variant="cta" size="lg">
+          <Reveal delay={320} className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <Button href="/quote" variant="cta" size="lg" className="max-sm:w-full">
               {t("ctaQuote")}
             </Button>
-            <Button href="/services" variant="glass" size="lg">
-              {t("ctaServices")}
+            <Button href="/fleet" variant="glass" size="lg" className="max-sm:w-full">
+              {t("ctaFleet")}
             </Button>
           </Reveal>
         </div>

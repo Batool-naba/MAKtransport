@@ -56,3 +56,12 @@ test("robots.txt and sitemap.xml respond", async ({ request }) => {
   expect(body).not.toContain("/projects");
   expect(body).not.toContain("/gallery");
 });
+
+test("home: hero offers quote + fleet buttons, and unverified Coverage block is not shown", async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.goto("/en");
+  const hero = page.locator("section[data-hero]").first();
+  await expect(hero.getByRole("link", { name: "Request a Quote" })).toHaveAttribute("href", /\/quote$/);
+  await expect(hero.getByRole("link", { name: "Explore Our Fleet" })).toHaveAttribute("href", /\/fleet$/);
+  await expect(page.locator("#coverage-title")).toHaveCount(0);
+});

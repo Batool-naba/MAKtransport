@@ -20,6 +20,12 @@ export function visibleServices() {
 export const fleetVariants = ["reefer", "flatbed", "container", "box"] as const;
 export type FleetVariant = (typeof fleetVariants)[number];
 
+/**
+ * Coverage block on the home page. Stays hidden until the company confirms its real service areas;
+ * today every line of it would read "to be confirmed", which is not credible to visitors.
+ */
+export const coveragePublished = false;
+
 export const industryKeys = ["construction", "food", "retail", "industrial", "general"] as const;
 
 export const phones = company.phones.map((p) => ({ label: p, href: `tel:${p.replace(/[^+\d]/g, "")}` }));
