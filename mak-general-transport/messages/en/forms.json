@@ -1,12 +1,12 @@
 {
   "quote": {
     "meta": {
-      "title": "Request a Transport Quote",
-      "description": "Tell us what you need to move. M.A.K General Transport in Abu Dhabi will review your request and contact you with a quotation."
+      "title": "Request a Transport Quote | M.A.K Abu Dhabi",
+      "description": "Share your pickup, destination, cargo details and preferred date to request a transportation quotation from M.A.K."
     },
     "hero": {
       "eyebrow": "Free quotation",
-      "title": "Request a transport quote",
+      "title": "Request a Transportation Quote",
       "lead": "Share your route and cargo details. Our team in Abu Dhabi reviews every request and contacts you directly. No account needed."
     },
     "stepOf": "Step {current} of {total}",
@@ -98,8 +98,8 @@
   },
   "contact": {
     "meta": {
-      "title": "Contact Us",
-      "description": "Call or email M.A.K General Transport in Abu Dhabi, U.A.E for light and heavy truck transportation enquiries."
+      "title": "Contact M.A.K General Transport | Abu Dhabi",
+      "description": "Contact M.A.K General Transport to discuss cargo, vehicle requirements and transportation inquiries."
     },
     "hero": {
       "eyebrow": "Get in touch",

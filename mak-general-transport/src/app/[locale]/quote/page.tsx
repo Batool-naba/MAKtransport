@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buildMetadata } from "@/components/seo";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) return {};
   const t = await getTranslations({ locale, namespace: "quote.meta" });
-  return { title: t("title"), description: t("description") };
+  return buildMetadata({ locale, path: "/quote", title: t("title"), description: t("description") });
 }
 
 export default async function QuotePage({ params, searchParams }: Props) {

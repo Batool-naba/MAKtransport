@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) return {};
   const t = await getTranslations({ locale, namespace: "home.meta" });
-  const title = `M.A.K General Transport | ${t("title")}`;
+  const title = t("title");
   return { ...buildMetadata({ locale, title, description: t("description") }), title: { absolute: title } };
 }
 

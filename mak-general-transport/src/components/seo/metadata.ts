@@ -9,7 +9,7 @@ export function buildMetadata({
   const indexable = isIndexable();
   return {
     metadataBase: new URL(siteUrl()),
-    title,
+    title: { absolute: title },
     description,
     alternates: { canonical: url, languages: languageAlternates(path) },
     robots: indexable ? { index: true, follow: true } : { index: false, follow: false },

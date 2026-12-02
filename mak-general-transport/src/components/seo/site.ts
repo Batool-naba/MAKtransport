@@ -15,9 +15,12 @@ export function localizedUrl(locale: string, path = ""): string {
   return `${siteUrl()}/${locale}${p}`;
 }
 
+/** Region-qualified hreflang codes (UAE audience). */
+const HREFLANG: Record<string, string> = { en: "en-AE", ar: "ar-AE" };
+
 export function languageAlternates(path = ""): Record<string, string> {
   const out: Record<string, string> = {};
-  for (const l of routing.locales) out[l] = localizedUrl(l, path);
+  for (const l of routing.locales) out[HREFLANG[l] ?? l] = localizedUrl(l, path);
   out["x-default"] = localizedUrl(routing.defaultLocale, path);
   return out;
 }

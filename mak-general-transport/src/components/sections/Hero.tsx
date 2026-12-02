@@ -19,14 +19,14 @@ export async function Hero() {
       <Container className="relative z-10 flex min-h-[100svh] items-start pb-24 pt-28 lg:items-center lg:pt-32">
         <div className="relative z-10 min-w-0 lg:max-w-[46%]">
           <Reveal>
-            <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white">
-              {t("label")}
-            </p>
+            <h1 id="hero-title" className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white">
+              {t("h1")}
+            </h1>
           </Reveal>
-          <h1 id="hero-title" className="mt-6 text-balance font-display text-[2.6rem] font-bold leading-[1.02] text-white sm:text-6xl lg:text-7xl rtl:leading-[1.25]">
+          <p className="mt-6 text-balance font-display text-[2.6rem] font-bold leading-[1.02] text-white sm:text-6xl lg:text-7xl rtl:leading-[1.25]">
             <TextReveal text={t("titleA")} as="span" className="block" />
             <TextReveal text={t("titleB")} as="span" className="block text-gradient-words" delay={250} />
-          </h1>
+          </p>
           <Reveal delay={200}>
             <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-white/80">{t("lead")}</p>
           </Reveal>

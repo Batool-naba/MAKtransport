@@ -16,7 +16,7 @@
     "contactUs": "Contact us"
   },
   "about": {
-    "meta": { "title": "About M.A.K General Transport", "description": "M.A.K General Transport is an Abu Dhabi based company providing light and heavy truck transport in the U.A.E." },
+    "meta": { "title": "About M.A.K General Transport | Abu Dhabi", "description": "Learn about M.A.K General Transport and its light and heavy truck transportation services in Abu Dhabi." },
     "eyebrow": "About us",
     "h1": "About M.A.K General Transport",
     "lead": "Light and heavy truck transport, based in Abu Dhabi, U.A.E.",
@@ -49,9 +49,9 @@
     "ctaTitle": "Work with M.A.K General Transport"
   },
   "services": {
-    "meta": { "title": "Transport Services", "description": "Light and heavy truck transport services from M.A.K General Transport in Abu Dhabi, U.A.E. Request a quote for your cargo." },
+    "meta": { "title": "Truck Transportation Services Abu Dhabi | M.A.K", "description": "Explore light and heavy truck transport services from M.A.K General Transport. Share your cargo and route details to request a quotation." },
     "eyebrow": "Services",
-    "h1": "Truck transport services",
+    "h1": "Truck Transportation Services",
     "lead": "Light and heavy truck transport from Abu Dhabi. Choose a service to see what we ask for and how an inquiry works.",
     "coreTitle": "Our services",
     "coreLead": "Two services, arranged directly with our team.",
@@ -60,11 +60,17 @@
     "learnMore": "Learn more",
     "items": {
       "light-truck-transport": {
+        "metaTitle": "Light Truck Transport Abu Dhabi | M.A.K",
+        "metaDescription": "Explore light truck transportation for commercial cargo in Abu Dhabi. Contact M.A.K for vehicle suitability and a quotation.",
+        "h1": "Light Truck Transportation in Abu Dhabi",
         "title": "Light truck transport",
         "summary": "Transport of smaller loads by light truck within the U.A.E. Tell us your cargo and route for a quote.",
         "overview": "Light truck transport suits smaller and lighter loads. Share the cargo type, approximate weight and size, and your pickup and drop-off locations, and we will review the job and prepare a quote."
       },
       "heavy-truck-transport": {
+        "metaTitle": "Heavy Truck Transport Abu Dhabi | M.A.K",
+        "metaDescription": "Request heavy truck transportation in Abu Dhabi. Share your cargo dimensions, weight, pickup and delivery details with M.A.K.",
+        "h1": "Heavy Truck Transportation in Abu Dhabi",
         "title": "Heavy truck transport",
         "summary": "Transport of larger and heavier loads by heavy truck. Tell us your cargo and route for a quote.",
         "overview": "Heavy truck transport is for larger and heavier loads. Share the cargo type, weight, dimensions and locations, and we will review the job, confirm suitability and prepare a quote."
@@ -140,9 +146,9 @@
     }
   },
   "fleet": {
-    "meta": { "title": "Our Fleet", "description": "Light and heavy truck categories from M.A.K General Transport, Abu Dhabi. Explore the vehicle types used for transport." },
+    "meta": { "title": "Truck Fleet and Vehicle Options | M.A.K", "description": "Explore M.A.K vehicle categories and contact our team to confirm suitable transport options for your cargo." },
     "eyebrow": "Fleet",
-    "h1": "Our fleet",
+    "h1": "Explore Our Transport Fleet",
     "lead": "Explore the vehicle categories used for transport.",
     "tabsLabel": "Vehicle categories",
     "specsTitle": "Specifications",
@@ -159,9 +165,9 @@
     "specLabels": { "payload": "Payload", "dimensions": "Dimensions", "bodyType": "Body type" }
   },
   "industries": {
-    "meta": { "title": "Industries", "description": "Industries and cargo types that use truck transport, from M.A.K General Transport in Abu Dhabi." },
+    "meta": { "title": "Commercial and Industrial Transport | M.A.K", "description": "Explore transportation options for commercial cargo and discuss your industry-specific requirements with M.A.K." },
     "eyebrow": "Industries",
-    "h1": "Industries and cargo types",
+    "h1": "Transportation for Businesses",
     "lead": "Examples of where light and heavy truck transport is used. Tell us about your cargo and we will confirm whether and how we can move it.",
     "relatedServices": "Relevant services",
     "items": {
@@ -174,9 +180,9 @@
     }
   },
   "projects": {
-    "meta": { "title": "Projects", "description": "Projects completed by M.A.K General Transport, Abu Dhabi." },
+    "meta": { "title": "Transportation Projects | M.A.K General Transport", "description": "Explore verified transportation projects completed by M.A.K General Transport." },
     "eyebrow": "Projects",
-    "h1": "Our projects",
+    "h1": "Our Transportation Projects",
     "lead": "Verified case studies will appear here.",
     "emptyTitle": "Project case studies are being prepared",
     "emptyText": "We are preparing approved project stories with verified scope and results. In the meantime, tell us about your own transport needs.",
@@ -184,9 +190,9 @@
     "result": "Result"
   },
   "gallery": {
-    "meta": { "title": "Gallery", "description": "Photos and videos from M.A.K General Transport, Abu Dhabi." },
+    "meta": { "title": "Fleet and Transport Gallery | M.A.K", "description": "View verified photographs of M.A.K vehicles and transportation operations." },
     "eyebrow": "Gallery",
-    "h1": "Gallery",
+    "h1": "Fleet and Transport Gallery",
     "lead": "Photos and videos of our work will appear here.",
     "emptyTitle": "Gallery content is coming soon",
     "emptyText": "We are preparing real photos and videos for this page. Please check back later or contact us directly.",
@@ -194,9 +200,9 @@
     "videos": "Videos"
   },
   "safety": {
-    "meta": { "title": "Safety", "description": "Safety information for transport inquiries with M.A.K General Transport, Abu Dhabi." },
+    "meta": { "title": "Transportation Safety and Cargo Preparation | M.A.K", "description": "Learn what cargo and route information to prepare when requesting transportation from M.A.K General Transport." },
     "eyebrow": "Safety",
-    "h1": "Safety and cargo information",
+    "h1": "Transportation Safety and Cargo Preparation",
     "lead": "Safe transport starts with accurate cargo information. Here is what helps us plan your job.",
     "prepareTitle": "Help us plan safely",
     "prepare": [
@@ -210,7 +216,7 @@
     "ctaTitle": "Questions about your cargo?"
   },
   "privacy": {
-    "meta": { "title": "Privacy Policy", "description": "How M.A.K General Transport handles information you send through this website. Draft pending legal review." },
+    "meta": { "title": "Privacy Policy | M.A.K General Transport", "description": "How M.A.K General Transport handles information you send through this website. Draft pending legal review." },
     "eyebrow": "Legal",
     "h1": "Privacy Policy",
     "lead": "How we handle the information you send us through this website.",
@@ -226,7 +232,7 @@
     ]
   },
   "terms": {
-    "meta": { "title": "Terms of Use", "description": "Terms for using the M.A.K General Transport website and sending inquiries. Draft pending legal review." },
+    "meta": { "title": "Terms of Use | M.A.K General Transport", "description": "Terms for using the M.A.K General Transport website and sending inquiries. Draft pending legal review." },
     "eyebrow": "Legal",
     "h1": "Terms of Use",
     "lead": "Terms for using this website and sending inquiries.",

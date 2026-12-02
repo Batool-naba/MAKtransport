@@ -56,7 +56,7 @@ export default async function ServiceDetailPage({ params }: Props) {
       <PageBanner
         crumbLabel={s("breadcrumb")}
         crumbs={[{ label: s("home"), href: "/" }, { label: t("eyebrow"), href: "/services" }, { label: title }]}
-        eyebrow={t("eyebrow")} title={title} lead={t(`items.${sv.id}.summary`)}
+        eyebrow={t("eyebrow")} title={t.has(`items.${sv.id}.h1`) ? t(`items.${sv.id}.h1`) : title} lead={t(`items.${sv.id}.summary`)}
       >
         <Button href={quote} variant="cta" size="lg">{s("requestQuoteFor")}</Button>
         <PendingBadge label={s("pending")} show={!sv.published} className="self-center" />

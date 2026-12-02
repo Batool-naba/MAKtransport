@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buildMetadata } from "@/components/seo";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -12,7 +13,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) return {};
   const t = await getTranslations({ locale, namespace: "contact.meta" });
-  return { title: t("title"), description: t("description") };
+  return buildMetadata({ locale, path: "/contact", title: t("title"), description: t("description") });
 }
 
 const cardCls = "glass-light flex min-h-11 items-center gap-4 p-5 transition-transform hover:-translate-y-0.5";
