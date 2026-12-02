@@ -2,7 +2,7 @@
 /* eslint-disable react-hooks/refs -- R3F mutates three objects in frame loops; mount-detection effects are intentional */
 
 import { Component, useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
-import { useFrame, useThree } from '@react-three/fiber';
+import { useThree } from '@react-three/fiber';
 import { PerformanceMonitor } from '@react-three/drei';
 
 /** Error boundary usable both outside (-> poster) and inside (-> procedural truck) a Canvas. */
@@ -66,18 +66,6 @@ export function PerfGovernor({
       }}
     />
   );
-}
-
-/** Fires once after the first rendered frame of its (suspense-resolved) tree. */
-export function ReadySignal({ onReady }: { onReady: () => void }) {
-  const done = useRef(false);
-  useFrame(() => {
-    if (!done.current) {
-      done.current = true;
-      onReady();
-    }
-  });
-  return null;
 }
 
 /** Static CSS poster (decorative). Shown before WebGL, on low-end devices and as the fallback. */

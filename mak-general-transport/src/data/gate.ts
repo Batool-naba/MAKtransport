@@ -13,7 +13,6 @@ export function visible<T extends Gated>(items: readonly T[]): T[] {
 export function publishedOnly<T extends Gated>(items: readonly T[]): T[] {
   return items.filter((i) => i.published);
 }
-export const isPending = (i: Gated) => !i.published;
 
 /** Client-provided bilingual text (projects/gallery). */
 export type Localized = { en: string; ar: string };

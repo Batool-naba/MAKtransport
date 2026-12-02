@@ -5,12 +5,11 @@ import { setRequestLocale } from "next-intl/server";
 import { Space_Grotesk, Manrope, IBM_Plex_Sans_Arabic } from "next/font/google";
 import { routing } from "@/i18n/routing";
 import { SiteShell } from "@/components/layout/SiteShell";
-import "../globals.css";
 
 const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display", display: "swap" });
 const body = Manrope({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 const arabic = IBM_Plex_Sans_Arabic({
-  subsets: ["arabic"], weight: ["400", "500", "600", "700"], variable: "--font-arabic", display: "swap",
+  subsets: ["arabic"], weight: ["400", "500", "600", "700"], variable: "--font-arabic", display: "swap", preload: false,
 });
 
 export const metadata: Metadata = {
