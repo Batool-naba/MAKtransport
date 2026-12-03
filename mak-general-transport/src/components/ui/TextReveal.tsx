@@ -28,7 +28,8 @@ export function TextReveal({
   const words = text.split(" ");
   const off = armed && !shown && !reduced;
   return (
-    <Tag ref={ref} className={className} aria-label={text}>
+    <Tag ref={ref} className={className}>
+      <span className="sr-only">{text}</span>
       {words.map((w, i) => (
         <span key={i} aria-hidden>
           <span className="inline-block overflow-hidden pb-[0.12em] align-bottom">

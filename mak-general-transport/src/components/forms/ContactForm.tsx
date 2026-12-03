@@ -19,6 +19,7 @@ export default function ContactForm({ phones }: { phones: string[] }) {
   const [formError, setFormError] = useState("");
   const [done, setDone] = useState<{ ref: string; dev?: boolean } | null>(null);
   const lock = useRef(false);
+  const heading = useRef<HTMLHeadingElement>(null);
 
   const set = (k: keyof typeof EMPTY, val: string | boolean) => {
     setV((p) => ({ ...p, [k]: val }));
@@ -42,7 +43,7 @@ export default function ContactForm({ phones }: { phones: string[] }) {
       });
       let data: ApiResult | null = null;
       try { data = (await res.json()) as ApiResult; } catch { /* non-JSON */ }
-      if (res.ok && data?.ok) { setDone({ ref: data.ref, dev: data.devMode }); setStatus("done"); }
+      if (res.ok && data?.ok) { setDone({ ref: data.ref, dev: data.devMode }); setStatus("done"); requestAnimationFrame(() => heading.current?.focus()); }
       else {
         const code = data && !data.ok ? data.code : "server";
         if (data && !data.ok && data.fields) setErrors(data.fields);
@@ -56,7 +57,7 @@ export default function ContactForm({ phones }: { phones: string[] }) {
   if (done) {
     return (
       <div className="glass-light p-6 sm:p-8" role="status">
-        <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold">{t("success.title")}</h2>
+        <h2 ref={heading} tabIndex={-1} className="font-[family-name:var(--font-display)] text-2xl font-bold outline-none">{t("success.title")}</h2>
         <p className="mt-3 text-[var(--mak-body)]">{t("success.body")}</p>
         <p className="mt-4 text-sm"><span className="font-semibold">{t("success.ref")}:</span> <span dir="ltr">{done.ref}</span></p>
         {done.dev ? <p className="mt-2 text-sm text-[var(--mak-muted)]">{t("success.dev")}</p> : null}
