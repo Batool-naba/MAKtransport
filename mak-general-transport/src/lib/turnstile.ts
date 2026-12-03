@@ -21,8 +21,15 @@ export async function verifyTurnstile(token: string | undefined, ip?: string): P
       signal: AbortSignal.timeout(5000),
     });
     if (!res.ok) return "unavailable";
-    const data = (await res.json()) as { success?: boolean };
-    return data.success ? "ok" : "invalid";
+    const data = (await res.json()) as { success?: boolean; "error-codes"?: string[]; hostname?: string };
+    if (!data.success) {
+      const codes = data["error-codes"] ?? [];
+      console.error("[turnstile] verification failed:", codes.join(", "), "hostname:", data.hostname);
+      // Config errors (wrong secret / malformed) are our fault, not the visitor's.
+      if (codes.includes("invalid-input-secret") || codes.includes("missing-input-secret")) return "unavailable";
+      return "invalid";
+    }
+    return "ok";
   } catch {
     return "unavailable";
   }
