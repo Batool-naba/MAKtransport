@@ -13,7 +13,7 @@ export function ServiceCard({
       <h3 className="text-xl font-bold text-ink">{title}</h3>
       <p className="mt-2 flex-1 text-pretty leading-relaxed text-body">{summary}</p>
       <Link href={href} className="mt-5 inline-flex min-h-11 items-center gap-2 font-semibold text-green-500 underline-offset-4 hover:underline">
-        {cta}
+        {cta}<span className="sr-only">: {title}</span>
       </Link>
     </GlassCard>
   );

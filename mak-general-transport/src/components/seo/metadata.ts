@@ -18,6 +18,6 @@ export function buildMetadata({
       siteName: "M.A.K General Transport",
       locale: locale === "ar" ? "ar_AE" : "en_AE",
     },
-    twitter: { card: "summary", title, description },
+    twitter: { card: "summary_large_image", title, description },
   };
 }
