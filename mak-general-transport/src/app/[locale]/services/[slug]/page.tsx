@@ -6,7 +6,7 @@ import { Accordion, Button, Container, GlassCard, Reveal, SectionHeading } from 
 import { PageBanner } from "@/components/pages/PageBanner";
 import { PendingBadge } from "@/components/pages/PendingBadge";
 import { ServiceCard } from "@/components/pages/ServiceCard";
-import { JsonLd, breadcrumbSchema, buildMetadata, localizedUrl, serviceSchema } from "@/components/seo";
+import { JsonLd, breadcrumbSchema, buildMetadata, faqSchema, localizedUrl, serviceSchema } from "@/components/seo";
 import { getService, getService as find, visibleServices } from "@/data/services";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
@@ -47,6 +47,7 @@ export default async function ServiceDetailPage({ params }: Props) {
     <>
       <JsonLd data={[
         serviceSchema(locale, { name: title, description: t(`items.${sv.id}.summary`), slug: sv.slug }),
+        ...(faq.length ? [faqSchema(faq)] : []),
         breadcrumbSchema([
           { name: s("home"), url: localizedUrl(locale) },
           { name: t("eyebrow"), url: localizedUrl(locale, "/services") },
@@ -85,7 +86,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                 <ul className="mt-4 space-y-2">
                   {sv.vehicles.map((v) => (
                     <li key={v} className="flex items-center gap-3 font-semibold text-ink">
-                      <span aria-hidden className="block h-8 w-1 rounded-full bg-green-500" />
+                      <span aria-hidden className="block h-8 w-1 rounded-full bg-hiviz-500" />
                       {t(`detail.vehicleNames.${v}`)}
                     </li>
                   ))}

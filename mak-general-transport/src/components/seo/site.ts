@@ -1,8 +1,11 @@
 import { routing } from "@/i18n/routing";
 
-/** Public origin (no trailing slash). */
+const PRODUCTION_URL = "https://www.makgeneraltransport.com";
+
+/** Public origin (no trailing slash). Production falls back to the real domain, never localhost. */
 export function siteUrl(): string {
-  return (process.env.SITE_URL || "http://localhost:3000").replace(/\/+$/, "");
+  const fallback = process.env.NODE_ENV === "production" ? PRODUCTION_URL : "http://localhost:3000";
+  return (process.env.SITE_URL || fallback).replace(/\/+$/, "");
 }
 
 /** Staging/preview/dev stay out of search results. Set SITE_NOINDEX=true on staging. */
