@@ -1,12 +1,17 @@
 import { getTranslations } from "next-intl/server";
 import { Container, SectionHeading, Reveal } from "@/components/ui";
 import { FleetShowcase } from "./FleetShowcase";
+import { ParallaxLayer, ParallaxBackdrop, MouseParallax } from "@/components/motion";
+import { media } from "@/data/media";
 
 export async function Fleet() {
   const t = await getTranslations("home.fleet");
   return (
     <section id="fleet" aria-labelledby="fleet-title" className="mode-dark section-pad relative overflow-hidden">
-      <div aria-hidden className="absolute -start-20 top-10 size-[420px] rounded-full blob-green opacity-40" />
+      <ParallaxBackdrop src={media.fleetBackdrop} speed={26} />
+      <MouseParallax strength={28} className="pointer-events-none absolute inset-0">
+        <ParallaxLayer speed={34} aria-hidden className="absolute -start-20 top-10 size-[420px] rounded-full blob-green opacity-40" />
+      </MouseParallax>
       <Container className="relative">
         <Reveal>
           <SectionHeading id="fleet-title" tone="dark" eyebrow={t("eyebrow")} title={t("title")} lead={t("lead")} />

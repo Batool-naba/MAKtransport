@@ -10,18 +10,27 @@
   --mak-red-500: #c71924;
   --mak-red-700: #a5121b;
   --mak-white: #ffffff;
-  --mak-snow: #f6f8f6;
-  --mak-tint: #e9f6ef;
-  --mak-body: #34443c;
-  --mak-muted: #52645b;
-  --mak-border: #dce5df;
-  --dark-surface: #15251f;
+  /* Desert Road theme (2026-12): warm sand surfaces, asphalt darks, hi-viz amber actions. Logo green/red stay as brand marks. */
+  --mak-snow: #faf6ef;
+  --mak-tint: #f3ece0;
+  --mak-body: #3a3935;
+  --mak-muted: #5f5a50;
+  --mak-border: #e4d9c6;
+  --dark-surface: #1c2127;
+  --mak-asphalt-950: #0e1114;
+  --mak-asphalt-900: #14181d;
+  --mak-asphalt-800: #1c2127;
+  --mak-hiviz-300: #ffd470;
+  --mak-hiviz-400: #ffb81f;
+  --mak-hiviz-500: #f5a300;
+  --mak-hiviz-700: #a86a00;
+  --mak-focus: #c27a00;
   --mak-ink: #101820;
   --mak-mist: #9db0a6;
 
   --grad-brand: linear-gradient(135deg, #087c41 0%, #27ba73 100%);
-  --grad-cta: linear-gradient(135deg, #a5121b 0%, #c71924 100%);
-  --grad-night: radial-gradient(120% 120% at 20% 0%, #0f3a28 0%, #101820 60%, #0a1015 100%);
+  --grad-cta: linear-gradient(135deg, #f5a300 0%, #ffb81f 100%);
+  --grad-night: radial-gradient(120% 120% at 20% 0%, #262c33 0%, #14181d 55%, #0e1114 100%);
   /* z-index map */
   --z-content: 10;
   --z-floating: 40;
@@ -34,7 +43,7 @@
   --dur-base: 250ms;
   --dur-slow: 400ms;
 
-  --grad-sunset: linear-gradient(180deg, #101820 0%, #2a1a1a 60%, #7a1a22 130%);
+  --grad-sunset: linear-gradient(180deg, #14181d 0%, #2b2118 60%, #8a5a12 135%);
 }
 
 @theme inline {
@@ -53,11 +62,18 @@
   --color-muted: var(--mak-muted);
   --color-line: var(--mak-border);
   --color-tint: var(--mak-tint);
+  --color-hiviz-300: var(--mak-hiviz-300);
+  --color-hiviz-400: var(--mak-hiviz-400);
+  --color-hiviz-500: var(--mak-hiviz-500);
+  --color-hiviz-700: var(--mak-hiviz-700);
+  --color-asphalt-800: var(--mak-asphalt-800);
+  --color-asphalt-900: var(--mak-asphalt-900);
+  --color-asphalt-950: var(--mak-asphalt-950);
   --color-warn-bg: #fff8e6;
   --color-warn-line: #e0b44c;
   --color-warn-ink: #4d3b0c;
 
-  --shadow-card: 0 10px 40px rgba(11,138,75,.10), 0 2px 6px rgba(10,20,16,.06);
+  --shadow-card: 0 10px 40px rgba(60,40,10,.10), 0 2px 6px rgba(20,16,10,.06);
   --shadow-raised: 0 20px 60px rgba(16,24,32,.25);
   --shadow-overlay: 0 24px 80px rgba(0,0,0,.45);
 
@@ -94,17 +110,17 @@ html[dir="rtl"] h4 {
   letter-spacing: 0;
 }
 
-::selection { background: var(--mak-green-400); color: #04140d; }
+::selection { background: var(--mak-hiviz-400); color: #14181d; }
 
 :focus-visible {
-  outline: 2px solid var(--mak-green-400);
+  outline: 2px solid var(--mak-focus);
   outline-offset: 3px;
   border-radius: 8px;
 }
 
 /* ───────── Section modes ───────── */
 .mode-dark  { background: var(--grad-night); color: #fff; }
-.mode-light { background: radial-gradient(ellipse at 15% 0%, #e9f6ef 0%, transparent 55%), var(--mak-snow); color: var(--mak-ink); }
+.mode-light { background: radial-gradient(ellipse at 15% 0%, #f6e7c8 0%, transparent 55%), var(--mak-snow); color: var(--mak-ink); }
 .mode-sunset{ background: var(--grad-sunset); color: #fff; }
 
 /* ───────── Glass surfaces ───────── */
@@ -123,7 +139,7 @@ html[dir="rtl"] h4 {
   -webkit-backdrop-filter: blur(20px) saturate(140%);
   border: 1px solid rgba(255,255,255,.9);
   border-radius: 24px;
-  box-shadow: 0 10px 40px rgba(11,138,75,.10), 0 2px 6px rgba(10,20,16,.06), inset 0 1px 0 #fff;
+  box-shadow: 0 10px 40px rgba(60,40,10,.10), 0 2px 6px rgba(20,16,10,.06), inset 0 1px 0 #fff;
   color: var(--mak-ink);
 }
 .glass-green {
@@ -136,7 +152,7 @@ html[dir="rtl"] h4 {
   color: #fff;
 }
 @supports not (backdrop-filter: blur(1px)) {
-  .glass-dark  { background: rgba(10,30,20,.92); }
+  .glass-dark  { background: rgba(20,24,29,.92); }
   .glass-light { background: rgba(255,255,255,.96); }
   .glass-green { background: rgba(11,60,36,.92); }
 }
@@ -156,25 +172,21 @@ html[dir="rtl"] h4 {
 }
 .glass-shine:hover::after { transform: translateX(120%); }
 
-/* ───────── Buttons ───────── */
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
-  border-radius: 999px; padding: 1rem 2rem; font-weight: 600;
-  transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
-  cursor: pointer; will-change: transform;
+/* ───────── Buttons ─────────
+   One shared Button component (src/components/ui/Button.tsx) owns every button. Shape = "road plate":
+   squared corners, a raised ledge under the hi-viz action, and a hazard-stripe sweep on hover. */
+.btn-hazard { position: relative; overflow: hidden; isolation: isolate; }
+.btn-hazard::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0;
+  background: repeating-linear-gradient(135deg, rgba(14,17,20,.16) 0 10px, transparent 10px 20px);
+  transform: translateX(-30%); transition: transform .5s ease, opacity .25s ease;
 }
-.btn-cta {
-  background: var(--grad-cta); color: #fff;
-  box-shadow: 0 10px 30px rgba(215,38,61,.45), inset 0 1px 0 rgba(255,255,255,.35);
-}
-.btn-cta:hover { box-shadow: 0 14px 44px rgba(240,71,92,.6); }
-.btn-glass {
-  background: rgba(255,255,255,.1); color: #fff;
-  border: 1px solid rgba(255,255,255,.25);
-  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-}
-.btn-glass:hover { background: rgba(255,255,255,.18); }
-.btn-green { background: var(--grad-brand); color: #fff; box-shadow: 0 10px 30px rgba(11,138,75,.35); }
+.btn-hazard:hover::after { opacity: 1; transform: translateX(0); }
+html[dir="rtl"] .btn-hazard::after { transform: translateX(30%); }
+html[dir="rtl"] .btn-hazard:hover::after { transform: translateX(0); }
+/* the dark "primary" plate would vanish on dark sections, so it flips to light there */
+.mode-dark [data-variant="primary"], .glass-dark [data-variant="primary"] { background: #fff; color: var(--mak-ink); border-color: var(--mak-hiviz-500); }
+.mode-dark [data-variant="primary"]:hover { background: var(--mak-hiviz-300); }
 
 /* ───────── Utilities ───────── */
 .text-gradient {
@@ -182,13 +194,13 @@ html[dir="rtl"] h4 {
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .text-gradient-words > span > span > span {
-  background: linear-gradient(120deg, #27ba73 0%, #40d99a 60%, #b5f5d8 100%);
+  background: linear-gradient(120deg, #f5a300 0%, #ffbf3d 55%, #ffe3a1 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .container-mak { width: min(1280px, 100% - 2.5rem); margin-inline: auto; }
 .section-pad { padding-block: clamp(4rem, 9vw, 8rem); }
-.blob-green { background: radial-gradient(circle, rgba(23,178,106,.45), transparent 70%); }
-.blob-red   { background: radial-gradient(circle, rgba(240,71,92,.40), transparent 70%); }
+.blob-green { background: radial-gradient(circle, rgba(245,163,0,.40), transparent 70%); } /* name kept for existing markup; now hi-viz amber */
+.blob-red   { background: radial-gradient(circle, rgba(255,214,140,.30), transparent 70%); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }

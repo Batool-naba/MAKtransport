@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { contactSchema, fieldErrors, type ApiResult } from "@/lib/validation";
+import { Button } from "@/components/ui/Button";
 import { Field, Honeypot, Turnstile, inputCls, turnstileSiteKey } from "./fields";
 
 const EMPTY = { name: "", contact: "", subject: "", message: "", privacy: false };
@@ -79,9 +80,9 @@ export default function ContactForm({ phones }: { phones: string[] }) {
                 <p className="mt-1">{formError} {t("failure.body")}</p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {phones.map((p) => (
-                    <a key={p} href={`tel:${p.replace(/\s/g, "")}`} className="btn btn-green min-h-11 !px-5 !py-2.5 text-sm" dir="ltr">
+                    <Button key={p} href={`tel:${p.replace(/\s/g, "")}`} variant="primary" size="sm" dir="ltr">
                       {t("failure.call", { phone: p })}
-                    </a>
+                    </Button>
                   ))}
                 </div>
               </>
@@ -114,9 +115,9 @@ export default function ContactForm({ phones }: { phones: string[] }) {
         </div>
         <div><span className="sr-only">{t("form.security")}</span><Turnstile onToken={setToken} resetKey={resetKey} locale={locale} /></div>
       </div>
-      <button type="submit" disabled={sending} aria-busy={sending} className="btn btn-cta mt-6 min-h-11 !px-8 !py-2.5 disabled:opacity-60">
+      <Button type="submit" variant="cta" loading={sending} className="mt-6">
         {sending ? t("form.sending") : status === "failed" ? t("form.retry") : t("form.send")}
-      </button>
+      </Button>
     </form>
   );
 }

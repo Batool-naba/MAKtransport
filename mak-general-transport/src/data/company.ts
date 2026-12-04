@@ -8,7 +8,7 @@ export const company = {
   description: "Light & heavy truck transport",
   phones: ["+971 56 887 7470", "+971 50 616 7380"],
   emails: ["alamwazir5656@gmail.com", "makgeneraltransport1@gmail.com"],
-  whatsapp: "", // TODO: verified WhatsApp-enabled number (digits only, e.g. 971568877470)
+  whatsapp: "971568877470", // owner instruction 2026-12-04: use the first letterhead number for WhatsApp (digits only). Confirm it is WhatsApp-enabled.
   address: "Abu Dhabi, U.A.E", // TODO: exact office address
   hours: "", // TODO: working hours
   social: {} as Record<string, string>, // no fake social links

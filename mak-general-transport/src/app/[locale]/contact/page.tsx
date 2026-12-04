@@ -3,9 +3,10 @@ import { buildMetadata } from "@/components/seo";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { routing, Link } from "@/i18n/routing";
+import { routing } from "@/i18n/routing";
 import { company } from "@/data/company";
 import ContactForm from "@/components/forms/ContactForm";
+import { Button } from "@/components/ui/Button";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -60,7 +61,7 @@ export default async function ContactPage({ params }: Props) {
                 <span className="block text-sm text-[var(--mak-muted)]">{t("cards.locationNote")}</span>
               </span>
             </div>
-            <Link href="/quote" className="btn btn-green min-h-11 justify-self-start !px-8 !py-2.5">{t("quoteCta")}</Link>
+            <Button href="/quote" variant="cta" className="justify-self-start">{t("quoteCta")}</Button>
           </div>
           <ContactForm phones={phones} />
         </div>

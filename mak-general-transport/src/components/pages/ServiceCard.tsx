@@ -8,7 +8,7 @@ export function ServiceCard({
 }: { href: string; icon?: ServiceIcon; title: string; summary: string; cta: string; badges?: ReactNode }) {
   return (
     <GlassCard variant="light" shine className="group flex h-full flex-col">
-      <span aria-hidden className="mb-5 block h-1 w-12 rounded-full bg-green-500" />
+      <span aria-hidden className="mb-5 block h-1 w-12 rounded-full bg-hiviz-500" />
       {badges && <div className="mb-3 flex flex-wrap gap-2">{badges}</div>}
       <h3 className="text-xl font-bold text-ink">{title}</h3>
       <p className="mt-2 flex-1 text-pretty leading-relaxed text-body">{summary}</p>

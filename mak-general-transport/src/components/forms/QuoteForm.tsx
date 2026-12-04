@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { quoteSchema, fieldErrors, SERVICE_META, isServiceId, uaeToday, type ApiResult } from "@/lib/validation";
 import { whatsappLink } from "@/lib/whatsapp";
+import { Button } from "@/components/ui/Button";
 import { Field, Honeypot, Turnstile, inputCls, turnstileSiteKey } from "./fields";
 
 type V = {
@@ -116,9 +117,9 @@ export default function QuoteForm({
         <p className="mt-3 text-[var(--mak-body)]">{t("success.body")}</p>
         <p className="mt-4 text-sm"><span className="font-semibold">{t("success.ref")}:</span> <span dir="ltr">{done.ref}</span></p>
         {done.dev ? <p className="mt-2 text-sm text-[var(--mak-muted)]">{t("success.dev")}</p> : null}
-        <button type="button" className="btn btn-green mt-6 min-h-11" onClick={() => { setDone(null); setV({ ...EMPTY }); setStep(0); setStatus("idle"); }}>
+        <Button variant="primary" className="mt-6" onClick={() => { setDone(null); setV({ ...EMPTY }); setStep(0); setStatus("idle"); }}>
           {t("actions.newQuote")}
-        </button>
+        </Button>
       </div>
     );
   }
@@ -133,7 +134,7 @@ export default function QuoteForm({
       <ol className="mb-6 flex gap-2" aria-label={t("progress")}>
         {(["transport", "contact", "review"] as const).map((k, i) => (
           <li key={k} aria-current={i === step ? "step" : undefined} className="flex-1">
-            <div className={`h-1.5 rounded-full ${i <= step ? "bg-[var(--mak-green-500)]" : "bg-[var(--mak-border)]"}`} />
+            <div className={`h-1.5 rounded-full ${i <= step ? "bg-hiviz-500" : "bg-[var(--mak-border)]"}`} />
             <span className={`mt-1.5 block text-xs sm:text-sm ${i === step ? "font-bold text-[var(--mak-ink)]" : "text-[var(--mak-muted)]"}`}>
               {t(`steps.${k}`)}
             </span>
@@ -155,9 +156,9 @@ export default function QuoteForm({
                 <p className="mt-1">{formError} {t("failure.body")}</p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {phones.map((p) => (
-                    <a key={p} href={`tel:${p.replace(/\s/g, "")}`} className="btn btn-green min-h-11 !px-5 !py-2.5 text-sm" dir="ltr">
+                    <Button key={p} href={`tel:${p.replace(/\s/g, "")}`} variant="primary" size="sm" dir="ltr">
                       {t("failure.call", { phone: p })}
-                    </a>
+                    </Button>
                   ))}
                 </div>
               </>
@@ -264,21 +265,21 @@ export default function QuoteForm({
 
       <div className="mt-6 flex flex-wrap items-center gap-3">
         {step > 0 && (
-          <button type="button" onClick={back} disabled={sending} className="btn min-h-11 border border-[var(--mak-border)] bg-white !px-6 !py-2.5 text-[var(--mak-ink)]">
+          <Button variant="glass-light" onClick={back} disabled={sending}>
             {t("actions.back")}
-          </button>
+          </Button>
         )}
         {step < 2 ? (
-          <button type="submit" className="btn btn-green min-h-11 !px-8 !py-2.5">{t("actions.next")}</button>
+          <Button type="submit" variant="primary">{t("actions.next")}</Button>
         ) : (
-          <button type="submit" disabled={sending} aria-busy={sending} className="btn btn-cta min-h-11 !px-8 !py-2.5 disabled:opacity-60">
+          <Button type="submit" variant="cta" loading={sending}>
             {sending ? t("actions.sending") : status === "failed" ? t("actions.retry") : t("actions.submit")}
-          </button>
+          </Button>
         )}
         {step === 2 && whatsapp ? (
-          <a href={whatsappLink(whatsapp, waLines)} target="_blank" rel="noopener noreferrer" className="btn min-h-11 border border-[var(--mak-green-500)] !px-6 !py-2.5 text-[var(--mak-green-700)]">
+          <Button href={whatsappLink(whatsapp, waLines)} target="_blank" variant="outline" className="text-green-700">
             {t("actions.whatsapp")}
-          </a>
+          </Button>
         ) : null}
       </div>
       {step === 2 && whatsapp ? <p className="mt-2 text-xs text-[var(--mak-muted)]">{t("whatsappNote")}</p> : null}

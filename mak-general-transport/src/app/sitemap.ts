@@ -16,9 +16,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   if (hasPublishedProjects()) paths.push("/projects");
   if (hasPublishedGallery()) paths.push("/gallery");
 
+  const lastModified = new Date(); // build/revalidation time
   return paths.flatMap((p) =>
     routing.locales.map((locale) => ({
       url: localizedUrl(locale, p),
+      lastModified,
       alternates: { languages: languageAlternates(p) },
     })),
   );

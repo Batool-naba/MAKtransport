@@ -5,7 +5,7 @@ import { Container, GlassCard, Reveal, SectionHeading } from "@/components/ui";
 import { PageBanner } from "@/components/pages/PageBanner";
 import { CtaBand } from "@/components/pages/CtaBand";
 import { PendingBadge } from "@/components/pages/PendingBadge";
-import { JsonLd, breadcrumbSchema, buildMetadata, localizedUrl, organizationSchema } from "@/components/seo";
+import { JsonLd, breadcrumbSchema, buildMetadata, localizedUrl } from "@/components/seo";
 import { company } from "@/data/company";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -26,7 +26,6 @@ export default async function AboutPage({ params }: Props) {
   return (
     <>
       <JsonLd data={[
-        organizationSchema(locale),
         breadcrumbSchema([
           { name: s("home"), url: localizedUrl(locale) },
           { name: t("eyebrow"), url: localizedUrl(locale, "/about") },
