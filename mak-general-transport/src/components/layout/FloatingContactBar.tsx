@@ -45,7 +45,7 @@ export function FloatingContactBar() {
             {t("whatsapp")}
           </a>
         )}
-        <Link href="/quote" className={cn(item, "bg-red-500 text-white")}>
+        <Link href="/quote" className={cn(item, "bg-hiviz-500 text-ink")}>
           {t("requestQuote")}
         </Link>
       </div>

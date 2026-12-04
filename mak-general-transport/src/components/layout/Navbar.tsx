@@ -105,7 +105,7 @@ export function Navbar() {
 
   const underline = (active: boolean) => (
     <span aria-hidden className={cn("absolute inset-x-3.5 bottom-1.5 h-0.5 origin-center rounded-full transition-transform duration-300",
-      light ? "bg-green-500" : "bg-green-400", active ? "scale-x-100" : "scale-x-0")} />
+      light ? "bg-hiviz-500" : "bg-hiviz-400", active ? "scale-x-100" : "scale-x-0")} />
   );
 
   return (
@@ -153,10 +153,10 @@ export function Navbar() {
                       hidden={!svc}
                       className="absolute start-0 top-full z-10 w-72 pt-2"
                     >
-                      <ul className="glass-light !rounded-2xl p-2">
+                      <ul className="flex flex-col gap-1.5">
                         {[{ key: "allServices" as const, href: "/services" }, ...SERVICE_LINKS].map((s) => (
                           <li key={s.key}>
-                            <Link href={s.href} className="flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold text-ink hover:bg-tint hover:text-green-500">
+                            <Link href={s.href} className="flex min-h-11 items-center rounded-xl bg-white px-4 text-sm font-semibold text-ink shadow-[0_4px_16px_rgba(16,24,32,.18)] transition-colors hover:bg-hiviz-500 hover:text-ink focus-visible:bg-hiviz-500">
                               {t(s.key)}
                             </Link>
                           </li>

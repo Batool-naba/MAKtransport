@@ -4,6 +4,7 @@ import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
 import { SmoothScroll } from "./SmoothScroll";
 import { FloatingContactBar } from "./FloatingContactBar";
+import { SideContact } from "./SideContact";
 
 /**
  * Site chrome. Pages render inside <main id="main">. For a dark hero (transparent navbar with white links)
@@ -17,6 +18,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <main id="main" tabIndex={-1} className="min-h-dvh outline-none">{children}</main>
       <Footer />
       <FloatingContactBar />
+      <SideContact />
     </SmoothScroll>
   );
 }

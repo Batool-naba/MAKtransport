@@ -1,3 +1,24 @@
+# DESIGN_SYSTEM: Desert Road theme (current, 2026-12-04)
+
+Owner requested a new theme suited to UAE/Dubai trucking. Logo (green wordmark, red bar) is unchanged. Everything below lives in `src/app/globals.css` and `src/components/ui/Button.tsx`; to revert, restore the old token values.
+
+| Role | Token | Value |
+|---|---|---|
+| Action / highlight | `hiviz-300/400/500/700` | #ffd470 / #ffb81f / #f5a300 / #a86a00 (road-sign hi-viz amber) |
+| Dark surfaces | `asphalt-800/900/950` | #1c2127 / #14181d / #0e1114 |
+| Light surfaces | `snow`, `tint`, `line` | #faf6ef, #f3ece0, #e4d9c6 (desert sand) |
+| Text | `ink`, `body`, `muted` | #101820, #3a3935, #5f5a50 |
+| Focus ring | `--mak-focus` | #c27a00 |
+| Brand marks | `green-*`, `red-*` | kept for logo, links, errors only |
+
+Buttons ("road plate"), one shared `Button` for every button on the site (forms and contact page now use it instead of the old `.btn-*` CSS):
+- `cta`: hi-viz amber, dark text (about 9:1 contrast), raised ledge, hazard-stripe sweep on hover. Use for the main action (quote).
+- `primary`: asphalt plate with amber bottom bar; flips to white on dark sections automatically.
+- `glass` (dark sections), `glass-light` (light sections), `outline`, `text` (amber underline).
+- Squared corners (0.875rem) instead of pills; no icons; stripes mirror in RTL.
+
+Old text above this heading describes the previous green/red theme and is superseded where it conflicts.
+
 # DESIGN_SYSTEM — current state and proposal
 
 Source of truth today: `src/app/globals.css`. Brand colours are approximations of the letterhead and must be validated against the official logo file once supplied (not yet available).

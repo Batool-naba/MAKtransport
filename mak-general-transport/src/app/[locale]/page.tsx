@@ -6,6 +6,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { Hero, TrustStrip, About, Services, Fleet, Industries, Coverage, Safety, QuoteCTA } from "@/components/sections";
 import { coveragePublished } from "@/components/sections/data";
+import { SlidePanel } from "@/components/motion";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -21,15 +22,20 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   setRequestLocale(locale);
   return (
     <>
-      <Hero />
-      <TrustStrip />
-      <About />
-      <Services />
-      <Fleet />
-      <Industries />
-      {coveragePublished && <Coverage />}
-      <Safety />
-      <QuoteCTA />
+      {/* Slide-over stack: each panel pins and the next one slides up over it (see SlidePanel). */}
+      <div>
+        <SlidePanel index={0} className="bg-ink">
+          <Hero />
+          <TrustStrip />
+        </SlidePanel>
+        <SlidePanel index={1}><About /></SlidePanel>
+        <SlidePanel index={2}><Services /></SlidePanel>
+        <SlidePanel index={3}><Fleet /></SlidePanel>
+        <SlidePanel index={4}><Industries /></SlidePanel>
+        {coveragePublished && <SlidePanel index={5}><Coverage /></SlidePanel>}
+        <SlidePanel index={6}><Safety /></SlidePanel>
+        <SlidePanel index={7}><QuoteCTA /></SlidePanel>
+      </div>
     </>
   );
 }
