@@ -2,12 +2,12 @@ import type { ReactNode } from "react";
 import { Link } from "@/i18n/routing";
 import { GlassCard } from "@/components/ui";
 import type { ServiceIcon } from "@/data/services";
-import type { Vehicle } from "@/data/vehicles";
+import type { Photo } from "@/data/vehicles";
 import { VehiclePhoto } from "./VehiclePhoto";
 
 export function ServiceCard({
   href, title, summary, cta, badges, photo,
-}: { href: string; icon?: ServiceIcon; title: string; summary: string; cta: string; badges?: ReactNode; photo?: Vehicle }) {
+}: { href: string; icon?: ServiceIcon; title: string; summary: string; cta: string; badges?: ReactNode; photo?: Photo }) {
   return (
     <GlassCard variant="light" shine padded={false} className="group flex h-full flex-col overflow-hidden">
       {photo && <VehiclePhoto v={photo} alt={title} sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="aspect-[16/10] border-b border-line" />}

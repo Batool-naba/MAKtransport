@@ -48,7 +48,7 @@ export default async function ServicesPage({ params }: Props) {
                   <li key={sv.id} className="min-w-0">
                     <ServiceCard
                       href={`/services/${sv.slug}`} icon={sv.icon}
-                      photo={sv.vehicles[0] ? getVehicle(sv.vehicles[0]) : undefined}
+                      photo={sv.photos?.[0] ?? (sv.vehicles[0] ? getVehicle(sv.vehicles[0]) : undefined)}
                       title={t(`items.${sv.id}.title`)} summary={t(`items.${sv.id}.summary`)} cta={t("learnMore")}
                       badges={<PendingBadge label={s("pending")} show={!sv.published} />}
                     />

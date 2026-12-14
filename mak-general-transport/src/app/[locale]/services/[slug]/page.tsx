@@ -51,7 +51,7 @@ export default async function ServiceDetailPage({ params }: Props) {
   const limits = t.raw("detail.limits") as string[];
   const related = sv.related.map((id) => getService(id)).filter((x): x is NonNullable<typeof x> => !!x);
   const quote = `/quote?service=${sv.quote}`;
-  const hero = sv.vehicles[0] ? getVehicle(sv.vehicles[0]) : null;
+  const hero = sv.photos?.[0] ?? (sv.vehicles[0] ? getVehicle(sv.vehicles[0]) : null);
 
   return (
     <>
@@ -114,6 +114,21 @@ export default async function ServiceDetailPage({ params }: Props) {
                       <p className="mt-2 leading-relaxed text-body">{o.text}</p>
                     </GlassCard>
                   </Reveal>
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </section>
+      )}
+
+      {sv.photos && sv.photos.length > 0 && (
+        <section className="bg-white section-pad">
+          <Container>
+            <SectionHeading title={t("detail.photosTitle")} />
+            <ul className="mt-8 grid gap-5 sm:grid-cols-3">
+              {sv.photos.map((p, i) => (
+                <li key={p.src} className="min-w-0 overflow-hidden rounded-3xl border border-line shadow-raised">
+                  <VehiclePhoto v={p} alt={`${t("detail.photosAlt")} ${i + 1}`} sizes="(min-width:640px) 33vw, 100vw" className="aspect-[3/2]" />
                 </li>
               ))}
             </ul>
@@ -191,7 +206,7 @@ export default async function ServiceDetailPage({ params }: Props) {
               {related.map((r) => (
                 <li key={r.id}>
                   <ServiceCard
-                    href={`/services/${r.slug}`} icon={r.icon} photo={r.vehicles[0] ? getVehicle(r.vehicles[0]) : undefined}
+                    href={`/services/${r.slug}`} icon={r.icon} photo={r.photos?.[0] ?? (r.vehicles[0] ? getVehicle(r.vehicles[0]) : undefined)}
                     title={t(`items.${r.id}.title`)} summary={t(`items.${r.id}.summary`)} cta={t("learnMore")}
                     badges={<PendingBadge label={s("pending")} show={!r.published} />}
                   />

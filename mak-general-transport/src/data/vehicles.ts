@@ -23,4 +23,7 @@ export const vehicles: readonly Vehicle[] = [
   { id: "container", group: "trucks", src: "/images/vehicles/container.webp", fit: "cover", quote: "container" },
 ];
 
+/** Minimal photo shape accepted by VehiclePhoto. */
+export type Photo = { src: string; fit: "contain" | "cover" };
+
 export const getVehicle = (id: VehicleId) => vehicles.find((v) => v.id === id)!;

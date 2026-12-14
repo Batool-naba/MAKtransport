@@ -9,3 +9,6 @@ Paths from Simple Icons v16 (CC0 1.0, https://github.com/simple-icons/simple-ico
 
 ## Vehicle photos (hero and pick & drop section)
 Paths: public/images/vehicles/*.webp (Toyota Fortuner, Land Cruiser Prado, Hilux). Supplied by the owner on 2026-12-14 as images of the vehicle models the company operates. They appear to be manufacturer/promotional images; the owner confirmed the use. TODO: replace with the company's own photographs of its vehicles when available. Captions name the model only, with no specs.
+
+## Construction photos
+Paths: public/images/construction/dump-1..3.webp (dump truck and excavator). Supplied by the owner on 2026-12-14. Size and naming suggest stock-site previews, so the licence is unconfirmed. TODO: confirm a licence or replace with the company's own photographs. Alt text is generic and does not claim these are company vehicles.

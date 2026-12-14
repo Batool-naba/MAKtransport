@@ -617,7 +617,9 @@
           "a": "No. Prices are given only in a quote, after we review your requirements."
         }
       ],
-      "relatedTitle": "Related services"
+      "relatedTitle": "Related services",
+      "photosTitle": "Typical construction transport",
+      "photosAlt": "Excavator loading a dump truck at a construction site"
     },
     "groups": {
       "vehicles": {
