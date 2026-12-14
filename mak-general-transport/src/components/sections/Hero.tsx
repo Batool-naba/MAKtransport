@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Container, Button, TextReveal, Reveal } from "@/components/ui";
-import { HeroCanvasLoader } from "./CanvasLoaders";
+import Image from "next/image";
 import { ParallaxLayer, MouseParallax } from "@/components/motion";
 
 export async function Hero() {
@@ -15,9 +15,9 @@ export async function Hero() {
         <ParallaxLayer speed={28} fromTop aria-hidden className="absolute bottom-0 end-[-8%] size-[360px] rounded-full blob-red opacity-30" />
       </MouseParallax>
       <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(rgba(255,255,255,.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.04)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(70%_60%_at_50%_40%,#000,transparent)]" />
-      {/* Full-bleed 3D truck as hero background (decorative) */}
-      <ParallaxLayer speed={6} fromTop role="img" aria-label={t("visualLabel")} className="absolute inset-x-0 bottom-0 z-0 h-[52%] lg:inset-0 lg:h-full">
-        <HeroCanvasLoader className="absolute inset-0" />
+      {/* Full-bleed vehicle photo as hero background. Replace /images/vehicles/fortuner-sunset.webp to change it. */}
+      <ParallaxLayer speed={6} fromTop className="absolute inset-x-0 bottom-0 z-0 h-[52%] lg:inset-0 lg:h-full">
+        <Image src="/images/vehicles/fortuner-sunset.webp" alt={t("visualLabel")} fill priority sizes="100vw" className="object-cover object-[75%_center]" />
       </ParallaxLayer>
       {/* Opaque-ish scrims keep the headline readable over the 3D scene */}
       <div aria-hidden className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-ink via-ink/70 to-transparent lg:hidden" />

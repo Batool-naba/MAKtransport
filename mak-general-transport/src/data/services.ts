@@ -22,11 +22,11 @@ export type Service = Gated & {
 export const services: readonly Service[] = [
   { id: "light-truck-transport", slug: "light-truck-transport", published: true, confirmed: true, icon: "truck", vehicles: ["light-trucks"], related: ["heavy-truck-transport", "corporate-cargo"] },
   { id: "heavy-truck-transport", slug: "heavy-truck-transport", published: true, confirmed: true, icon: "heavy", vehicles: ["heavy-trucks"], related: ["light-truck-transport", "flatbed-transport"] },
-  { id: "flatbed-transport", slug: "flatbed-transport", published: false, confirmed: false, icon: "flatbed", vehicles: ["flatbed"], related: ["heavy-truck-transport", "low-bed-heavy-equipment"] },
+  { id: "flatbed-transport", slug: "flatbed-transport", published: true, confirmed: true, icon: "flatbed", vehicles: ["flatbed"], related: ["heavy-truck-transport", "low-bed-heavy-equipment"] },
   { id: "low-bed-heavy-equipment", slug: "low-bed-heavy-equipment", published: false, confirmed: false, icon: "lowbed", vehicles: ["heavy-trucks"], related: ["flatbed-transport", "construction-logistics"] },
-  { id: "container-transport", slug: "container-transport", published: false, confirmed: false, icon: "container", vehicles: ["container"], related: ["heavy-truck-transport", "corporate-cargo"] },
-  { id: "construction-logistics", slug: "construction-logistics", published: false, confirmed: false, icon: "construction", vehicles: ["heavy-trucks"], related: ["low-bed-heavy-equipment", "heavy-truck-transport"] },
-  { id: "fleet-rental", slug: "fleet-rental", published: false, confirmed: false, icon: "rental", vehicles: ["light-trucks", "heavy-trucks"], related: ["light-truck-transport", "heavy-truck-transport"] },
+  { id: "container-transport", slug: "container-transport", published: true, confirmed: true, icon: "container", vehicles: ["container"], related: ["heavy-truck-transport", "corporate-cargo"] },
+  { id: "construction-logistics", slug: "construction-logistics", published: true, confirmed: true, icon: "construction", vehicles: ["heavy-trucks"], related: ["low-bed-heavy-equipment", "heavy-truck-transport"] },
+  { id: "fleet-rental", slug: "fleet-rental", published: true, confirmed: true, icon: "rental", vehicles: [], related: ["light-truck-transport", "heavy-truck-transport"] },
   { id: "corporate-cargo", slug: "corporate-cargo", published: false, confirmed: false, icon: "corporate", vehicles: ["light-trucks"], related: ["light-truck-transport", "container-transport"] },
 ];
 
