@@ -7,6 +7,7 @@ import { CtaBand } from "@/components/pages/CtaBand";
 import { PendingBadge } from "@/components/pages/PendingBadge";
 import { JsonLd, breadcrumbSchema, buildMetadata, localizedUrl } from "@/components/seo";
 import { company } from "@/data/company";
+import { phoneWhatsAppHref } from "@/lib/whatsapp";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -50,7 +51,7 @@ export default async function AboutPage({ params }: Props) {
                 <dl className="mt-4 divide-y divide-line">
                   <Row label={t("detailName")} value={`${company.name} ${company.legalDesignation}`} ltr />
                   <Row label={t("detailLocation")} value={company.city} ltr />
-                  {company.phones.map((p) => <Row key={p} label={t("detailPhone")} value={p} ltr href={`tel:${p.replace(/\s/g, "")}`} />)}
+                  {company.phones.map((p) => <Row key={p} label={t("detailPhone")} value={p} ltr href={phoneWhatsAppHref(p)} external />)}
                   {company.emails.map((e) => <Row key={e} label={t("detailEmail")} value={e} ltr href={`mailto:${e}`} />)}
                 </dl>
               </GlassCard>
@@ -106,12 +107,12 @@ export default async function AboutPage({ params }: Props) {
   );
 }
 
-function Row({ label, value, href, ltr }: { label: string; value: string; href?: string; ltr?: boolean }) {
+function Row({ label, value, href, ltr, external }: { label: string; value: string; href?: string; ltr?: boolean; external?: boolean }) {
   return (
     <div className="flex flex-wrap justify-between gap-x-4 gap-y-1 py-3">
       <dt className="text-muted">{label}</dt>
       <dd className="min-w-0 max-w-full font-semibold text-ink [overflow-wrap:anywhere]" dir={ltr ? "ltr" : undefined}>
-        {href ? <a href={href} className="inline-flex min-h-11 max-w-full items-center underline-offset-4 hover:underline">{value}</a> : value}
+        {href ? <a href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="inline-flex min-h-11 max-w-full items-center underline-offset-4 hover:underline">{value}</a> : value}
       </dd>
     </div>
   );

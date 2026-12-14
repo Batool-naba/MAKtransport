@@ -1,9 +1,9 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { company } from "@/data/company";
+import { phoneWhatsAppHref } from "@/lib/whatsapp";
 import { PRIMARY_NAV, SECONDARY_NAV, SERVICE_LINKS } from "./nav-config";
 
-const telHref = (p: string) => `tel:${p.replace(/[^\d+]/g, "")}`;
 const linkCls =
   "inline-flex min-h-11 items-center rounded text-[0.95rem] text-white/80 underline-offset-4 transition-colors hover:text-white hover:underline";
 
@@ -49,7 +49,7 @@ export function Footer() {
             <ul className="mt-3 space-y-1">
               {company.phones.map((p) => (
                 <li key={p}>
-                  <a href={telHref(p)} className={linkCls} aria-label={`${t("call")} ${p}`}>
+                  <a href={phoneWhatsAppHref(p)} target="_blank" rel="noopener noreferrer" className={linkCls} aria-label={`WhatsApp ${p}`}>
                     <span dir="ltr">{p}</span>
                   </a>
                 </li>

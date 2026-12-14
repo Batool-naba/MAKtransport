@@ -5,6 +5,7 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { company } from "@/data/company";
+import { phoneWhatsAppHref } from "@/lib/whatsapp";
 import ContactForm from "@/components/forms/ContactForm";
 import { Button } from "@/components/ui/Button";
 
@@ -36,7 +37,7 @@ export default async function ContactPage({ params }: Props) {
         <div className="mt-10 grid gap-8 lg:grid-cols-2">
           <div className="grid content-start gap-4">
             {phones.map((p) => (
-              <a key={p} href={`tel:${p.replace(/\s/g, "")}`} className={cardCls}>
+              <a key={p} href={phoneWhatsAppHref(p)} target="_blank" rel="noopener noreferrer" className={cardCls}>
                 <span aria-hidden className="h-10 w-1 shrink-0 rounded-full bg-[var(--mak-green-500)]" />
                 <span>
                   <span className="block text-sm text-[var(--mak-muted)]">{t("cards.phone")} · {t("cards.phoneHint")}</span>

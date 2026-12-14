@@ -22,7 +22,7 @@ export async function QuoteCTA() {
             {t("quote")}
           </Button>
           {phones.map((p) => (
-            <Button key={p.href} href={p.href} variant="glass" size="lg">
+            <Button key={p.href} href={p.href} target="_blank" rel="noopener noreferrer" variant="glass" size="lg">
               <bdi dir="ltr">{p.label}</bdi>
             </Button>
           ))}

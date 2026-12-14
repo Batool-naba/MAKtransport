@@ -7,6 +7,11 @@ export function whatsappNumber(): string {
   return d.length >= 8 ? d : "";
 }
 
+/** wa.me link for one of the company phone numbers (all of them have WhatsApp). */
+export function phoneWhatsAppHref(phone: string): string {
+  return `https://wa.me/${phone.replace(/\D/g, "")}`;
+}
+
 /** wa.me link with prefilled text. Only ever opened by an explicit user click after review. */
 export function whatsappLink(number: string, lines: string[]): string {
   return `https://wa.me/${number}?text=${encodeURIComponent(lines.filter(Boolean).join("\n"))}`;

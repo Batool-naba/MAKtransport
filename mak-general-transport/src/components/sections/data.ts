@@ -36,4 +36,4 @@ export const coveragePublished = false;
 
 export const industryKeys = ["construction", "food", "retail", "industrial", "general"] as const;
 
-export const phones = company.phones.map((p) => ({ label: p, href: `tel:${p.replace(/[^+\d]/g, "")}` }));
+export const phones = company.phones.map((p) => ({ label: p, href: `https://wa.me/${p.replace(/\D/g, "")}` }));
