@@ -15,9 +15,22 @@ export async function Hero() {
         <ParallaxLayer speed={28} fromTop aria-hidden className="absolute bottom-0 end-[-8%] size-[360px] rounded-full blob-red opacity-30" />
       </MouseParallax>
       <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(rgba(255,255,255,.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.04)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(70%_60%_at_50%_40%,#000,transparent)]" />
-      {/* Full-bleed vehicle photo as hero background. Replace /images/vehicles/fortuner-sunset.webp to change it. */}
+      {/* Full-bleed vehicle photo as hero background. Replace /video/hero.mp4 (and the poster photo) to change it. */}
       <ParallaxLayer speed={6} fromTop className="absolute inset-x-0 bottom-0 z-0 h-[52%] lg:inset-0 lg:h-full">
         <Image src="/images/vehicles/fortuner-sunset.webp" alt={t("visualLabel")} fill priority sizes="100vw" className="object-cover object-[75%_center]" />
+        {/* Muted looping hero video; the photo above is the poster and the fallback (reduced motion hides the video). */}
+        <video
+          aria-hidden
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          poster="/images/vehicles/fortuner-sunset.webp"
+          className="absolute inset-0 size-full object-cover object-[75%_center] motion-reduce:hidden"
+        >
+          <source src="/video/hero.mp4" type="video/mp4" />
+        </video>
       </ParallaxLayer>
       {/* Opaque-ish scrims keep the headline readable over the 3D scene */}
       <div aria-hidden className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-ink via-ink/70 to-transparent lg:hidden" />
