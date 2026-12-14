@@ -369,17 +369,13 @@
       },
       "construction-logistics": {
         "metaTitle": "Construction Vehicles & Logistics Abu Dhabi | M.A.K",
-        "metaDescription": "Vehicles and transport for construction sites in Abu Dhabi and Dubai: crew pickups, flatbed and container trucks. Get a quote from M.A.K.",
+        "metaDescription": "Flatbed, container and heavy truck transport for construction sites in Abu Dhabi and Dubai. Tell us what your site needs and get a quote from M.A.K.",
         "h1": "Construction Vehicles and Logistics",
         "title": "Construction vehicles and logistics",
-        "summary": "Vehicles and transport support for construction sites: crews, materials and equipment.",
-        "overview": "Construction projects need people and materials on the move every day. M.A.K supplies pickups and SUVs for site crews, and flatbed and container trucks for materials and equipment.",
+        "summary": "Flatbed, container and heavy trucks for construction materials and equipment.",
+        "overview": "Construction projects need materials and equipment on the move every day. M.A.K supplies flatbed, container and heavy trucks for construction sites in Abu Dhabi and Dubai.",
         "overview2": "We can combine these into one arrangement for your project. Tell us what the site needs and we will propose a plan.",
         "offers": [
-          {
-            "title": "Crew and supervisor transport",
-            "text": "Hilux pickups and SUVs for site teams."
-          },
           {
             "title": "Material transport",
             "text": "Flatbed and heavy trucks for construction materials."
@@ -391,6 +387,10 @@
           {
             "title": "Container delivery",
             "text": "Containers delivered to and collected from site."
+          },
+          {
+            "title": "Project arrangements",
+            "text": "Transport planned around your project schedule."
           }
         ],
         "idealFor": [
@@ -401,7 +401,7 @@
         ],
         "needs": [
           "Site location and access",
-          "What needs to move: people, materials or equipment",
+          "What needs to move: materials or equipment",
           "How many vehicles and for how long",
           "Daily or one-off requirement",
           "A contact person on site"
@@ -435,7 +435,7 @@
           },
           {
             "q": "Can you supply different vehicle types together?",
-            "a": "Yes. We can combine pickups, flatbeds and containers in one plan."
+            "a": "Yes. We can combine flatbeds, containers and heavy trucks in one plan."
           }
         ]
       },
