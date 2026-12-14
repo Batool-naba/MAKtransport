@@ -1,16 +1,17 @@
 import { company } from "@/data/company";
 
-export type ServiceKey = "light" | "heavy" | "reefer" | "flatbed" | "container" | "equipment";
+export type ServiceKey = "pickdrop" | "light" | "heavy" | "reefer" | "flatbed" | "container" | "equipment";
 export type ServiceItem = { key: ServiceKey; approved: boolean; icon: "truck" | "heavy" | "snow" | "flat" | "box" | "wrench" };
 
 /** Only `approved: true` items render in production. Candidates render in development only. */
 export const services: ServiceItem[] = [
+  { key: "pickdrop", approved: true, icon: "truck" },
   { key: "light", approved: true, icon: "truck" },
   { key: "heavy", approved: true, icon: "heavy" },
   { key: "reefer", approved: false, icon: "snow" },
-  { key: "flatbed", approved: false, icon: "flat" },
-  { key: "container", approved: false, icon: "box" },
-  { key: "equipment", approved: false, icon: "wrench" },
+  { key: "flatbed", approved: true, icon: "flat" },
+  { key: "container", approved: true, icon: "box" },
+  { key: "equipment", approved: true, icon: "wrench" },
 ];
 
 export function visibleServices() {

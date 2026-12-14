@@ -10,11 +10,11 @@ import { z } from "zod";
 export const SERVICE_META = [
   { id: "light-truck", confirmed: true },
   { id: "heavy-truck", confirmed: true },
-  { id: "flatbed", confirmed: false },
+  { id: "flatbed", confirmed: true },
   { id: "low-bed", confirmed: false },
-  { id: "container", confirmed: false },
-  { id: "construction", confirmed: false },
-  { id: "rental", confirmed: false },
+  { id: "container", confirmed: true },
+  { id: "construction", confirmed: true },
+  { id: "rental", confirmed: true },
   { id: "corporate", confirmed: false },
 ] as const;
 export type ServiceId = (typeof SERVICE_META)[number]["id"];
