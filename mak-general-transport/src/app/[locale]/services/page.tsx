@@ -8,7 +8,8 @@ import { ServiceCard } from "@/components/pages/ServiceCard";
 import { Clients } from "@/components/sections";
 import { buildMetadata } from "@/components/seo";
 import { visibleServices, type ServiceGroup } from "@/data/services";
-import { getVehicle } from "@/data/vehicles";
+import { getServicePhoto } from "@/lib/fleet";
+import { VehicleCards } from "@/components/pages/VehicleCards";
 import { RevealGroup } from "@/components/motion";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -27,6 +28,7 @@ export default async function ServicesPage({ params }: Props) {
   const t = await getTranslations("services");
   const s = await getTranslations("pagesShared");
   const all = visibleServices();
+  const photos = new Map(await Promise.all(all.map(async (x) => [x.id, await getServicePhoto(x)] as const)));
   const pricing = t.raw("pricing.items") as { title: string; text: string }[];
 
   return (
@@ -48,13 +50,19 @@ export default async function ServicesPage({ params }: Props) {
                   <li key={sv.id} className="min-w-0">
                     <ServiceCard
                       href={`/services/${sv.slug}`} icon={sv.icon}
-                      photo={sv.photos?.[0] ?? (sv.vehicles[0] ? getVehicle(sv.vehicles[0]) : undefined)}
+                      photo={photos.get(sv.id)}
                       title={t(`items.${sv.id}.title`)} summary={t(`items.${sv.id}.summary`)} cta={t("learnMore")}
                       badges={<PendingBadge label={s("pending")} show={!sv.published} />}
                     />
                   </li>
                 ))}
               </RevealGroup>
+              {g === "vehicles" && (
+                <div className="mt-14">
+                  <h3 className="font-display text-2xl font-bold text-ink">{t("groups.vehicles.fleetTitle")}</h3>
+                  <div className="mt-6"><VehicleCards group="cars" /></div>
+                </div>
+              )}
             </Container>
           </section>
         );

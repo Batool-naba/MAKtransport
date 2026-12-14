@@ -624,7 +624,8 @@
     "groups": {
       "vehicles": {
         "title": "Vehicles for people",
-        "lead": "SUVs and pickups for staff pick & drop and site crews, supplied under contract."
+        "lead": "SUVs and pickups for staff pick & drop and site crews, supplied under contract.",
+        "fleetTitle": "Our vehicles for staff pick & drop"
       },
       "trucks": {
         "title": "Truck transport",
@@ -706,7 +707,9 @@
     "carsTitle": "Passenger vehicles for staff pick & drop",
     "carsLead": "SUVs and pickups supplied to companies under contract.",
     "trucksTitle": "Trucks for every type of cargo",
-    "trucksLead": "Box, refrigerated, flatbed and container trucks."
+    "trucksLead": "Box, refrigerated, flatbed and container trucks.",
+    "constructionTitle": "Construction and site vehicles",
+    "constructionLead": "Dump trucks and earthmoving work on construction sites."
   },
   "industries": {
     "meta": {
@@ -1013,6 +1016,33 @@
         "uses": [
           "Shipping container haulage",
           "Port and yard movements"
+        ]
+      },
+      "dump-1": {
+        "tab": "Dump truck",
+        "title": "Dump truck and excavator",
+        "text": "Tipper trucks loaded by excavators for sand, soil and bulk materials.",
+        "uses": [
+          "Sand, soil and bulk materials",
+          "Loaded by excavator on site"
+        ]
+      },
+      "dump-2": {
+        "tab": "Dump truck",
+        "title": "Dump truck and excavator",
+        "text": "Tipper trucks loaded by excavators for sand, soil and bulk materials.",
+        "uses": [
+          "Sand, soil and bulk materials",
+          "Loaded by excavator on site"
+        ]
+      },
+      "dump-3": {
+        "tab": "Dump truck",
+        "title": "Dump truck and excavator",
+        "text": "Tipper trucks loaded by excavators for sand, soil and bulk materials.",
+        "uses": [
+          "Sand, soil and bulk materials",
+          "Loaded by excavator on site"
         ]
       }
     }

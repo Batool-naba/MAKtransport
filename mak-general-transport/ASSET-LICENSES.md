@@ -8,7 +8,7 @@
 Paths from Simple Icons v16 (CC0 1.0, https://github.com/simple-icons/simple-icons), inlined in `src/components/layout/SideContact.tsx`. WhatsApp and Gmail are trademarks of their owners; they are used only to label links that open WhatsApp or the visitor's email app, with no implied endorsement.
 
 ## Vehicle photos (hero and pick & drop section)
-Paths: public/images/vehicles/*.webp (Toyota Fortuner, Land Cruiser Prado, Hilux). Supplied by the owner on 2026-12-14 as images of the vehicle models the company operates. They appear to be manufacturer/promotional images; the owner confirmed the use. TODO: replace with the company's own photographs of its vehicles when available. Captions name the model only, with no specs.
+Paths: public/fleet/cars/*.webp and public/images/vehicles/fortuner-sunset.webp (Toyota Fortuner, Land Cruiser Prado, Hilux). Supplied by the owner on 2026-12-14 as images of the vehicle models the company operates. They appear to be manufacturer/promotional images; the owner confirmed the use. TODO: replace with the company's own photographs of its vehicles when available. Captions name the model only, with no specs.
 
 ## Construction photos
-Paths: public/images/construction/dump-1..3.webp (dump truck and excavator). Supplied by the owner on 2026-12-14. Size and naming suggest stock-site previews, so the licence is unconfirmed. TODO: confirm a licence or replace with the company's own photographs. Alt text is generic and does not claim these are company vehicles.
+Paths: public/fleet/construction/dump-1..3.webp (dump truck and excavator). Supplied by the owner on 2026-12-14. Size and naming suggest stock-site previews, so the licence is unconfirmed. TODO: confirm a licence or replace with the company's own photographs. Alt text is generic and does not claim these are company vehicles.

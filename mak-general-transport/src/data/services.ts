@@ -1,12 +1,5 @@
 import { publishedOnly, visible, type Gated } from "./gate";
-import type { Photo, VehicleId } from "./vehicles";
-
-/** Site photos for the construction service (owner supplied). */
-const constructionPhotos: readonly Photo[] = [
-  { src: "/images/construction/dump-1.webp", fit: "cover" },
-  { src: "/images/construction/dump-2.webp", fit: "cover" },
-  { src: "/images/construction/dump-3.webp", fit: "cover" },
-];
+import type { FleetGroup } from "./vehicles";
 
 export type ServiceId =
   | "fleet-rental" | "light-truck-transport" | "heavy-truck-transport"
@@ -25,9 +18,10 @@ export type Service = Gated & {
   group: ServiceGroup;
   confirmed: boolean;
   icon: ServiceIcon;
-  vehicles: readonly VehicleId[];
-  /** Overrides the vehicle photos on the service card and page. */
-  photos?: readonly Photo[];
+  /** Fleet photo ids (file names in public/fleet) shown on the service page. */
+  vehicles: readonly string[];
+  /** Photos from this fleet folder replace the vehicle photos on the card and add a gallery. */
+  photoGroup?: FleetGroup;
   related: readonly ServiceId[];
 };
 
@@ -38,7 +32,7 @@ export const services: readonly Service[] = [
   { id: "flatbed-transport", slug: "flatbed-transport", quote: "flatbed", group: "trucks", published: true, confirmed: true, icon: "flatbed", vehicles: ["flatbed"], related: ["heavy-truck-transport", "construction-logistics"] },
   { id: "container-transport", slug: "container-transport", quote: "container", group: "trucks", published: true, confirmed: true, icon: "container", vehicles: ["container"], related: ["heavy-truck-transport", "flatbed-transport"] },
   { id: "refrigerated-transport", slug: "refrigerated-transport", quote: "reefer", group: "trucks", published: true, confirmed: true, icon: "truck", vehicles: ["reefer"], related: ["light-truck-transport", "container-transport"] },
-  { id: "construction-logistics", slug: "construction-logistics", quote: "construction", group: "construction", published: true, confirmed: true, icon: "construction", vehicles: ["flatbed", "container"], photos: constructionPhotos, related: ["fleet-rental", "flatbed-transport"] },
+  { id: "construction-logistics", slug: "construction-logistics", quote: "construction", group: "construction", published: true, confirmed: true, icon: "construction", vehicles: ["flatbed", "container"], photoGroup: "construction", related: ["fleet-rental", "flatbed-transport"] },
   // Not confirmed by the owner: hidden in production.
   { id: "low-bed-heavy-equipment", slug: "low-bed-heavy-equipment", quote: "low-bed", group: "construction", published: false, confirmed: false, icon: "lowbed", vehicles: [], related: ["flatbed-transport", "construction-logistics"] },
   { id: "corporate-cargo", slug: "corporate-cargo", quote: "corporate", group: "trucks", published: false, confirmed: false, icon: "corporate", vehicles: [], related: ["light-truck-transport", "container-transport"] },
