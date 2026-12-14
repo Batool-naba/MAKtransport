@@ -10,7 +10,8 @@ import { VehicleCards } from "@/components/pages/VehicleCards";
 import { VehiclePhoto } from "@/components/pages/VehiclePhoto";
 import { JsonLd, breadcrumbSchema, buildMetadata, faqSchema, localizedUrl, serviceSchema } from "@/components/seo";
 import { getService, visibleServices } from "@/data/services";
-import { getFleetItems, getServicePhoto } from "@/lib/fleet";
+import Image from "next/image";
+import { getFleetItems, getServicePhoto, getSitePhotos } from "@/lib/fleet";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 type Titled = { title: string; text: string };
@@ -53,6 +54,7 @@ export default async function ServiceDetailPage({ params }: Props) {
   const quote = `/quote?service=${sv.quote}`;
   const hero = (await getServicePhoto(sv)) ?? null;
   const gallery = sv.photoGroup ? await getFleetItems(sv.photoGroup) : [];
+  const sites = sv.photoGroup === "construction" ? await getSitePhotos() : [];
   const relatedPhotos = new Map(await Promise.all(related.map(async (x) => [x.id, await getServicePhoto(x)] as const)));
 
   return (
@@ -131,6 +133,21 @@ export default async function ServiceDetailPage({ params }: Props) {
               {gallery.map((p, i) => (
                 <li key={p.src} className="min-w-0 overflow-hidden rounded-3xl border border-line shadow-raised">
                   <VehiclePhoto v={p} alt={`${t("detail.photosAlt")} ${i + 1}`} sizes="(min-width:640px) 33vw, 100vw" className="aspect-[3/2]" />
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </section>
+      )}
+
+      {sites.length > 0 && (
+        <section className="mode-light section-pad">
+          <Container>
+            <SectionHeading title={t("detail.sitesTitle")} lead={t("detail.sitesLead")} />
+            <ul className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
+              {sites.map((p, i) => (
+                <li key={p.src} className="relative aspect-[3/4] min-w-0 overflow-hidden rounded-3xl border border-line shadow-raised">
+                  <Image src={p.src} alt={`${t("detail.sitesAlt")} ${i + 1}`} fill sizes="(min-width:1024px) 25vw, 50vw" className="object-cover" />
                 </li>
               ))}
             </ul>

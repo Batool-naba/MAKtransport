@@ -12,3 +12,6 @@ Paths: public/fleet/cars/*.webp and public/images/vehicles/fortuner-sunset.webp 
 
 ## Construction photos
 Paths: public/fleet/construction/dump-1..3.webp (dump truck and excavator). Supplied by the owner on 2026-12-14. Size and naming suggest stock-site previews, so the licence is unconfirmed. TODO: confirm a licence or replace with the company's own photographs. Alt text is generic and does not claim these are company vehicles.
+
+## Construction site photos (public/sites)
+Four site photos supplied by the owner from Desktop/projects (tower crane, concrete frame, city cranes, excavator loading a dump truck). Licence/source NOT confirmed. TODO: replace with the company's own or licensed photos. Drop new images in public/sites to show them on the construction service page.

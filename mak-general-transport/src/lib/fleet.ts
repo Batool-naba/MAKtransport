@@ -76,3 +76,11 @@ export async function getServicePhoto(sv: { vehicles: readonly string[]; photoGr
   if (sv.photoGroup) { const g = await getFleetItems(sv.photoGroup); if (g[0]) return g[0]; }
   return (await getFleetByIds(sv.vehicles.slice(0, 1)))[0];
 }
+
+/** Construction-site photos from public/sites (drop images there; they show on the construction service page). */
+export async function getSitePhotos(): Promise<{ src: string; id: string }[]> {
+  try {
+    const names = (await fs.readdir(path.join(process.cwd(), "public", "sites"))).filter((n) => EXT.test(n)).sort();
+    return names.map((n) => ({ id: n.replace(EXT, ""), src: `/sites/${encodeURIComponent(n)}` }));
+  } catch { return []; }
+}

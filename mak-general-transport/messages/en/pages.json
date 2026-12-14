@@ -619,7 +619,10 @@
       ],
       "relatedTitle": "Related services",
       "photosTitle": "Typical construction transport",
-      "photosAlt": "Excavator loading a dump truck at a construction site"
+      "photosAlt": "Excavator loading a dump truck at a construction site",
+      "sitesTitle": "Construction sites we support",
+      "sitesLead": "Our trucks and equipment work on building sites like these across the UAE.",
+      "sitesAlt": "Construction site"
     },
     "groups": {
       "vehicles": {
