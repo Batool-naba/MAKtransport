@@ -7,7 +7,7 @@
  */
 import { createElement } from 'react';
 import dynamic from 'next/dynamic';
-import { Poster } from './shared';
+import { Poster } from './poster';
 import type { HeroCanvasProps } from './HeroCanvas';
 import type { FleetCanvasProps } from './FleetCanvas';
 
