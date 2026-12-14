@@ -20,10 +20,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const sv = getService(slug);
   if (!sv) return {};
   const t = await getTranslations({ locale, namespace: "services" });
+  // Keyword-targeted metaTitle/metaDescription when written; otherwise a generic composition.
+  const hasMeta = t.has(`items.${sv.id}.metaTitle`) && t.has(`items.${sv.id}.metaDescription`);
   return buildMetadata({
     locale, path: `/services/${slug}`,
-    title: t(`items.${sv.id}.title`),
-    description: `${t(`items.${sv.id}.summary`)} ${t("detail.metaSuffix")}`,
+    title: hasMeta ? t(`items.${sv.id}.metaTitle`) : `${t(`items.${sv.id}.title`)} | M.A.K`,
+    description: hasMeta
+      ? t(`items.${sv.id}.metaDescription`)
+      : `${t(`items.${sv.id}.summary`)} ${t("detail.metaSuffix")}`,
   });
 }
 

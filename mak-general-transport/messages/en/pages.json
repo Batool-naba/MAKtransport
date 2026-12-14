@@ -17,8 +17,8 @@
   },
   "about": {
     "meta": {
-      "title": "About M.A.K General Transport | Abu Dhabi",
-      "description": "Learn about M.A.K General Transport and its light and heavy truck transportation services in Abu Dhabi."
+      "title": "About M.A.K General Transport | Truck Transport Abu Dhabi",
+      "description": "Learn about M.A.K General Transport, an Abu Dhabi truck transport company offering light and heavy truck transportation services."
     },
     "eyebrow": "About us",
     "h1": "About M.A.K General Transport",
@@ -62,8 +62,8 @@
   },
   "services": {
     "meta": {
-      "title": "Truck Transportation Services Abu Dhabi | M.A.K",
-      "description": "Explore light and heavy truck transport services from M.A.K General Transport. Share your cargo and route details to request a quotation."
+      "title": "Truck Transport Services in Abu Dhabi | M.A.K",
+      "description": "Light and heavy truck transport, flatbed, container and construction logistics in Abu Dhabi, U.A.E. Share your cargo and route to get a quote from M.A.K."
     },
     "eyebrow": "Services",
     "h1": "Truck Transportation Services",
@@ -91,6 +91,8 @@
         "overview": "Heavy truck transport is for larger and heavier loads. Share the cargo type, weight, dimensions and locations, and we will review the job, confirm suitability and prepare a quote."
       },
       "flatbed-transport": {
+        "metaTitle": "Flatbed Truck Transport Abu Dhabi | M.A.K",
+        "metaDescription": "Flatbed truck transport in Abu Dhabi for equipment, materials and bulky cargo. Share your cargo details and route with M.A.K for a quote.",
         "title": "Flatbed transport",
         "summary": "Open-bed transport for cargo that does not need an enclosed body.",
         "overview": "Flatbed transport uses an open platform for equipment, materials and bulky items. Share the cargo details and route and we will prepare a quote."
@@ -101,16 +103,22 @@
         "overview": "Low-bed transport carries tall or heavy equipment. This category is a proposal awaiting client confirmation."
       },
       "container-transport": {
+        "metaTitle": "Container Transport & Haulage Abu Dhabi | M.A.K",
+        "metaDescription": "Container haulage by truck between ports, yards and sites in Abu Dhabi. Send your container details and locations to M.A.K for a quote.",
         "title": "Container transport",
         "summary": "Haulage of shipping containers by truck.",
         "overview": "We move containers by truck between ports, yards and sites. Share the container details and locations and we will prepare a quote."
       },
       "construction-logistics": {
+        "metaTitle": "Construction Transport & Logistics Abu Dhabi | M.A.K",
+        "metaDescription": "Vehicles and transport support for construction sites in Abu Dhabi. Tell M.A.K what your site needs and request a quote.",
         "title": "Construction vehicles and logistics",
         "summary": "Vehicles and transport support for construction sites.",
         "overview": "We provide vehicles and transport support for construction work. Tell us what the site needs and we will prepare a quote."
       },
       "fleet-rental": {
+        "metaTitle": "Staff Pick & Drop Vehicles Abu Dhabi | M.A.K",
+        "metaDescription": "Land Cruiser Prado, Fortuner and Hilux vehicles for company staff pick & drop in Abu Dhabi, arranged under contract. Request a quote from M.A.K.",
         "title": "Staff pick & drop vehicles",
         "summary": "SUVs and pickups for company staff transport.",
         "overview": "We provide vehicles such as Land Cruiser Prado, Fortuner and Hilux (including 4x4 and V8 models) for staff pick & drop, arranged under contract. Tell us how many vehicles and what routes you need and we will prepare a quote."
@@ -192,8 +200,8 @@
   },
   "fleet": {
     "meta": {
-      "title": "Truck Fleet and Vehicle Options | M.A.K",
-      "description": "Explore M.A.K vehicle categories and contact our team to confirm suitable transport options for your cargo."
+      "title": "Truck Fleet in Abu Dhabi: Light & Heavy Trucks | M.A.K",
+      "description": "Explore M.A.K light and heavy truck categories in Abu Dhabi and contact our team to confirm the right vehicle for your cargo."
     },
     "eyebrow": "Fleet",
     "h1": "Explore Our Transport Fleet",

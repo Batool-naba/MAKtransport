@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useRef, type HTMLAttributes, type ReactNode } from "react";
-import { gsap, MOTION_DESKTOP } from "./gsap";
 import { cn } from "@/lib/utils";
 
 type Props = Omit<HTMLAttributes<HTMLDivElement>, "children"> & {
@@ -18,19 +17,26 @@ export function ParallaxLayer({ speed = 20, fromTop = false, className, children
     const el = ref.current;
     if (!el) return;
     const section = el.closest("section") ?? el.parentElement ?? el;
-    const mm = gsap.matchMedia();
-    mm.add(MOTION_DESKTOP, () => {
-      gsap.fromTo(
-        el,
-        { yPercent: fromTop ? 0 : -speed / 2 },
-        {
-          yPercent: fromTop ? speed : speed / 2,
-          ease: "none",
-          scrollTrigger: { trigger: section, start: fromTop ? "top top" : "top bottom", end: "bottom top", scrub: true },
-        },
-      );
+    // gsap is loaded after hydration so it never blocks first paint.
+    let cancelled = false;
+    let revert: (() => void) | undefined;
+    import("./gsap").then(({ gsap, MOTION_DESKTOP }) => {
+      if (cancelled) return;
+      const mm = gsap.matchMedia();
+      mm.add(MOTION_DESKTOP, () => {
+        gsap.fromTo(
+          el,
+          { yPercent: fromTop ? 0 : -speed / 2 },
+          {
+            yPercent: fromTop ? speed : speed / 2,
+            ease: "none",
+            scrollTrigger: { trigger: section, start: fromTop ? "top top" : "top bottom", end: "bottom top", scrub: true },
+          },
+        );
+      });
+      revert = () => mm.revert();
     });
-    return () => mm.revert();
+    return () => { cancelled = true; revert?.(); };
   }, [speed, fromTop]);
   return (
     <div ref={ref} className={cn("will-change-transform", className)} {...rest}>

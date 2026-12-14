@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useRef, type ElementType, type ReactNode } from "react";
-import { gsap, ScrollTrigger, MOTION_OK } from "./gsap";
 
 /**
  * Staggered scroll reveal for the direct children of a group (e.g. service cards in a grid).
@@ -13,18 +12,25 @@ export function RevealGroup({
   useEffect(() => {
     const root = ref.current;
     if (!root) return;
-    const mm = gsap.matchMedia();
-    mm.add(MOTION_OK, () => {
-      const pending = (Array.from(root.children) as HTMLElement[]).filter((c) => c.getBoundingClientRect().top > window.innerHeight * 0.9);
-      if (!pending.length) return;
-      gsap.set(pending, { opacity: 0, y: distance });
-      const st = ScrollTrigger.create({
-        trigger: root, start: "top 88%", once: true,
-        onEnter: () => gsap.to(pending, { opacity: 1, y: 0, duration: 0.8, stagger, ease: "power3.out", clearProps: "opacity,transform" }),
+    // gsap is loaded after hydration so it never blocks first paint.
+    let cancelled = false;
+    let revert: (() => void) | undefined;
+    import("./gsap").then(({ gsap, ScrollTrigger, MOTION_OK }) => {
+      if (cancelled) return;
+      const mm = gsap.matchMedia();
+      mm.add(MOTION_OK, () => {
+        const pending = (Array.from(root.children) as HTMLElement[]).filter((c) => c.getBoundingClientRect().top > window.innerHeight * 0.9);
+        if (!pending.length) return;
+        gsap.set(pending, { opacity: 0, y: distance });
+        const st = ScrollTrigger.create({
+          trigger: root, start: "top 88%", once: true,
+          onEnter: () => gsap.to(pending, { opacity: 1, y: 0, duration: 0.8, stagger, ease: "power3.out", clearProps: "opacity,transform" }),
+        });
+        return () => { st.kill(); gsap.set(pending, { clearProps: "opacity,transform" }); };
       });
-      return () => { st.kill(); gsap.set(pending, { clearProps: "opacity,transform" }); };
+      revert = () => mm.revert();
     });
-    return () => mm.revert();
+    return () => { cancelled = true; revert?.(); };
   }, [stagger, distance]);
   return <Tag ref={ref} className={className}>{children}</Tag>;
 }

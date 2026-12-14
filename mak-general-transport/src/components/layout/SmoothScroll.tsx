@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, type ReactNode } from "react";
-import Lenis from "lenis";
+import type Lenis from "lenis";
 
 /** Lenis smooth scroll driven by requestAnimationFrame. Disabled for reduced motion; pauses while scroll is locked. */
 export function SmoothScroll({ children }: { children: ReactNode }) {
@@ -10,9 +10,11 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
     let raf = 0;
     let mo: MutationObserver | null = null;
 
+    let LenisCtor: typeof Lenis | null = null;
+    let disposed = false;
     const start = () => {
-      if (lenis) return;
-      lenis = new Lenis({ lerp: 0.1, smoothWheel: true, anchors: true });
+      if (lenis || !LenisCtor) return;
+      lenis = new LenisCtor({ lerp: 0.1, smoothWheel: true, anchors: true });
       const loop = (t: number) => { lenis?.raf(t); raf = requestAnimationFrame(loop); };
       raf = requestAnimationFrame(loop);
       const root = document.documentElement;
@@ -27,9 +29,17 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
       lenis?.destroy(); lenis = null;
     };
     const apply = () => (mq.matches ? stop() : start());
-    apply();
-    mq.addEventListener("change", apply);
-    return () => { mq.removeEventListener("change", apply); stop(); };
+    // Lenis is fetched after hydration (and only when motion is allowed) so it never blocks first paint.
+    if (!mq.matches) {
+      import("lenis").then((m) => { if (disposed) return; LenisCtor = m.default; apply(); });
+    }
+    const onChange = () => {
+      if (mq.matches) return stop();
+      if (LenisCtor) return start();
+      import("lenis").then((m) => { if (disposed) return; LenisCtor = m.default; apply(); });
+    };
+    mq.addEventListener("change", onChange);
+    return () => { disposed = true; mq.removeEventListener("change", onChange); stop(); };
   }, []);
 
   return <>{children}</>;
