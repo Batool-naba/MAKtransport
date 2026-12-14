@@ -1,33 +1,38 @@
 import { publishedOnly, visible, type Gated } from "./gate";
-import type { FleetId } from "./fleet";
+import type { VehicleId } from "./vehicles";
 
 export type ServiceId =
-  | "light-truck-transport" | "heavy-truck-transport"
-  | "flatbed-transport" | "low-bed-heavy-equipment" | "container-transport"
-  | "construction-logistics" | "fleet-rental" | "corporate-cargo";
+  | "fleet-rental" | "light-truck-transport" | "heavy-truck-transport"
+  | "flatbed-transport" | "container-transport" | "refrigerated-transport"
+  | "construction-logistics" | "low-bed-heavy-equipment" | "corporate-cargo";
 
 export type ServiceIcon = "truck" | "heavy" | "flatbed" | "lowbed" | "container" | "construction" | "rental" | "corporate";
+export type ServiceGroup = "vehicles" | "trucks" | "construction";
 
 export type Service = Gated & {
   id: ServiceId;
-  /** Slug equals id; used in /services/[slug] and /quote?service=<slug>. */
+  /** Slug equals id; used in /services/[slug]. */
   slug: ServiceId;
-  /** true = printed on the client letterhead; false = candidate category needing approval. */
+  /** Quote form service id (SERVICE_META in lib/validation.ts), so /quote preselects the right option. */
+  quote: string;
+  group: ServiceGroup;
   confirmed: boolean;
   icon: ServiceIcon;
-  vehicles: readonly FleetId[];
+  vehicles: readonly VehicleId[];
   related: readonly ServiceId[];
 };
 
 export const services: readonly Service[] = [
-  { id: "light-truck-transport", slug: "light-truck-transport", published: true, confirmed: true, icon: "truck", vehicles: ["light-trucks"], related: ["heavy-truck-transport", "corporate-cargo"] },
-  { id: "heavy-truck-transport", slug: "heavy-truck-transport", published: true, confirmed: true, icon: "heavy", vehicles: ["heavy-trucks"], related: ["light-truck-transport", "flatbed-transport"] },
-  { id: "flatbed-transport", slug: "flatbed-transport", published: true, confirmed: true, icon: "flatbed", vehicles: ["flatbed"], related: ["heavy-truck-transport", "low-bed-heavy-equipment"] },
-  { id: "low-bed-heavy-equipment", slug: "low-bed-heavy-equipment", published: false, confirmed: false, icon: "lowbed", vehicles: ["heavy-trucks"], related: ["flatbed-transport", "construction-logistics"] },
-  { id: "container-transport", slug: "container-transport", published: true, confirmed: true, icon: "container", vehicles: ["container"], related: ["heavy-truck-transport", "corporate-cargo"] },
-  { id: "construction-logistics", slug: "construction-logistics", published: true, confirmed: true, icon: "construction", vehicles: ["heavy-trucks"], related: ["low-bed-heavy-equipment", "heavy-truck-transport"] },
-  { id: "fleet-rental", slug: "fleet-rental", published: true, confirmed: true, icon: "rental", vehicles: [], related: ["light-truck-transport", "heavy-truck-transport"] },
-  { id: "corporate-cargo", slug: "corporate-cargo", published: false, confirmed: false, icon: "corporate", vehicles: ["light-trucks"], related: ["light-truck-transport", "container-transport"] },
+  { id: "fleet-rental", slug: "fleet-rental", quote: "rental", group: "vehicles", published: true, confirmed: true, icon: "rental", vehicles: ["prado", "fortuner", "hilux", "hiluxWork"], related: ["construction-logistics", "light-truck-transport"] },
+  { id: "light-truck-transport", slug: "light-truck-transport", quote: "light-truck", group: "trucks", published: true, confirmed: true, icon: "truck", vehicles: ["box", "flatbed"], related: ["refrigerated-transport", "heavy-truck-transport"] },
+  { id: "heavy-truck-transport", slug: "heavy-truck-transport", quote: "heavy-truck", group: "trucks", published: true, confirmed: true, icon: "heavy", vehicles: ["container", "flatbed"], related: ["container-transport", "flatbed-transport"] },
+  { id: "flatbed-transport", slug: "flatbed-transport", quote: "flatbed", group: "trucks", published: true, confirmed: true, icon: "flatbed", vehicles: ["flatbed"], related: ["heavy-truck-transport", "construction-logistics"] },
+  { id: "container-transport", slug: "container-transport", quote: "container", group: "trucks", published: true, confirmed: true, icon: "container", vehicles: ["container"], related: ["heavy-truck-transport", "flatbed-transport"] },
+  { id: "refrigerated-transport", slug: "refrigerated-transport", quote: "reefer", group: "trucks", published: true, confirmed: true, icon: "truck", vehicles: ["reefer"], related: ["light-truck-transport", "container-transport"] },
+  { id: "construction-logistics", slug: "construction-logistics", quote: "construction", group: "construction", published: true, confirmed: true, icon: "construction", vehicles: ["hilux", "hiluxWork", "flatbed"], related: ["fleet-rental", "flatbed-transport"] },
+  // Not confirmed by the owner: hidden in production.
+  { id: "low-bed-heavy-equipment", slug: "low-bed-heavy-equipment", quote: "low-bed", group: "construction", published: false, confirmed: false, icon: "lowbed", vehicles: [], related: ["flatbed-transport", "construction-logistics"] },
+  { id: "corporate-cargo", slug: "corporate-cargo", quote: "corporate", group: "trucks", published: false, confirmed: false, icon: "corporate", vehicles: [], related: ["light-truck-transport", "container-transport"] },
 ];
 
 export const visibleServices = () => visible(services);

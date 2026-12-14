@@ -62,12 +62,12 @@
   },
   "services": {
     "meta": {
-      "title": "Truck Transport Services in Abu Dhabi | M.A.K",
-      "description": "Light and heavy truck transport, flatbed, container and construction logistics in Abu Dhabi, U.A.E. Share your cargo and route to get a quote from M.A.K."
+      "title": "Transport Services in Abu Dhabi & Dubai | M.A.K",
+      "description": "Staff pick & drop vehicles, light and heavy trucks, flatbed, container, refrigerated transport and construction vehicles in Abu Dhabi and Dubai. Request a quote from M.A.K."
     },
     "eyebrow": "Services",
-    "h1": "Truck Transportation Services",
-    "lead": "Light and heavy truck transport from Abu Dhabi. Choose a service to see what we ask for and how an inquiry works.",
+    "h1": "Our Services: Vehicles and Transport for Business",
+    "lead": "From staff pick & drop vehicles to light, heavy, flatbed, container and refrigerated trucks and construction vehicles, M.A.K supplies the transport your business needs in Abu Dhabi and Dubai. Choose a service to see exactly what we offer.",
     "coreTitle": "Our services",
     "coreLead": "Two services, arranged directly with our team.",
     "proposedTitle": "Additional categories",
@@ -76,26 +76,219 @@
     "items": {
       "light-truck-transport": {
         "metaTitle": "Light Truck Transport Abu Dhabi | M.A.K",
-        "metaDescription": "Explore light truck transportation for commercial cargo in Abu Dhabi. Contact M.A.K for vehicle suitability and a quotation.",
+        "metaDescription": "Light truck and box truck transport for deliveries and smaller loads in Abu Dhabi and across the U.A.E. Share your cargo and route to get a quote from M.A.K.",
         "h1": "Light Truck Transportation in Abu Dhabi",
         "title": "Light truck transport",
-        "summary": "Transport of smaller loads by light truck within the U.A.E. Tell us your cargo and route for a quote.",
-        "overview": "Light truck transport suits smaller and lighter loads. Share the cargo type, approximate weight and size, and your pickup and drop-off locations, and we will review the job and prepare a quote."
+        "summary": "Light trucks and box trucks for smaller loads and everyday deliveries across the U.A.E.",
+        "overview": "Light truck transport suits smaller and lighter loads: deliveries between warehouses, shops, sites and offices. Box trucks give enclosed, weather-protected space, and light flatbed trucks carry items that do not need an enclosed body.",
+        "overview2": "Share what you are moving and your route, and our team will confirm the right vehicle and prepare a quote.",
+        "offers": [
+          {
+            "title": "Box trucks",
+            "text": "Enclosed body for goods that need protection."
+          },
+          {
+            "title": "Light flatbed trucks",
+            "text": "Open deck for items that do not need an enclosed body."
+          },
+          {
+            "title": "Everyday deliveries",
+            "text": "Single drops and repeat runs between your locations."
+          },
+          {
+            "title": "Direct coordination",
+            "text": "You speak to our team directly about timing and handling."
+          }
+        ],
+        "idealFor": [
+          "Shops and distributors",
+          "Contractors moving materials between sites",
+          "Businesses relocating goods",
+          "Companies that need repeat deliveries"
+        ],
+        "needs": [
+          "Type of goods and how they are packed",
+          "Approximate weight and size",
+          "Pickup and drop-off points",
+          "Preferred date and time",
+          "Any special handling"
+        ],
+        "process": [
+          {
+            "title": "Send your inquiry",
+            "text": "Fill in the quote form or call us with your cargo and route."
+          },
+          {
+            "title": "We review",
+            "text": "We check the details and contact you for anything missing."
+          },
+          {
+            "title": "Receive a quote",
+            "text": "We prepare a quote based on the confirmed details."
+          },
+          {
+            "title": "Confirm the job",
+            "text": "Once you accept, the job details are agreed with you directly."
+          }
+        ],
+        "faq": [
+          {
+            "q": "What counts as a light load?",
+            "a": "Smaller and lighter cargo that fits a light truck. If you are unsure, send the weight and size and we will advise."
+          },
+          {
+            "q": "Can you do repeat deliveries?",
+            "a": "Regular runs can be arranged. Tell us the route and how often you need it."
+          },
+          {
+            "q": "Is the cargo space enclosed?",
+            "a": "Box trucks have an enclosed body and flatbeds are open. We confirm which one fits your cargo."
+          }
+        ]
       },
       "heavy-truck-transport": {
         "metaTitle": "Heavy Truck Transport Abu Dhabi | M.A.K",
-        "metaDescription": "Request heavy truck transportation in Abu Dhabi. Share your cargo dimensions, weight, pickup and delivery details with M.A.K.",
+        "metaDescription": "Heavy truck transport for large and heavy cargo and containers in Abu Dhabi and the U.A.E. Share cargo weight, dimensions and route to get a quote from M.A.K.",
         "h1": "Heavy Truck Transportation in Abu Dhabi",
         "title": "Heavy truck transport",
-        "summary": "Transport of larger and heavier loads by heavy truck. Tell us your cargo and route for a quote.",
-        "overview": "Heavy truck transport is for larger and heavier loads. Share the cargo type, weight, dimensions and locations, and we will review the job, confirm suitability and prepare a quote."
+        "summary": "Heavy trucks for larger and heavier cargo, matched to your load, dimensions and route.",
+        "overview": "Heavy truck transport is for cargo that is too large or too heavy for a light truck: building materials, equipment, bulk goods and containers. We review the weight, dimensions and route before confirming the vehicle.",
+        "overview2": "Heavy jobs need planning. The earlier you share the details, the easier it is to arrange the right truck.",
+        "offers": [
+          {
+            "title": "Heavy-duty trucks",
+            "text": "For large and heavy loads over longer routes."
+          },
+          {
+            "title": "Container haulage",
+            "text": "Truck and trailer combinations that carry shipping containers."
+          },
+          {
+            "title": "Load matching",
+            "text": "We match the truck to your cargo weight and dimensions."
+          },
+          {
+            "title": "Planned dispatch",
+            "text": "Pickup and delivery are scheduled with you in advance."
+          }
+        ],
+        "idealFor": [
+          "Construction material suppliers",
+          "Industrial and manufacturing cargo",
+          "Port and yard movements",
+          "Large one-off or project moves"
+        ],
+        "needs": [
+          "Cargo type, weight and dimensions",
+          "Loading and unloading points",
+          "Access details at both sites",
+          "Date and urgency",
+          "Any documents you hold for the cargo"
+        ],
+        "process": [
+          {
+            "title": "Send cargo details",
+            "text": "Weight, dimensions, pickup and delivery points."
+          },
+          {
+            "title": "Suitability check",
+            "text": "We confirm the truck and route that fit the job."
+          },
+          {
+            "title": "Receive a quote",
+            "text": "We prepare a quote based on the confirmed details."
+          },
+          {
+            "title": "Plan the move",
+            "text": "Dates, loading and access are agreed with you."
+          }
+        ],
+        "faq": [
+          {
+            "q": "How heavy can the cargo be?",
+            "a": "It depends on the vehicle and route. Send the weight and dimensions and we confirm what we can carry."
+          },
+          {
+            "q": "Do I need to prepare anything?",
+            "a": "Share cargo details and site access information. Loading arrangements are agreed in the quote."
+          },
+          {
+            "q": "Can you move cargo between emirates?",
+            "a": "Tell us your pickup and delivery locations and we will confirm the route."
+          }
+        ]
       },
       "flatbed-transport": {
         "metaTitle": "Flatbed Truck Transport Abu Dhabi | M.A.K",
-        "metaDescription": "Flatbed truck transport in Abu Dhabi for equipment, materials and bulky cargo. Share your cargo details and route with M.A.K for a quote.",
+        "metaDescription": "Flatbed truck transport for equipment, steel, pipes and oversized items in Abu Dhabi and the U.A.E. Share your load details to get a quote from M.A.K.",
+        "h1": "Flatbed Transport in Abu Dhabi",
         "title": "Flatbed transport",
-        "summary": "Open-bed transport for cargo that does not need an enclosed body.",
-        "overview": "Flatbed transport uses an open platform for equipment, materials and bulky items. Share the cargo details and route and we will prepare a quote."
+        "summary": "Open-deck trucks for equipment, materials and oversized items.",
+        "overview": "Flatbed trucks have an open, flat deck that makes loading from the side, top or rear straightforward. They suit items that are long, tall, wide or awkward for an enclosed body.",
+        "overview2": "Tell us the size and weight of the load and how it will be loaded, and we will confirm the right flatbed.",
+        "offers": [
+          {
+            "title": "Open-deck loading",
+            "text": "Easy access for cranes, forklifts and manual loading."
+          },
+          {
+            "title": "Long and bulky items",
+            "text": "Pipes, steel, timber, pallets and machinery parts."
+          },
+          {
+            "title": "Equipment moves",
+            "text": "Moving tools and equipment between sites."
+          },
+          {
+            "title": "Load securing",
+            "text": "We discuss how your load will be secured for the journey."
+          }
+        ],
+        "idealFor": [
+          "Contractors and site teams",
+          "Steel and building material suppliers",
+          "Workshops and factories",
+          "Anyone moving oversized items"
+        ],
+        "needs": [
+          "Dimensions and weight of each item",
+          "How the cargo is loaded (crane, forklift or by hand)",
+          "Pickup and drop-off points",
+          "Preferred date",
+          "Strapping or lifting points on the cargo"
+        ],
+        "process": [
+          {
+            "title": "Describe the load",
+            "text": "Send sizes, weight and photos if you have them."
+          },
+          {
+            "title": "Vehicle check",
+            "text": "We confirm the flatbed that fits your load."
+          },
+          {
+            "title": "Receive a quote",
+            "text": "We prepare a quote based on the confirmed details."
+          },
+          {
+            "title": "Load and deliver",
+            "text": "Loading and delivery are agreed with you directly."
+          }
+        ],
+        "faq": [
+          {
+            "q": "What can go on a flatbed?",
+            "a": "Open-deck cargo such as pipes, steel, timber, pallets and equipment. Send the details and we will confirm."
+          },
+          {
+            "q": "Is the cargo covered?",
+            "a": "A flatbed is open. If your cargo needs protection, ask us about enclosed options."
+          },
+          {
+            "q": "Do you supply loading equipment?",
+            "a": "Loading arrangements are agreed in the quote. Tell us what is available at each site."
+          }
+        ]
       },
       "low-bed-heavy-equipment": {
         "title": "Low-bed and heavy equipment",
@@ -103,114 +296,384 @@
         "overview": "Low-bed transport carries tall or heavy equipment. This category is a proposal awaiting client confirmation."
       },
       "container-transport": {
-        "metaTitle": "Container Transport & Haulage Abu Dhabi | M.A.K",
-        "metaDescription": "Container haulage by truck between ports, yards and sites in Abu Dhabi. Send your container details and locations to M.A.K for a quote.",
+        "metaTitle": "Container Transport Abu Dhabi | M.A.K",
+        "metaDescription": "Road haulage of shipping containers between ports, yards, warehouses and sites in Abu Dhabi and the U.A.E. Send your container details to get a quote from M.A.K.",
+        "h1": "Container Transport in Abu Dhabi",
         "title": "Container transport",
-        "summary": "Haulage of shipping containers by truck.",
-        "overview": "We move containers by truck between ports, yards and sites. Share the container details and locations and we will prepare a quote."
+        "summary": "Road haulage of shipping containers between ports, yards, warehouses and sites.",
+        "overview": "Container transport moves loaded or empty shipping containers by truck and trailer. We collect from your chosen point and deliver to the destination you specify.",
+        "overview2": "Send the container size, the pickup and delivery points and your timing, and we will prepare a quote.",
+        "offers": [
+          {
+            "title": "Container trucks",
+            "text": "Truck and trailer units built to carry shipping containers."
+          },
+          {
+            "title": "Port and yard moves",
+            "text": "Transfers between ports, yards, warehouses and sites."
+          },
+          {
+            "title": "Loaded and empty containers",
+            "text": "Delivery of full containers and moves of empty ones."
+          },
+          {
+            "title": "Timing coordination",
+            "text": "Pickup windows are planned with you."
+          }
+        ],
+        "idealFor": [
+          "Importers and exporters",
+          "Freight forwarders",
+          "Warehouses and distributors",
+          "Contractors receiving containers on site"
+        ],
+        "needs": [
+          "Container size and type",
+          "Pickup and delivery locations",
+          "Container number or booking details",
+          "Pickup window and delivery date",
+          "Whether the container is loaded or empty"
+        ],
+        "process": [
+          {
+            "title": "Send container details",
+            "text": "Size, type, locations and timing."
+          },
+          {
+            "title": "We review",
+            "text": "We confirm the truck and the pickup arrangements."
+          },
+          {
+            "title": "Receive a quote",
+            "text": "We prepare a quote based on the confirmed details."
+          },
+          {
+            "title": "Haulage",
+            "text": "The container is collected and delivered as agreed."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Which container sizes do you move?",
+            "a": "Send the container size and type and we will confirm the right truck."
+          },
+          {
+            "q": "Can you collect from a port?",
+            "a": "Tell us the port or yard and the documents you have. We confirm the arrangements in the quote."
+          },
+          {
+            "q": "Can empty containers be returned?",
+            "a": "Returns can be included in the job. Mention it in your inquiry."
+          }
+        ]
       },
       "construction-logistics": {
-        "metaTitle": "Construction Transport & Logistics Abu Dhabi | M.A.K",
-        "metaDescription": "Vehicles and transport support for construction sites in Abu Dhabi. Tell M.A.K what your site needs and request a quote.",
+        "metaTitle": "Construction Vehicles & Logistics Abu Dhabi | M.A.K",
+        "metaDescription": "Vehicles and transport support for construction sites in Abu Dhabi and Dubai: crew pickups, flatbed and container trucks. Tell us what your site needs and get a quote from M.A.K.",
+        "h1": "Construction Vehicles and Logistics",
         "title": "Construction vehicles and logistics",
-        "summary": "Vehicles and transport support for construction sites.",
-        "overview": "We provide vehicles and transport support for construction work. Tell us what the site needs and we will prepare a quote."
+        "summary": "Vehicles and transport support for construction sites: crews, materials and equipment.",
+        "overview": "Construction projects need people and materials on the move every day. M.A.K supplies pickups and SUVs for site crews, and flatbed and container trucks for materials and equipment.",
+        "overview2": "We can combine these into one arrangement for your project. Tell us what the site needs and we will propose a plan.",
+        "offers": [
+          {
+            "title": "Crew and supervisor transport",
+            "text": "Hilux pickups and SUVs for site teams."
+          },
+          {
+            "title": "Material transport",
+            "text": "Flatbed and heavy trucks for construction materials."
+          },
+          {
+            "title": "Equipment moves",
+            "text": "Moving machinery and tools between sites."
+          },
+          {
+            "title": "Container delivery",
+            "text": "Containers delivered to and collected from site."
+          }
+        ],
+        "idealFor": [
+          "Construction and contracting companies",
+          "Infrastructure and building projects",
+          "Subcontractors that need site vehicles",
+          "Projects that need transport for their full duration"
+        ],
+        "needs": [
+          "Site location and access",
+          "What needs to move: people, materials or equipment",
+          "How many vehicles and for how long",
+          "Daily or one-off requirement",
+          "A contact person on site"
+        ],
+        "process": [
+          {
+            "title": "Tell us about the site",
+            "text": "Location, work type and what needs to move."
+          },
+          {
+            "title": "Proposal",
+            "text": "We propose vehicles and a plan for your project."
+          },
+          {
+            "title": "Agree the terms",
+            "text": "Vehicles, schedule and duration are agreed with you."
+          },
+          {
+            "title": "Supply",
+            "text": "Vehicles are supplied as agreed and adjusted with your team."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Can I get vehicles for the whole project?",
+            "a": "Longer arrangements can be agreed under a contract. Tell us the project length."
+          },
+          {
+            "q": "Do you move heavy equipment?",
+            "a": "Tell us the equipment size and weight. We confirm what we can move and with which vehicle."
+          },
+          {
+            "q": "Can you supply different vehicle types together?",
+            "a": "Yes. We can combine pickups, flatbeds and containers in one plan."
+          }
+        ]
       },
       "fleet-rental": {
-        "metaTitle": "Staff Pick & Drop Vehicles Abu Dhabi | M.A.K",
-        "metaDescription": "Land Cruiser Prado, Fortuner and Hilux vehicles for company staff pick & drop in Abu Dhabi, arranged under contract. Request a quote from M.A.K.",
+        "metaTitle": "Staff Pick & Drop Vehicles Abu Dhabi & Dubai | M.A.K",
+        "metaDescription": "Pick & drop vehicles for company staff in Abu Dhabi and Dubai: Land Cruiser Prado, Fortuner and Hilux supplied under contract. Request a quote from M.A.K.",
+        "h1": "Staff Pick & Drop Vehicles for Companies",
         "title": "Staff pick & drop vehicles",
-        "summary": "SUVs and pickups for company staff transport.",
-        "overview": "We provide vehicles such as Land Cruiser Prado, Fortuner and Hilux (including 4x4 and V8 models) for staff pick & drop, arranged under contract. Tell us how many vehicles and what routes you need and we will prepare a quote."
+        "summary": "SUVs and pickups for company staff transport, supplied under contract and arranged around your routes.",
+        "overview": "Companies use M.A.K vehicles to move their people between accommodation, offices and project sites. We supply SUVs and pickups such as the Toyota Land Cruiser Prado, Fortuner and Hilux, including 4x4 and V8 models, under a contract agreed with your company.",
+        "overview2": "We already supply vehicles under contract to companies in the U.A.E., including NCC in Dubai and Alinte Technical LLC. Tell us how many people you move, the routes and the schedule, and we will propose the right vehicles.",
+        "offers": [
+          {
+            "title": "Passenger SUVs",
+            "text": "Land Cruiser Prado and Fortuner for staff and management transport."
+          },
+          {
+            "title": "Pickups for crews and sites",
+            "text": "Hilux double-cab and single-cab pickups for crew and site movement."
+          },
+          {
+            "title": "Contract-based supply",
+            "text": "Vehicles are provided under an agreement that fits the length of your project."
+          },
+          {
+            "title": "Routes built around you",
+            "text": "Pickup and drop points and timings are planned with your team."
+          }
+        ],
+        "idealFor": [
+          "Companies moving staff between accommodation and offices",
+          "Project sites that need daily crew transport",
+          "Management and visitor transfers",
+          "Teams working in remote or desert areas that need 4x4 vehicles"
+        ],
+        "needs": [
+          "Number of people and vehicles needed",
+          "Pickup and drop-off locations",
+          "Daily timings and working days",
+          "Contract duration",
+          "Preferred vehicle type (SUV or pickup)"
+        ],
+        "process": [
+          {
+            "title": "Share your routes",
+            "text": "Send the number of staff, the locations and the timings."
+          },
+          {
+            "title": "Vehicle proposal",
+            "text": "We suggest suitable vehicles for your routes and team size."
+          },
+          {
+            "title": "Agree the contract",
+            "text": "Vehicles, schedule and terms are agreed with your company."
+          },
+          {
+            "title": "Service starts",
+            "text": "Vehicles are supplied as agreed and we stay in contact with your team."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Which vehicles can you supply?",
+            "a": "Toyota Land Cruiser Prado, Fortuner and Hilux pickups, including 4x4 and V8 models. Availability is confirmed in your quote."
+          },
+          {
+            "q": "Do you work under contracts?",
+            "a": "Yes. We supply pick & drop vehicles under contracts with companies, including NCC in Dubai. Contract length and terms are agreed with each client."
+          },
+          {
+            "q": "Which emirates do you serve?",
+            "a": "We are based in Abu Dhabi and supply vehicles for work in Abu Dhabi and Dubai. Tell us your locations and we will confirm."
+          }
+        ]
       },
       "corporate-cargo": {
         "title": "Corporate cargo",
         "summary": "Regular cargo transport for businesses.",
         "overview": "Corporate cargo covers recurring business transport needs. This category is a proposal awaiting client confirmation."
+      },
+      "refrigerated-transport": {
+        "metaTitle": "Refrigerated Truck Transport Abu Dhabi | M.A.K",
+        "metaDescription": "Refrigerated (reefer) truck transport for food and temperature-sensitive goods in Abu Dhabi and the U.A.E. Share your product and route to get a quote from M.A.K.",
+        "h1": "Refrigerated Transport in Abu Dhabi",
+        "title": "Refrigerated transport",
+        "summary": "Refrigerated trucks for goods that must stay cool during transport.",
+        "overview": "Refrigerated (reefer) trucks have an insulated body with a cooling unit that keeps goods at a controlled temperature. They are used for food and other temperature-sensitive products.",
+        "overview2": "Tell us the product, the temperature it needs and the route, and we will confirm the right vehicle.",
+        "offers": [
+          {
+            "title": "Insulated reefer trucks",
+            "text": "Closed, insulated body with a cooling unit."
+          },
+          {
+            "title": "Temperature-sensitive goods",
+            "text": "Food, beverages and products that must stay cool."
+          },
+          {
+            "title": "Scheduled deliveries",
+            "text": "Planned runs to shops, kitchens and warehouses."
+          },
+          {
+            "title": "Clear handling notes",
+            "text": "Share the temperature and loading times before the job."
+          }
+        ],
+        "idealFor": [
+          "Food and beverage suppliers",
+          "Restaurants and catering companies",
+          "Supermarkets and distributors",
+          "Producers delivering fresh goods"
+        ],
+        "needs": [
+          "Type of product",
+          "Required temperature range",
+          "Quantity or number of pallets",
+          "Pickup and delivery points and times",
+          "Loading and unloading arrangements"
+        ],
+        "process": [
+          {
+            "title": "Describe the product",
+            "text": "Product, temperature range and quantity."
+          },
+          {
+            "title": "Suitability check",
+            "text": "We confirm the truck and whether we can meet the temperature."
+          },
+          {
+            "title": "Receive a quote",
+            "text": "We prepare a quote based on the confirmed details."
+          },
+          {
+            "title": "Deliver",
+            "text": "Pickup and delivery run to the agreed times."
+          }
+        ],
+        "faq": [
+          {
+            "q": "What temperature can you keep?",
+            "a": "Tell us the temperature your product needs. We confirm whether we can meet it before the job is agreed."
+          },
+          {
+            "q": "Can you deliver early in the morning?",
+            "a": "Delivery times are agreed with you. Share the time window you need."
+          },
+          {
+            "q": "Can I send mixed goods?",
+            "a": "Send the product list and temperature needs and we will advise."
+          }
+        ]
       }
     },
     "detail": {
       "metaSuffix": "Request a quote from M.A.K General Transport, Abu Dhabi.",
       "overviewTitle": "Overview",
-      "cargoTitle": "Cargo details we will ask about",
-      "cargoLead": "To prepare an accurate quote we need a few details. Typical cargo types are confirmed with you during the quotation.",
-      "cargo": [
-        "Type of cargo and how it is packed",
-        "Approximate weight",
-        "Approximate dimensions",
-        "Pickup and drop-off locations",
-        "Preferred date and any special handling"
-      ],
-      "viewFleet": "See our fleet categories",
-      "vehiclesTitle": "Vehicle types",
-      "vehiclesLead": "Vehicle choice is confirmed during quotation, based on your cargo.",
-      "limitsTitle": "Operational limits",
+      "idealTitle": "Who this service is for",
+      "offersTitle": "What we offer",
+      "vehiclesTitle": "Vehicles used for this service",
+      "vehiclesLead": "Vehicle choice is confirmed in your quote, based on your requirements.",
+      "viewFleet": "See all our vehicles",
+      "needsTitle": "What we need from you",
+      "needsLead": "Send these details with your inquiry so we can prepare an accurate quote.",
+      "limitsTitle": "Good to know",
       "limits": [
-        "Suitability depends on cargo weight, dimensions and route, and is confirmed after we review your inquiry.",
+        "Suitability depends on the requirements you send, and is confirmed after we review your inquiry.",
         "A quote request is an inquiry, not a confirmed booking.",
         "Prices are not shown online and are provided only in a quote."
       ],
-      "processTitle": "How an inquiry works",
-      "process": [
-        {
-          "title": "Send your inquiry",
-          "text": "Fill in the quote form or call us with your cargo and route details."
-        },
-        {
-          "title": "We review",
-          "text": "We check the details and may contact you for anything missing."
-        },
-        {
-          "title": "Receive a quote",
-          "text": "We prepare a quote based on the confirmed details."
-        },
-        {
-          "title": "Confirm the job",
-          "text": "Once you accept, the job details are agreed with you directly."
-        }
-      ],
+      "processTitle": "How it works",
       "faqTitle": "Frequently asked questions",
-      "faq": [
+      "faqCommon": [
         {
-          "q": "How do I request a quote?",
-          "a": "Use the quote form or call us. Tell us about your cargo, pickup and drop-off locations."
-        },
-        {
-          "q": "What information should I prepare?",
-          "a": "Cargo type, approximate weight and dimensions, locations, and your preferred date."
+          "q": "Is a quote request a booking?",
+          "a": "No. A quote request is an inquiry. The job is agreed with you directly after you receive a quote."
         },
         {
           "q": "Are prices shown on the website?",
-          "a": "No. Prices are provided only in a quote prepared after we review your inquiry."
-        },
-        {
-          "q": "Is a quote request a booking?",
-          "a": "No. A quote request is an inquiry. A job is agreed with you directly after you receive a quote."
+          "a": "No. Prices are given only in a quote, after we review your requirements."
         }
       ],
-      "relatedTitle": "Related services",
-      "vehicleNames": {
-        "light-trucks": "Light trucks",
-        "heavy-trucks": "Heavy trucks",
-        "flatbed": "Flatbed trucks",
-        "container": "Container trucks",
-        "reefer": "Refrigerated trucks"
+      "relatedTitle": "Related services"
+    },
+    "groups": {
+      "vehicles": {
+        "title": "Vehicles for people",
+        "lead": "SUVs and pickups for staff pick & drop and site crews, supplied under contract."
+      },
+      "trucks": {
+        "title": "Truck transport",
+        "lead": "Trucks for every cargo type, from light deliveries to containers and temperature-controlled goods."
+      },
+      "construction": {
+        "title": "Construction support",
+        "lead": "Vehicles and transport for sites and projects."
       }
+    },
+    "pricing": {
+      "title": "What affects your quote",
+      "lead": "Every job is different. These are the details we use to prepare your quote.",
+      "items": [
+        {
+          "title": "Vehicle type and number",
+          "text": "SUV, pickup or truck, and how many vehicles you need."
+        },
+        {
+          "title": "Route and distance",
+          "text": "Where the job starts and ends, and how far it is."
+        },
+        {
+          "title": "Cargo or passengers",
+          "text": "Weight and size of cargo, or number of people."
+        },
+        {
+          "title": "Schedule and duration",
+          "text": "One-off job or recurring service under a contract."
+        },
+        {
+          "title": "Handling and waiting",
+          "text": "Loading, unloading, waiting time and special handling."
+        }
+      ],
+      "note": "Prices are not shown online. We prepare each quote after reviewing your requirements."
     }
   },
   "fleet": {
     "meta": {
-      "title": "Truck Fleet in Abu Dhabi: Light & Heavy Trucks | M.A.K",
-      "description": "Explore M.A.K light and heavy truck categories in Abu Dhabi and contact our team to confirm the right vehicle for your cargo."
+      "title": "Our Vehicles: SUVs, Pickups and Trucks | M.A.K",
+      "description": "See the vehicles M.A.K supplies: Land Cruiser Prado, Fortuner, Hilux, box, refrigerated, flatbed and container trucks in Abu Dhabi and Dubai."
     },
     "eyebrow": "Fleet",
-    "h1": "Explore Our Transport Fleet",
-    "lead": "Explore the vehicle categories used for transport.",
+    "h1": "Our Vehicles",
+    "lead": "SUVs and pickups for staff pick & drop, and trucks for every type of cargo.",
     "tabsLabel": "Vehicle categories",
     "specsTitle": "Specifications",
     "noSpecs": "Capacity and dimensions depend on the vehicle chosen for your job. Contact us to discuss your cargo.",
     "illustrative": "Illustrative 3D model; it does not depict a specific vehicle in our fleet.",
-    "disclaimer": "Showing a vehicle category does not indicate availability. Vehicle choice is confirmed in your quote.",
+    "disclaimer": "Photos show the vehicle models we use. The exact vehicle, model year and availability are confirmed in your quote.",
     "items": {
       "light-trucks": {
         "title": "Light trucks",
@@ -237,7 +700,11 @@
       "payload": "Payload",
       "dimensions": "Dimensions",
       "bodyType": "Body type"
-    }
+    },
+    "carsTitle": "Passenger vehicles for staff pick & drop",
+    "carsLead": "SUVs and pickups supplied to companies under contract.",
+    "trucksTitle": "Trucks for every type of cargo",
+    "trucksLead": "Box, refrigerated, flatbed and container trucks."
   },
   "industries": {
     "meta": {
@@ -471,5 +938,81 @@
     "retry": "Try again",
     "home": "Back to home",
     "contact": "Contact us"
+  },
+  "vehicles": {
+    "items": {
+      "prado": {
+        "tab": "Prado",
+        "title": "Toyota Land Cruiser Prado",
+        "text": "A 4x4 SUV for staff and management pick & drop.",
+        "uses": [
+          "Staff and management transport",
+          "Supplied under contract"
+        ]
+      },
+      "fortuner": {
+        "tab": "Fortuner",
+        "title": "Toyota Fortuner",
+        "text": "A 4x4 SUV for staff pick & drop, including desert roads.",
+        "uses": [
+          "Staff pick & drop",
+          "Suited to rough and desert roads"
+        ]
+      },
+      "hilux": {
+        "tab": "Hilux 4x4",
+        "title": "Toyota Hilux 4x4 double cab",
+        "text": "A double-cab pickup for crew and site transport.",
+        "uses": [
+          "Crew and site transport",
+          "Pickup bed for light loads"
+        ]
+      },
+      "hiluxWork": {
+        "tab": "Hilux single cab",
+        "title": "Toyota Hilux single cab",
+        "text": "A single-cab pickup for work and utility use.",
+        "uses": [
+          "Work and utility use",
+          "Pickup bed for light loads"
+        ]
+      },
+      "box": {
+        "tab": "Box truck",
+        "title": "Box truck",
+        "text": "An enclosed cargo body for general goods and everyday deliveries.",
+        "uses": [
+          "Weather-protected, enclosed cargo",
+          "Everyday deliveries"
+        ]
+      },
+      "reefer": {
+        "tab": "Refrigerated",
+        "title": "Refrigerated truck",
+        "text": "An insulated truck with a cooling unit for goods that must stay cool.",
+        "uses": [
+          "Food and temperature-sensitive goods",
+          "Enclosed, insulated body"
+        ]
+      },
+      "flatbed": {
+        "tab": "Flatbed",
+        "title": "Flatbed truck",
+        "text": "An open flat deck for equipment, materials and oversized items.",
+        "uses": [
+          "Open loading access",
+          "Long, bulky and oversized items"
+        ]
+      },
+      "container": {
+        "tab": "Container truck",
+        "title": "Container truck",
+        "text": "A truck and trailer that carries shipping containers by road.",
+        "uses": [
+          "Shipping container haulage",
+          "Port and yard movements"
+        ]
+      }
+    }
   }
 }

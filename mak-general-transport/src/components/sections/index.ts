@@ -7,6 +7,5 @@ export { Industries } from "./Industries";
 export { Coverage } from "./Coverage";
 export { Safety } from "./Safety";
 export { WhyMAK } from "./WhyMAK";
-export { PickDrop } from "./PickDrop";
 export { Clients } from "./Clients";
 export { QuoteCTA } from "./QuoteCTA";

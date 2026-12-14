@@ -6,10 +6,14 @@ import { Accordion, Button, Container, GlassCard, Reveal, SectionHeading } from 
 import { PageBanner } from "@/components/pages/PageBanner";
 import { PendingBadge } from "@/components/pages/PendingBadge";
 import { ServiceCard } from "@/components/pages/ServiceCard";
+import { VehicleCards } from "@/components/pages/VehicleCards";
+import { VehiclePhoto } from "@/components/pages/VehiclePhoto";
 import { JsonLd, breadcrumbSchema, buildMetadata, faqSchema, localizedUrl, serviceSchema } from "@/components/seo";
-import { getService, getService as find, visibleServices } from "@/data/services";
+import { getService, visibleServices } from "@/data/services";
+import { getVehicle } from "@/data/vehicles";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
+type Titled = { title: string; text: string };
 
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) => visibleServices().map((s) => ({ locale, slug: s.slug })));
@@ -20,38 +24,40 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const sv = getService(slug);
   if (!sv) return {};
   const t = await getTranslations({ locale, namespace: "services" });
-  // Keyword-targeted metaTitle/metaDescription when written; otherwise a generic composition.
   const hasMeta = t.has(`items.${sv.id}.metaTitle`) && t.has(`items.${sv.id}.metaDescription`);
   return buildMetadata({
     locale, path: `/services/${slug}`,
     title: hasMeta ? t(`items.${sv.id}.metaTitle`) : `${t(`items.${sv.id}.title`)} | M.A.K`,
-    description: hasMeta
-      ? t(`items.${sv.id}.metaDescription`)
-      : `${t(`items.${sv.id}.summary`)} ${t("detail.metaSuffix")}`,
+    description: hasMeta ? t(`items.${sv.id}.metaDescription`) : `${t(`items.${sv.id}.summary`)} ${t("detail.metaSuffix")}`,
   });
 }
 
 export default async function ServiceDetailPage({ params }: Props) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
-  const sv = find(slug);
+  const sv = getService(slug);
   if (!sv) notFound();
 
   const t = await getTranslations("services");
   const s = await getTranslations("pagesShared");
-  const title = t(`items.${sv.id}.title`);
-  const cargo = t.raw("detail.cargo") as string[];
+  const k = `items.${sv.id}`;
+  const list = <T,>(key: string): T[] => (t.has(`${k}.${key}`) ? (t.raw(`${k}.${key}`) as T[]) : []);
+  const title = t(`${k}.title`);
+  const offers = list<Titled>("offers");
+  const ideal = list<string>("idealFor");
+  const needs = list<string>("needs");
+  const process = list<Titled>("process");
+  const faq = [...list<{ q: string; a: string }>("faq"), ...(t.raw("detail.faqCommon") as { q: string; a: string }[])];
   const limits = t.raw("detail.limits") as string[];
-  const process = t.raw("detail.process") as { title: string; text: string }[];
-  const faq = t.raw("detail.faq") as { q: string; a: string }[];
-  const related = sv.related.map((id) => find(id)).filter((x): x is NonNullable<typeof x> => !!x);
-  const quote = `/quote?service=${sv.slug}`;
+  const related = sv.related.map((id) => getService(id)).filter((x): x is NonNullable<typeof x> => !!x);
+  const quote = `/quote?service=${sv.quote}`;
+  const hero = sv.vehicles[0] ? getVehicle(sv.vehicles[0]) : null;
 
   return (
     <>
       <JsonLd data={[
-        serviceSchema(locale, { name: title, description: t(`items.${sv.id}.summary`), slug: sv.slug }),
-        ...(faq.length ? [faqSchema(faq)] : []),
+        serviceSchema(locale, { name: title, description: t(`${k}.summary`), slug: sv.slug }),
+        faqSchema(faq),
         breadcrumbSchema([
           { name: s("home"), url: localizedUrl(locale) },
           { name: t("eyebrow"), url: localizedUrl(locale, "/services") },
@@ -61,7 +67,7 @@ export default async function ServiceDetailPage({ params }: Props) {
       <PageBanner
         crumbLabel={s("breadcrumb")}
         crumbs={[{ label: s("home"), href: "/" }, { label: t("eyebrow"), href: "/services" }, { label: title }]}
-        eyebrow={t("eyebrow")} title={t.has(`items.${sv.id}.h1`) ? t(`items.${sv.id}.h1`) : title} lead={t(`items.${sv.id}.summary`)}
+        eyebrow={t("eyebrow")} title={t.has(`${k}.h1`) ? t(`${k}.h1`) : title} lead={t(`${k}.summary`)}
       >
         <Button href={quote} variant="cta" size="lg">{s("requestQuoteFor")}</Button>
         <PendingBadge label={s("pending")} show={!sv.published} className="self-center" />
@@ -69,64 +75,108 @@ export default async function ServiceDetailPage({ params }: Props) {
 
       <section className="mode-light section-pad">
         <Container>
-          <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr]">
+          <div className="grid items-start gap-10 lg:grid-cols-[1.2fr_1fr]">
             <Reveal>
-              <SectionHeading title={t("detail.overviewTitle")} lead={t(`items.${sv.id}.overview`)} />
-              <h3 className="mt-10 text-2xl font-bold text-ink">{t("detail.cargoTitle")}</h3>
-              <p className="mt-2 text-body">{t("detail.cargoLead")}</p>
-              <ul className="mt-4 space-y-2">
-                {cargo.map((c) => (
-                  <li key={c} className="flex gap-3 text-ink">
-                    <span aria-hidden className="mt-2.5 size-2 shrink-0 rounded-full bg-green-500" />{c}
-                  </li>
-                ))}
-              </ul>
+              <SectionHeading title={t("detail.overviewTitle")} lead={t(`${k}.overview`)} />
+              {t.has(`${k}.overview2`) && <p className="mt-4 text-lg leading-relaxed text-body">{t(`${k}.overview2`)}</p>}
+              {ideal.length > 0 && (
+                <>
+                  <h3 className="mt-8 text-xl font-bold text-ink">{t("detail.idealTitle")}</h3>
+                  <ul className="mt-3 space-y-2">
+                    {ideal.map((c) => (
+                      <li key={c} className="flex gap-3 text-ink"><span aria-hidden className="mt-2.5 size-2 shrink-0 rounded-full bg-green-500" />{c}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
             </Reveal>
-            <Reveal delay={100} className="space-y-5">
-              <GlassCard variant="light">
-                <h3 className="text-xl font-bold text-ink">{t("detail.vehiclesTitle")}</h3>
-                <p className="mt-2 text-sm text-muted">{t("detail.vehiclesLead")}</p>
-                <Link href="/fleet" className="mt-2 inline-flex min-h-11 items-center font-semibold text-green-500 underline-offset-4 hover:underline">{t("detail.viewFleet")}</Link>
-                <ul className="mt-4 space-y-2">
-                  {sv.vehicles.map((v) => (
-                    <li key={v} className="flex items-center gap-3 font-semibold text-ink">
-                      <span aria-hidden className="block h-8 w-1 rounded-full bg-hiviz-500" />
-                      {t(`detail.vehicleNames.${v}`)}
-                    </li>
-                  ))}
-                </ul>
-              </GlassCard>
-              <GlassCard variant="light">
-                <h3 className="text-xl font-bold text-ink">{t("detail.limitsTitle")}</h3>
-                <ul className="mt-3 list-disc space-y-2 ps-5 leading-relaxed text-body">
-                  {limits.map((l) => <li key={l}>{l}</li>)}
-                </ul>
-              </GlassCard>
-            </Reveal>
+            {hero && (
+              <Reveal delay={100} direction="scale">
+                <div className="overflow-hidden rounded-3xl border border-line shadow-raised">
+                  <VehiclePhoto v={hero} alt={title} sizes="(min-width:1024px) 40vw, 100vw" className="aspect-[4/3]" />
+                </div>
+              </Reveal>
+            )}
           </div>
         </Container>
       </section>
 
+      {offers.length > 0 && (
+        <section className="bg-white section-pad">
+          <Container>
+            <SectionHeading title={t("detail.offersTitle")} />
+            <ul className="mt-10 grid gap-5 sm:grid-cols-2">
+              {offers.map((o, i) => (
+                <li key={o.title} className="min-w-0">
+                  <Reveal delay={i * 60} className="h-full">
+                    <GlassCard variant="light" className="h-full border-s-4 border-s-green-500">
+                      <h3 className="text-lg font-bold text-ink">{o.title}</h3>
+                      <p className="mt-2 leading-relaxed text-body">{o.text}</p>
+                    </GlassCard>
+                  </Reveal>
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </section>
+      )}
+
+      {sv.vehicles.length > 0 && (
+        <section className="mode-light section-pad">
+          <Container>
+            <SectionHeading title={t("detail.vehiclesTitle")} lead={t("detail.vehiclesLead")} />
+            <div className="mt-8"><VehicleCards ids={sv.vehicles} /></div>
+            <Link href="/fleet" className="mt-6 inline-flex min-h-11 items-center font-semibold text-green-500 underline-offset-4 hover:underline">{t("detail.viewFleet")}</Link>
+          </Container>
+        </section>
+      )}
+
       <section className="bg-white section-pad">
         <Container>
-          <SectionHeading title={t("detail.processTitle")} />
-          <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {process.map((p, i) => (
-              <li key={p.title}>
-                <Reveal delay={i * 80} className="h-full">
-                  <GlassCard variant="light" className="h-full">
-                    <span aria-hidden className="mb-4 grid size-10 place-items-center rounded-full bg-green-500 font-bold text-white">{i + 1}</span>
-                    <h3 className="text-lg font-bold text-ink">{p.title}</h3>
-                    <p className="mt-2 leading-relaxed text-body">{p.text}</p>
-                  </GlassCard>
-                </Reveal>
-              </li>
-            ))}
-          </ol>
+          <div className="grid gap-8 lg:grid-cols-2">
+            {needs.length > 0 && (
+              <GlassCard variant="light">
+                <h3 className="text-xl font-bold text-ink">{t("detail.needsTitle")}</h3>
+                <p className="mt-2 text-sm text-muted">{t("detail.needsLead")}</p>
+                <ul className="mt-4 space-y-2">
+                  {needs.map((c) => (
+                    <li key={c} className="flex gap-3 text-ink"><span aria-hidden className="mt-2.5 size-2 shrink-0 rounded-full bg-hiviz-500" />{c}</li>
+                  ))}
+                </ul>
+              </GlassCard>
+            )}
+            <GlassCard variant="light">
+              <h3 className="text-xl font-bold text-ink">{t("detail.limitsTitle")}</h3>
+              <ul className="mt-3 list-disc space-y-2 ps-5 leading-relaxed text-body">
+                {limits.map((l) => <li key={l}>{l}</li>)}
+              </ul>
+            </GlassCard>
+          </div>
         </Container>
       </section>
 
-      <section className="mode-light section-pad">
+      {process.length > 0 && (
+        <section className="mode-light section-pad">
+          <Container>
+            <SectionHeading title={t("detail.processTitle")} />
+            <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {process.map((p, i) => (
+                <li key={p.title}>
+                  <Reveal delay={i * 80} className="h-full">
+                    <GlassCard variant="light" className="h-full">
+                      <span aria-hidden className="mb-4 grid size-10 place-items-center rounded-full bg-green-500 font-bold text-white">{i + 1}</span>
+                      <h3 className="text-lg font-bold text-ink">{p.title}</h3>
+                      <p className="mt-2 leading-relaxed text-body">{p.text}</p>
+                    </GlassCard>
+                  </Reveal>
+                </li>
+              ))}
+            </ol>
+          </Container>
+        </section>
+      )}
+
+      <section className="bg-white section-pad">
         <Container narrow>
           <SectionHeading title={t("detail.faqTitle")} align="center" />
           <Accordion className="mt-8" items={faq.map((f) => ({ question: f.q, answer: f.a }))} />
@@ -134,15 +184,15 @@ export default async function ServiceDetailPage({ params }: Props) {
       </section>
 
       {related.length > 0 && (
-        <section className="bg-white section-pad">
+        <section className="mode-light section-pad">
           <Container>
             <SectionHeading title={t("detail.relatedTitle")} />
             <ul className="mt-8 grid gap-5 sm:grid-cols-2">
               {related.map((r) => (
                 <li key={r.id}>
                   <ServiceCard
-                    href={`/services/${r.slug}`} icon={r.icon} title={t(`items.${r.id}.title`)}
-                    summary={t(`items.${r.id}.summary`)} cta={t("learnMore")}
+                    href={`/services/${r.slug}`} icon={r.icon} photo={r.vehicles[0] ? getVehicle(r.vehicles[0]) : undefined}
+                    title={t(`items.${r.id}.title`)} summary={t(`items.${r.id}.summary`)} cta={t("learnMore")}
                     badges={<PendingBadge label={s("pending")} show={!r.published} />}
                   />
                 </li>

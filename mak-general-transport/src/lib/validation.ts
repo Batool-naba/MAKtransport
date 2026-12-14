@@ -13,6 +13,7 @@ export const SERVICE_META = [
   { id: "flatbed", confirmed: true },
   { id: "low-bed", confirmed: false },
   { id: "container", confirmed: true },
+  { id: "reefer", confirmed: true },
   { id: "construction", confirmed: true },
   { id: "rental", confirmed: true },
   { id: "corporate", confirmed: false },

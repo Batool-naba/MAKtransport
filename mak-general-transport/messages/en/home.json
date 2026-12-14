@@ -63,15 +63,15 @@
         },
         "reefer": {
           "title": "Refrigerated Transport",
-          "text": "Temperature-controlled transport for goods that need it."
+          "text": "Refrigerated trucks for food and goods that must stay cool."
         },
         "flatbed": {
-          "title": "Flatbed and Oversized Cargo",
-          "text": "Open-deck transport for equipment, materials and oversized items."
+          "title": "Flatbed Transport",
+          "text": "Open-deck trucks for equipment, materials and oversized items."
         },
         "container": {
           "title": "Container Transport",
-          "text": "Container movement by truck to and from points of your choice."
+          "text": "Road haulage of shipping containers between ports, yards and sites."
         },
         "equipment": {
           "title": "Construction Vehicles",
@@ -86,7 +86,7 @@
     "fleet": {
       "eyebrow": "Fleet",
       "title": "All vehicles in our fleet",
-      "lead": "Staff pick & drop SUVs and pickups, plus flatbed, container and box trucks. Choose a vehicle to see what it is used for. Truck bodies are illustrative 3D models.",
+      "lead": "Staff pick & drop SUVs and pickups, plus box, refrigerated, flatbed and container trucks. Choose a vehicle to see what it is used for.",
       "tablistLabel": "Vehicle type",
       "controls": {
         "rotateStart": "Rotate left",
@@ -251,35 +251,6 @@
       "lead": "Call us now or send a quote request and our team will get back to you.",
       "call": "Call {phone}",
       "quote": "Request a Quote"
-    },
-    "pickdrop": {
-      "eyebrow": "Pick & Drop",
-      "title": "Vehicles for staff transport",
-      "lead": "We provide SUVs and pickups for company pick & drop services under contract, including 4x4 and V8 models.",
-      "items": {
-        "prado": {
-          "title": "Toyota Land Cruiser Prado",
-          "text": "Comfortable 4x4 SUV for staff and management transport.",
-          "alt": "Toyota Land Cruiser Prado"
-        },
-        "fortuner": {
-          "title": "Toyota Fortuner",
-          "text": "Spacious 4x4 SUV for staff pick & drop and desert roads.",
-          "alt": "Toyota Fortuner driving on sand"
-        },
-        "hilux": {
-          "title": "Toyota Hilux 4x4",
-          "text": "Double-cab pickup for site and crew transport.",
-          "alt": "Toyota Hilux double-cab pickup"
-        },
-        "hiluxWork": {
-          "title": "Toyota Hilux single cab",
-          "text": "Single-cab pickup for work and utility use.",
-          "alt": "Toyota Hilux single-cab pickup"
-        }
-      },
-      "note": "Photos show the vehicle models we operate. Exact vehicle, model year and availability are confirmed in your quote.",
-      "cta": "Request pick & drop vehicles"
     },
     "clients": {
       "eyebrow": "Our Clients",

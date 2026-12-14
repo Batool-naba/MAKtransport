@@ -11,7 +11,11 @@
     },
     "stepOf": "Step {current} of {total}",
     "progress": "Quote request progress",
-    "steps": { "transport": "Transport details", "contact": "Your details", "review": "Review and send" },
+    "steps": {
+      "transport": "Transport details",
+      "contact": "Your details",
+      "review": "Review and send"
+    },
     "requiredNote": "Fields marked * are required.",
     "optional": "optional",
     "fields": {
@@ -44,9 +48,10 @@
       "flatbed": "Flatbed transport",
       "low-bed": "Low-bed / heavy equipment",
       "container": "Container transport",
-      "construction": "Construction logistics",
-      "rental": "Fleet rental",
-      "corporate": "Corporate cargo"
+      "construction": "Construction vehicles and logistics",
+      "rental": "Staff pick & drop vehicles",
+      "corporate": "Corporate cargo",
+      "reefer": "Refrigerated transport"
     },
     "errors": {
       "required": "This field is required.",

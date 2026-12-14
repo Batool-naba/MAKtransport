@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Container } from "@/components/ui";
+import { Container, SectionHeading } from "@/components/ui";
 import { PageBanner } from "@/components/pages/PageBanner";
 import { CtaBand } from "@/components/pages/CtaBand";
-import { FleetExplorer, type FleetTab } from "@/components/pages/FleetExplorer";
+import { VehicleCards } from "@/components/pages/VehicleCards";
 import { buildMetadata } from "@/components/seo";
-import { visibleFleet } from "@/data/fleet";
-import { visibleServices } from "@/data/services";
-import { PickDrop } from "@/components/sections/PickDrop";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -22,15 +19,6 @@ export default async function FleetPage({ params }: Props) {
   setRequestLocale(locale);
   const t = await getTranslations("fleet");
   const s = await getTranslations("pagesShared");
-  const services = visibleServices();
-
-  const tabs: FleetTab[] = visibleFleet().map((f) => ({
-    id: f.id, variant: f.variant,
-    title: t(`items.${f.id}.title`), summary: t(`items.${f.id}.summary`),
-    specs: f.specs.map((sp) => ({ label: t(`specLabels.${sp.labelKey}`), value: sp.value })),
-    pending: !f.published,
-    serviceSlug: services.find((sv) => sv.vehicles.includes(f.id))?.slug,
-  }));
 
   return (
     <>
@@ -40,14 +28,15 @@ export default async function FleetPage({ params }: Props) {
       />
       <section className="mode-light section-pad">
         <Container>
-          <FleetExplorer
-            tabs={tabs} tabsLabel={t("tabsLabel")} specsTitle={t("specsTitle")} noSpecs={t("noSpecs")}
-            illustrative={t("illustrative")} quoteLabel={s("requestQuote")} pendingLabel={s("pending")}
-          />
+          <SectionHeading title={t("carsTitle")} lead={t("carsLead")} />
+          <div className="mt-8"><VehicleCards group="cars" /></div>
+          <div className="mt-16">
+            <SectionHeading title={t("trucksTitle")} lead={t("trucksLead")} />
+            <div className="mt-8"><VehicleCards group="trucks" /></div>
+          </div>
           <p className="mt-8 text-sm text-muted">{t("disclaimer")}</p>
         </Container>
       </section>
-      <PickDrop />
       <CtaBand title={s("ctaTitle")} text={s("ctaText")} quoteLabel={s("requestQuote")} callLabel={s("callUs")} />
     </>
   );

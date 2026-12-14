@@ -1,17 +1,17 @@
 import { company } from "@/data/company";
 
 export type ServiceKey = "pickdrop" | "light" | "heavy" | "reefer" | "flatbed" | "container" | "equipment";
-export type ServiceItem = { key: ServiceKey; approved: boolean; icon: "truck" | "heavy" | "snow" | "flat" | "box" | "wrench" };
+export type ServiceItem = { key: ServiceKey; slug: string; approved: boolean; icon: "truck" | "heavy" | "snow" | "flat" | "box" | "wrench" };
 
 /** Only `approved: true` items render in production. Candidates render in development only. */
 export const services: ServiceItem[] = [
-  { key: "pickdrop", approved: true, icon: "truck" },
-  { key: "light", approved: true, icon: "truck" },
-  { key: "heavy", approved: true, icon: "heavy" },
-  { key: "reefer", approved: false, icon: "snow" },
-  { key: "flatbed", approved: true, icon: "flat" },
-  { key: "container", approved: true, icon: "box" },
-  { key: "equipment", approved: true, icon: "wrench" },
+  { key: "pickdrop", slug: "fleet-rental", approved: true, icon: "truck" },
+  { key: "light", slug: "light-truck-transport", approved: true, icon: "truck" },
+  { key: "heavy", slug: "heavy-truck-transport", approved: true, icon: "heavy" },
+  { key: "reefer", slug: "refrigerated-transport", approved: true, icon: "snow" },
+  { key: "flatbed", slug: "flatbed-transport", approved: true, icon: "flat" },
+  { key: "container", slug: "container-transport", approved: true, icon: "box" },
+  { key: "equipment", slug: "construction-logistics", approved: true, icon: "wrench" },
 ];
 
 export function visibleServices() {
