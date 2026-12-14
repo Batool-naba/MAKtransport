@@ -1,20 +1,21 @@
 "use client";
 import { useCallback, useRef, useState, type KeyboardEvent } from "react";
 import type { FleetViewerHandle, TruckVariant } from "@/components/three";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { RotateCcw, RotateCw, ZoomIn, ZoomOut, Maximize2 } from "lucide-react";
 import { Button } from "@/components/ui";
 import { FleetCanvasLoader } from "./CanvasLoaders";
 import { TruckPoster } from "./TruckPoster";
-import { fleetVariants, type FleetVariant } from "./data";
+import { fleetVariants, fleetPhotos, type FleetVariant } from "./data";
 
-const MODEL: Record<FleetVariant, TruckVariant> = {
-  reefer: "reefer-semi", flatbed: "flatbed-semi", container: "container-semi", box: "box-truck",
+const MODEL: Partial<Record<FleetVariant, TruckVariant>> = {
+  flatbed: "flatbed-semi", container: "container-semi", box: "box-truck",
 };
 
 export function FleetShowcase() {
   const t = useTranslations("home.fleet");
-  const [variant, setVariant] = useState<FleetVariant>("reefer");
+  const [variant, setVariant] = useState<FleetVariant>("prado");
   const viewer = useRef<FleetViewerHandle>(null);
   const tabs = useRef<Array<HTMLButtonElement | null>>([]);
 
@@ -32,6 +33,8 @@ export function FleetShowcase() {
     tabs.current[next]?.focus();
   }, []);
 
+  const photo = variant in fleetPhotos ? fleetPhotos[variant as keyof typeof fleetPhotos] : null;
+  const model = MODEL[variant];
   const reset = () => viewer.current?.reset();
   const uses = t.raw(`variants.${variant}.uses`) as string[];
   const ctl = "grid size-11 place-items-center rounded-full border border-white/20 bg-white/10 text-white transition hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-40";
@@ -65,17 +68,26 @@ export function FleetShowcase() {
       <div id="fleet-panel" role="tabpanel" aria-labelledby={`fleet-tab-${variant}`} tabIndex={0} className="mt-6 grid gap-6 outline-none lg:grid-cols-[1.4fr_1fr]">
         <div className="relative min-w-0">
           <div className="relative h-[300px] overflow-hidden rounded-3xl border border-white/10 bg-black/20 sm:h-[420px] lg:h-[520px]">
-            <TruckPoster />
-            <FleetCanvasLoader variant={MODEL[variant]} handleRef={viewer} ariaLabel={`${t(`variants.${variant}.title`)} - ${t("illustrative")}`} className="absolute inset-0" />
-            <span className="absolute start-4 top-4 rounded-full bg-black/40 px-3 py-1 text-xs font-semibold text-white/80">{t("illustrative")}</span>
+            {photo ? (
+              <>
+                <div className={photo.fit === "contain" ? "absolute inset-0 bg-white" : "absolute inset-0"} />
+                <Image key={variant} src={photo.src} alt={t(`variants.${variant}.title`)} fill sizes="(min-width:1024px) 55vw, 100vw" className={photo.fit === "contain" ? "object-contain" : variant === "fortuner" ? "object-cover object-[30%_center]" : "object-cover"} />
+              </>
+            ) : model ? (
+              <>
+                <TruckPoster />
+                <FleetCanvasLoader variant={model} handleRef={viewer} ariaLabel={`${t(`variants.${variant}.title`)} - ${t("illustrative")}`} className="absolute inset-0" />
+                <span className="absolute start-4 top-4 rounded-full bg-black/40 px-3 py-1 text-xs font-semibold text-white/80">{t("illustrative")}</span>
+              </>
+            ) : null}
           </div>
-          <div role="group" aria-label={t("controls.label")} className="mt-4 flex flex-wrap justify-center gap-2">
+          {model && <div role="group" aria-label={t("controls.label")} className="mt-4 flex flex-wrap justify-center gap-2">
             <button type="button" className={ctl} aria-label={t("controls.rotateStart")} onClick={() => viewer.current?.rotateLeft()}><RotateCcw className="size-5" aria-hidden /></button>
             <button type="button" className={ctl} aria-label={t("controls.rotateEnd")} onClick={() => viewer.current?.rotateRight()}><RotateCw className="size-5" aria-hidden /></button>
             <button type="button" className={ctl} aria-label={t("controls.zoomOut")} onClick={() => viewer.current?.zoomOut()}><ZoomOut className="size-5" aria-hidden /></button>
             <button type="button" className={ctl} aria-label={t("controls.zoomIn")} onClick={() => viewer.current?.zoomIn()}><ZoomIn className="size-5" aria-hidden /></button>
             <button type="button" className={ctl} aria-label={t("controls.reset")} onClick={reset}><Maximize2 className="size-5" aria-hidden /></button>
-          </div>
+          </div>}
         </div>
 
         <div className="glass-dark min-w-0 p-6 sm:p-8" aria-live="polite">

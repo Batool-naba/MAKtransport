@@ -1,8 +1,8 @@
 {
   "home": {
     "meta": {
-      "title": "General Transport Company Abu Dhabi | M.A.K",
-      "description": "M.A.K General Transport provides light and heavy truck transportation in Abu Dhabi. Explore our services and request a transport quotation."
+      "title": "Truck Transport Company Abu Dhabi | M.A.K General Transport",
+      "description": "M.A.K General Transport: light and heavy truck transport, flatbed, container haulage and staff pick & drop vehicles in Abu Dhabi, U.A.E. Request a quote."
     },
     "hero": {
       "h1": "Transport and Pick & Drop Vehicles in Abu Dhabi and Dubai",
@@ -85,8 +85,8 @@
     },
     "fleet": {
       "eyebrow": "Fleet",
-      "title": "Vehicle types for different cargo",
-      "lead": "Explore the kinds of trucks used for transport work. Models are illustrative.",
+      "title": "All vehicles in our fleet",
+      "lead": "Staff pick & drop SUVs and pickups, plus flatbed, container and box trucks. Choose a vehicle to see what it is used for. Truck bodies are illustrative 3D models.",
       "tablistLabel": "Vehicle type",
       "controls": {
         "rotateStart": "Rotate left",
@@ -136,6 +136,42 @@
           "uses": [
             "Enclosed, weather-protected cargo",
             "Everyday deliveries"
+          ]
+        },
+        "prado": {
+          "tab": "Prado",
+          "title": "Toyota Land Cruiser Prado",
+          "text": "A 4x4 SUV for staff and management pick & drop.",
+          "uses": [
+            "Staff and management transport",
+            "Provided under contract"
+          ]
+        },
+        "fortuner": {
+          "tab": "Fortuner",
+          "title": "Toyota Fortuner",
+          "text": "A 4x4 SUV for staff pick & drop, including desert roads.",
+          "uses": [
+            "Staff pick & drop",
+            "Suited to rough and desert roads"
+          ]
+        },
+        "hilux": {
+          "tab": "Hilux 4x4",
+          "title": "Toyota Hilux 4x4 double cab",
+          "text": "A double-cab pickup for crew and site transport.",
+          "uses": [
+            "Crew and site transport",
+            "Pickup bed for light loads"
+          ]
+        },
+        "hiluxWork": {
+          "tab": "Hilux single cab",
+          "title": "Toyota Hilux single cab",
+          "text": "A single-cab pickup for work and utility use.",
+          "uses": [
+            "Work and utility use",
+            "Pickup bed for light loads"
           ]
         }
       }

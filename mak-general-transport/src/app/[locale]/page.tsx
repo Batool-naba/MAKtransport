@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
-import { Hero, TrustStrip, About, Services, Fleet, Industries, Coverage, Safety, QuoteCTA, PickDrop, Clients } from "@/components/sections";
+import { Hero, TrustStrip, About, Services, Fleet, Industries, Coverage, Safety, QuoteCTA, Clients } from "@/components/sections";
 import { coveragePublished } from "@/components/sections/data";
 import { SlidePanel } from "@/components/motion";
 
@@ -30,13 +30,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </SlidePanel>
         <SlidePanel index={1}><About /></SlidePanel>
         <SlidePanel index={2}><Services /></SlidePanel>
-        <SlidePanel index={3}><PickDrop /></SlidePanel>
-        <SlidePanel index={4}><Fleet /></SlidePanel>
-        <SlidePanel index={5}><Clients /></SlidePanel>
-        <SlidePanel index={6}><Industries /></SlidePanel>
-        {coveragePublished && <SlidePanel index={7}><Coverage /></SlidePanel>}
-        <SlidePanel index={8}><Safety /></SlidePanel>
-        <SlidePanel index={9}><QuoteCTA /></SlidePanel>
+        <SlidePanel index={3}><Fleet /></SlidePanel>
+        <SlidePanel index={4}><Clients /></SlidePanel>
+        <SlidePanel index={5}><Industries /></SlidePanel>
+        {coveragePublished && <SlidePanel index={6}><Coverage /></SlidePanel>}
+        <SlidePanel index={7}><Safety /></SlidePanel>
+        <SlidePanel index={8}><QuoteCTA /></SlidePanel>
       </div>
     </>
   );
